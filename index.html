@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>5-BAG CINEMA | NEON ARCHIVE</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -298,7 +299,7 @@
         .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
 
         /* =========================================================
-           5-BAG DOJO ARCADE OVERLAY STYLES
+           5-BAG DOJO 3D WEBGL ARCADE OVERLAY STYLES
            ========================================================= */
         #dojoOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -309,7 +310,7 @@
         .arcade-cabinet {
             background: #08080c; border: 3px solid var(--neon-cyan);
             box-shadow: 0 0 35px rgba(0, 243, 255, 0.35), inset 0 0 25px rgba(157, 0, 255, 0.25);
-            width: 100%; max-width: 760px; padding: 20px; box-sizing: border-box; position: relative;
+            width: 100%; max-width: 780px; padding: 20px; box-sizing: border-box; position: relative;
         }
 
         .arcade-cabinet.shake { animation: dojoHitShake 0.28s ease-in-out; }
@@ -354,11 +355,47 @@
         .cpu-pip { background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
         .hp-pip.lost { background: #1c1c24; box-shadow: none; opacity: 0.3; }
 
-        .canvas-frame {
+        /* 3D WEBGL STAGE CONTAINER & HUD OVERLAYS */
+        .stage-3d-frame {
             position: relative; border: 2px solid var(--neon-purple); background: #030308;
             box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9); overflow: hidden;
+            width: 100%; height: 320px;
         }
-        #dojoCanvas { display: block; width: 100%; height: 300px; }
+        #dojo3dContainer {
+            width: 100%; height: 100%; display: block;
+        }
+
+        .seagal-speech-overlay {
+            position: absolute; top: 16px; left: 24px; max-width: 340px;
+            background: rgba(5, 5, 14, 0.92); border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan); color: #fff; padding: 6px 14px;
+            font-family: 'VT323', monospace; font-size: 1.2rem; text-transform: uppercase;
+            border-radius: 4px; pointer-events: none; display: none; z-index: 10;
+            animation: popSpeech 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+        .seagal-speech-overlay::after {
+            content: ""; position: absolute; bottom: -10px; left: 32px;
+            border-width: 10px 8px 0; border-style: solid;
+            border-color: var(--neon-cyan) transparent; display: block; width: 0;
+        }
+        @keyframes popSpeech {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .ko-banner-overlay {
+            position: absolute; top: 20px; right: 24px;
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 2.1rem;
+            color: #fff; text-shadow: 0 0 10px var(--neon-pink), 0 0 25px var(--neon-pink);
+            letter-spacing: 3px; pointer-events: none; display: none; z-index: 10;
+        }
+
+        .impact-callout-overlay {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.6rem;
+            color: var(--neon-yellow); text-shadow: 0 0 12px var(--neon-yellow);
+            pointer-events: none; display: none; z-index: 10; white-space: nowrap;
+        }
 
         .announcer-bar {
             background: rgba(157, 0, 255, 0.14); border: 1px solid var(--neon-purple); border-left: 4px solid var(--neon-yellow);
@@ -425,7 +462,7 @@
 
             .cabinet-header { flex-direction: column; align-items: flex-start; gap: 4px; }
             .move-btn { font-size: 0.78rem; padding: 12px 4px; }
-            #dojoCanvas { height: 240px; }
+            .stage-3d-frame { height: 250px; }
         }
     </style>
 </head>
@@ -445,7 +482,7 @@
             <div class="search-container">
                 <input type="text" id="searchBar" placeholder="SCANNING DATABASE...">
                 <button class="random-btn" id="headerRandBtn" onclick="triggerVhsRandomizer()" title="AUTO LOAD RANDOM FILM">📼</button>
-                <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT AS SEAGAL FOR A RANDOM FILM">🥋</button>
+                <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT AS SEAGAL IN 3D DOJO">🥋</button>
                 <button class="print-btn" id="headerPrintBtn" onclick="generateReceiptManifest()" title="PRINT CURRENT INVENTORY TICKET">🎟️</button>
             </div>
             
@@ -475,12 +512,12 @@
         <div class="rewind-label">BE KIND, REWIND...</div>
     </div>
 
-    <!-- 5-BAG DOJO ARCADE OVERLAY -->
+    <!-- 5-BAG 3D WEBGL DOJO ARCADE OVERLAY -->
     <div id="dojoOverlay">
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // 3D_AIKIDO_SHOWDOWN</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -490,7 +527,7 @@
                         <span>STEVEN SEAGAL</span>
                         <span id="p1HpText">3/3</span>
                     </div>
-                    <div class="fighter-sub">7TH-DAN AIKIDO // PONYTAIL MODE</div>
+                    <div class="fighter-sub">7TH-DAN AIKIDO // 3D WEBGL ENGINE</div>
                     <div class="hp-track" id="p1HpTrack">
                         <div class="hp-pip p1-pip"></div>
                         <div class="hp-pip p1-pip"></div>
@@ -512,12 +549,15 @@
                 </div>
             </div>
 
-            <div class="canvas-frame">
-                <canvas id="dojoCanvas" width="700" height="300"></canvas>
+            <div class="stage-3d-frame">
+                <div id="dojo3dContainer"></div>
+                <div class="seagal-speech-overlay" id="seagalSpeechOverlay">YOU'RE NOT ABOVE THE LAW.</div>
+                <div class="ko-banner-overlay" id="koBannerOverlay">K.O.</div>
+                <div class="impact-callout-overlay" id="impactCalloutOverlay">AIKIDO STRIKE!</div>
             </div>
 
             <div class="announcer-bar">
-                <span id="dojoAnnouncerText">DEFEAT THE VILLAIN TO UNLOCK A RANDOM TAPE...</span>
+                <span id="dojoAnnouncerText">DEFEAT THE VILLAIN IN 3D TO UNLOCK A RANDOM TAPE...</span>
                 <span id="dojoRoundTag" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-size: 0.8rem; flex-shrink:0;">RD 01</span>
             </div>
 
@@ -1233,7 +1273,7 @@
         }
 
         /* =========================================================
-           5-BAG DOJO ARCADE ENGINE (STEVEN SEAGAL + ONE-LINER ENGINE)
+           5-BAG 3D WEBGL DOJO ENGINE (THREE.JS + SEAGAL ONE-LINERS)
            ========================================================= */
         const SEAGAL_ONE_LINERS = {
             "PUNCH": [
@@ -1271,40 +1311,40 @@
                 name: "RICHIE MADANO",
                 movie: "OUT FOR JUSTICE (1991)",
                 style: "TRACKSUIT",
-                primary: "#ff00ff",
-                accent: "#ffe600",
+                primary: 0xff00ff,
+                accent: 0xffe600,
                 taunt: "\"ANYBODY SEEN RICHIE?!\" — TAKE HIM DOWN TO UNLOCK A TAPE!"
             },
             {
                 name: "WILLIAM STRANNIX",
                 movie: "UNDER SIEGE (1992)",
                 style: "BERET",
-                primary: "#ff2a6d",
-                accent: "#05d9e8",
+                primary: 0xff2a6d,
+                accent: 0x05d9e8,
                 taunt: "\"WELCOME TO THE REVOLUTION!\" — BREAK STRANNIX TO UNLOCK A TAPE!"
             },
             {
                 name: "SCREWFACE",
                 movie: "MARKED FOR DEATH (1990)",
                 style: "DREADS",
-                primary: "#b829ff",
-                accent: "#ffe600",
+                primary: 0xb829ff,
+                accent: 0xffe600,
                 taunt: "\"EVERYBODY WANT TO GO TO HEAVEN...\" — DEFEAT SCREWFACE FOR A TAPE!"
             },
             {
                 name: "COMMANDER KRILL",
                 movie: "UNDER SIEGE (1992)",
                 style: "NAVAL",
-                primary: "#ff5e00",
-                accent: "#ffffff",
+                primary: 0xff5e00,
+                accent: 0xffffff,
                 taunt: "\"LOCK THE COOK IN THE FREEZER!\" — KICK KRILL TO UNLOCK A TAPE!"
             },
             {
                 name: "SENATOR TRENT",
                 movie: "HARD TO KILL (1990)",
                 style: "SUIT",
-                primary: "#ff0099",
-                accent: "#00f3ff",
+                primary: 0xff0099,
+                accent: 0x00f3ff,
                 taunt: "\"YOU'RE HARD TO KILL, MASON!\" — TAKE DOWN TRENT FOR A TAPE!"
             }
         ];
@@ -1315,43 +1355,458 @@
         let dojoCpuHp = 3;
         let dojoRound = 1;
         let dojoAnimating = false;
-        let dojoAnimFrameId = null;
-        let dojoFrameCount = 0;
+        let dojo3dFrameId = null;
 
-        let dojoAnimState = {
+        // Three.js Scene Globals
+        let dojoScene, dojoCamera, dojoRenderer;
+        let seagalRig = null;
+        let villainRig = null;
+        let p1SpotLight, cpuSpotLight;
+        let sparkParticles = [];
+        let emberParticles = null;
+        let dojoClock = new THREE.Clock();
+
+        let dojo3dState = {
             p1Pose: 'IDLE',
             cpuPose: 'IDLE',
-            p1X: 210,
-            cpuX: 490,
-            sparkX: null,
-            sparkY: null,
-            sparkColor: '#fff',
-            sparkTimer: 0,
-            shockwaveRadius: 0,
-            shockwaveAlpha: 0,
-            flashAlpha: 0,
-            hitStopFrames: 0,
-            speechBubbleText: '',
-            speechBubbleTimer: 0,
-            speechBubbleColor: '#00f3ff',
-            floatingText: '',
-            floatingColor: '#fff',
-            floatingTimer: 0
+            p1TargetX: -1.8,
+            cpuTargetX: 1.8,
+            camTargetPos: new THREE.Vector3(0, 2.3, 6.2),
+            camLookTarget: new THREE.Vector3(0, 1.35, 0),
+            victoryOrbit: false
         };
-
-        // Floating ambient dojo embers
-        const dojoEmbers = Array.from({ length: 24 }, () => ({
-            x: Math.random() * 700,
-            y: Math.random() * 240,
-            r: 1 + Math.random() * 2,
-            vy: -0.25 - Math.random() * 0.45,
-            vx: (Math.random() - 0.5) * 0.3,
-            color: Math.random() > 0.5 ? '#ff00ff' : '#00f3ff'
-        }));
 
         function getSeagalLine(category) {
             const list = SEAGAL_ONE_LINERS[category] || SEAGAL_ONE_LINERS["PUNCH"];
             return list[Math.floor(Math.random() * list.length)];
+        }
+
+        function showSpeechBubble3D(text, colorHex) {
+            const el = document.getElementById('seagalSpeechOverlay');
+            el.innerText = text.replace(/"/g, '');
+            el.style.borderColor = colorHex;
+            el.style.boxShadow = `0 0 15px ${colorHex}`;
+            el.style.display = 'block';
+        }
+
+        function hideSpeechBubble3D() {
+            document.getElementById('seagalSpeechOverlay').style.display = 'none';
+        }
+
+        function showCallout3D(text, colorHex) {
+            const el = document.getElementById('impactCalloutOverlay');
+            el.innerText = text;
+            el.style.color = colorHex;
+            el.style.textShadow = `0 0 14px ${colorHex}`;
+            el.style.display = 'block';
+            setTimeout(() => { el.style.display = 'none'; }, 750);
+        }
+
+        function initDojo3D() {
+            const container = document.getElementById('dojo3dContainer');
+            if (!container || typeof THREE === 'undefined') return;
+
+            if (!dojoRenderer) {
+                dojoScene = new THREE.Scene();
+                dojoScene.background = new THREE.Color(0x060211);
+                dojoScene.fog = new THREE.FogExp2(0x060211, 0.055);
+
+                const w = container.clientWidth || 740;
+                const h = container.clientHeight || 320;
+                dojoCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+                dojoCamera.position.set(0, 2.3, 6.2);
+
+                dojoRenderer = new THREE.WebGLRenderer({ antialias: true });
+                dojoRenderer.setSize(w, h);
+                dojoRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                dojoRenderer.shadowMap.enabled = true;
+                dojoRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+                container.innerHTML = '';
+                container.appendChild(dojoRenderer.domElement);
+
+                buildDojo3DEnvironment();
+                seagalRig = build3DFighterRig(true, currentVillain);
+                dojoScene.add(seagalRig.root);
+
+                window.addEventListener('resize', () => {
+                    if (!dojoRenderer || document.getElementById('dojoOverlay').style.display !== 'flex') return;
+                    const nw = container.clientWidth || 740;
+                    const nh = container.clientHeight || 320;
+                    dojoCamera.aspect = nw / nh;
+                    dojoCamera.updateProjectionMatrix();
+                    dojoRenderer.setSize(nw, nh);
+                });
+            }
+
+            // Rebuild Villain Rig for current opponent
+            if (villainRig) {
+                dojoScene.remove(villainRig.root);
+            }
+            villainRig = build3DFighterRig(false, currentVillain);
+            dojoScene.add(villainRig.root);
+        }
+
+        function buildDojo3DEnvironment() {
+            // Ambient & Rim Lighting
+            const hemiLight = new THREE.HemisphereLight(0x8a2be2, 0x050510, 0.85);
+            dojoScene.add(hemiLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            dirLight.position.set(2, 7, 5);
+            dirLight.castShadow = true;
+            dirLight.shadow.mapSize.width = 1024;
+            dirLight.shadow.mapSize.height = 1024;
+            dojoScene.add(dirLight);
+
+            p1SpotLight = new THREE.PointLight(0x00f3ff, 2.2, 7);
+            p1SpotLight.position.set(-2.2, 2.5, 1.5);
+            dojoScene.add(p1SpotLight);
+
+            cpuSpotLight = new THREE.PointLight(0xff00ff, 2.2, 7);
+            cpuSpotLight.position.set(2.2, 2.5, 1.5);
+            dojoScene.add(cpuSpotLight);
+
+            // Reflective Dark Wood & Tatami Floor
+            const floorGeo = new THREE.PlaneGeometry(24, 16);
+            const floorMat = new THREE.MeshStandardMaterial({
+                color: 0x10111a,
+                roughness: 0.22,
+                metalness: 0.65
+            });
+            const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+            floorMesh.rotation.x = -Math.PI / 2;
+            floorMesh.receiveShadow = true;
+            dojoScene.add(floorMesh);
+
+            // Neon Grid Overlay on Floor
+            const gridHelper = new THREE.GridHelper(18, 18, 0x00f3ff, 0x3b0d66);
+            gridHelper.position.y = 0.01;
+            dojoScene.add(gridHelper);
+
+            // Back Dojo Wall & Glowing Shoji Screens
+            const wallGeo = new THREE.PlaneGeometry(22, 8);
+            const wallMat = new THREE.MeshStandardMaterial({ color: 0x0b0718, roughness: 0.8 });
+            const wallMesh = new THREE.Mesh(wallGeo, wallMat);
+            wallMesh.position.set(0, 4, -3.5);
+            dojoScene.add(wallMesh);
+
+            const shojiPositions = [-5.2, -2.6, 2.6, 5.2];
+            shojiPositions.forEach((sx, idx) => {
+                const isCyan = idx % 2 === 0;
+                const shojiGeo = new THREE.BoxGeometry(2.0, 3.8, 0.12);
+                const shojiMat = new THREE.MeshStandardMaterial({
+                    color: isCyan ? 0x003344 : 0x330033,
+                    emissive: isCyan ? 0x00f3ff : 0xff00ff,
+                    emissiveIntensity: 0.35,
+                    roughness: 0.4
+                });
+                const shoji = new THREE.Mesh(shojiGeo, shojiMat);
+                shoji.position.set(sx, 2.0, -3.35);
+                dojoScene.add(shoji);
+            });
+
+            // Center Neon Kanji Plaque
+            const plaqueGeo = new THREE.BoxGeometry(1.6, 2.8, 0.15);
+            const plaqueMat = new THREE.MeshStandardMaterial({
+                color: 0x111118,
+                emissive: 0x9d00ff,
+                emissiveIntensity: 0.4
+            });
+            const plaque = new THREE.Mesh(plaqueGeo, plaqueMat);
+            plaque.position.set(0, 2.3, -3.3);
+            dojoScene.add(plaque);
+
+            // Floating 3D Neon Embers
+            const emberCount = 90;
+            const emberGeo = new THREE.BufferGeometry();
+            const emberPos = new Float32Array(emberCount * 3);
+            for (let i = 0; i < emberCount; i++) {
+                emberPos[i * 3] = (Math.random() - 0.5) * 12;
+                emberPos[i * 3 + 1] = Math.random() * 4.5;
+                emberPos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+            }
+            emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+            const emberMat = new THREE.PointsMaterial({
+                color: 0x00f3ff,
+                size: 0.06,
+                transparent: true,
+                opacity: 0.75
+            });
+            emberParticles = new THREE.Points(emberGeo, emberMat);
+            dojoScene.add(emberParticles);
+        }
+
+        function build3DFighterRig(isSeagal, villain) {
+            const root = new THREE.Group();
+            const dir = isSeagal ? 1 : -1;
+            root.position.set(isSeagal ? -1.8 : 1.8, 0, 0);
+
+            const skinColor = isSeagal ? 0xebb07a : (villain.style === 'DREADS' ? 0x8d5524 : 0xe0ac69);
+            const outfitColor = isSeagal ? 0x141722 : villain.primary;
+            const rimColor = isSeagal ? 0x00f3ff : villain.primary;
+
+            const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.45 });
+            const outfitMat = new THREE.MeshStandardMaterial({
+                color: outfitColor,
+                roughness: isSeagal ? 0.32 : 0.25,
+                metalness: isSeagal ? 0.25 : 0.45
+            });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x08080c, roughness: 0.3 });
+
+            // Hips / Pelvis Pivot
+            const hips = new THREE.Group();
+            hips.position.y = 1.05;
+            root.add(hips);
+
+            // Torso
+            const torsoGeo = new THREE.BoxGeometry(0.68, 0.85, 0.38);
+            const torso = new THREE.Mesh(torsoGeo, outfitMat);
+            torso.position.y = 0.42;
+            torso.castShadow = true;
+            hips.add(torso);
+
+            // Belt / Trim
+            const beltGeo = new THREE.BoxGeometry(0.72, 0.12, 0.42);
+            const beltMat = isSeagal ? darkMat : new THREE.MeshStandardMaterial({ color: villain.accent, metalness: 0.6, roughness: 0.2 });
+            const belt = new THREE.Mesh(beltGeo, beltMat);
+            belt.position.y = 0.06;
+            hips.add(belt);
+
+            // Head Group
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 1.05, 0);
+            hips.add(headGroup);
+
+            const headMesh = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.42, 0.38), skinMat);
+            headMesh.castShadow = true;
+            headGroup.add(headMesh);
+
+            let ponytail = null;
+            if (isSeagal) {
+                // Slicked Black Hair
+                const hair = new THREE.Mesh(new THREE.BoxGeometry(0.41, 0.14, 0.42), darkMat);
+                hair.position.set(0, 0.18, -0.02);
+                headGroup.add(hair);
+
+                // Swinging 3D Ponytail
+                ponytail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.14), darkMat);
+                ponytail.position.set(-0.24 * dir, 0.02, 0);
+                headGroup.add(ponytail);
+
+                // Reflective Amber Aviator Shades
+                const shadesMat = new THREE.MeshStandardMaterial({
+                    color: 0xffaa00,
+                    emissive: 0xff8800,
+                    emissiveIntensity: 0.5,
+                    metalness: 0.9,
+                    roughness: 0.1
+                });
+                const shades = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.09, 0.34), shadesMat);
+                shades.position.set(0.18 * dir, 0.05, 0);
+                headGroup.add(shades);
+
+                // Goatee
+                const goatee = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.16), darkMat);
+                goatee.position.set(0.18 * dir, -0.13, 0);
+                headGroup.add(goatee);
+            } else {
+                // Villain Headgear
+                if (villain.style === 'BERET') {
+                    const beret = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.12, 0.44), new THREE.MeshStandardMaterial({ color: 0xff0033 }));
+                    beret.position.set(-0.04 * dir, 0.22, 0);
+                    headGroup.add(beret);
+                } else if (villain.style === 'NAVAL') {
+                    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.46), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+                    cap.position.set(0, 0.23, 0);
+                    headGroup.add(cap);
+                } else {
+                    const hair = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.42), darkMat);
+                    hair.position.set(0, 0.19, 0);
+                    headGroup.add(hair);
+                }
+                // Villain Gold Chain on Tracksuit
+                if (villain.style === 'TRACKSUIT') {
+                    const chain = new THREE.Mesh(
+                        new THREE.TorusGeometry(0.14, 0.022, 8, 16, Math.PI),
+                        new THREE.MeshStandardMaterial({ color: 0xffe600, emissive: 0xaa8800, metalness: 0.9, roughness: 0.1 })
+                    );
+                    chain.position.set(0.2 * dir, 0.72, 0);
+                    chain.rotation.y = Math.PI / 2;
+                    chain.rotation.z = Math.PI;
+                    hips.add(chain);
+                }
+            }
+
+            // Articulated Arms
+            const makeArm = (zOffset) => {
+                const shoulder = new THREE.Group();
+                shoulder.position.set(0, 0.75, zOffset);
+                hips.add(shoulder);
+
+                const armMesh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.58, 0.22), outfitMat);
+                armMesh.position.y = -0.24;
+                armMesh.castShadow = true;
+                shoulder.add(armMesh);
+
+                const fist = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), skinMat);
+                fist.position.y = -0.58;
+                shoulder.add(fist);
+
+                return shoulder;
+            };
+
+            const frontArm = makeArm(0.26 * dir);
+            const backArm = makeArm(-0.26 * dir);
+
+            // Articulated Legs
+            const makeLeg = (zOffset) => {
+                const hipJoint = new THREE.Group();
+                hipJoint.position.set(0, 0.0, zOffset);
+                hips.add(hipJoint);
+
+                const legMesh = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.88, 0.26), outfitMat);
+                legMesh.position.y = -0.44;
+                legMesh.castShadow = true;
+                hipJoint.add(legMesh);
+
+                const boot = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.28), darkMat);
+                boot.position.set(0.05 * dir, -0.92, 0);
+                hipJoint.add(boot);
+
+                return hipJoint;
+            };
+
+            const frontLeg = makeLeg(0.16 * dir);
+            const backLeg = makeLeg(-0.16 * dir);
+
+            // Neon Ground Ring Aura
+            const ringGeo = new THREE.RingGeometry(0.55, 0.68, 32);
+            const ringMat = new THREE.MeshBasicMaterial({ color: rimColor, side: THREE.DoubleSide, transparent: true, opacity: 0.65 });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.rotation.x = -Math.PI / 2;
+            ring.position.y = 0.02;
+            root.add(ring);
+
+            return {
+                root, hips, headGroup, ponytail, frontArm, backArm, frontLeg, backLeg, dir
+            };
+        }
+
+        function spawn3DSparks(x, y, z, colorHex) {
+            const geo = new THREE.BoxGeometry(0.09, 0.09, 0.09);
+            const mat = new THREE.MeshBasicMaterial({ color: colorHex });
+            for (let i = 0; i < 24; i++) {
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.set(x, y, z);
+                const vel = new THREE.Vector3(
+                    (Math.random() - 0.5) * 7,
+                    (Math.random() - 0.2) * 6,
+                    (Math.random() - 0.5) * 7
+                );
+                dojoScene.add(mesh);
+                sparkParticles.push({ mesh, vel, life: 0.55 });
+            }
+        }
+
+        function updateRigAnimation(rig, pose, time) {
+            if (!rig) return;
+            const d = rig.dir;
+            const bob = Math.sin(time * 5 + (d > 0 ? 0 : 1.5)) * 0.04;
+
+            // Reset defaults smoothly
+            rig.hips.position.y = 1.05 + (pose === 'KO' ? -0.82 : bob);
+            rig.hips.rotation.z = pose === 'KO' ? (Math.PI / 2) * d : (pose === 'HURT' ? 0.28 * d : 0);
+            rig.hips.rotation.y = 0;
+
+            if (rig.ponytail) {
+                rig.ponytail.rotation.z = Math.sin(time * 7) * 0.18;
+            }
+
+            // Default Fighting Guard
+            rig.frontArm.rotation.set(0, 0, 1.15 * d);
+            rig.backArm.rotation.set(0, 0, 0.85 * d);
+            rig.frontLeg.rotation.set(0, 0, 0.15 * d);
+            rig.backLeg.rotation.set(0, 0, -0.15 * d);
+
+            if (pose === 'PUNCH') {
+                rig.hips.rotation.y = -0.35 * d;
+                rig.frontArm.rotation.set(0, 0, 1.62 * d);
+                rig.backArm.rotation.set(0, 0, -0.4 * d);
+            } else if (pose === 'KICK') {
+                rig.hips.rotation.z = 0.22 * d;
+                rig.frontLeg.rotation.set(0, 0, 1.68 * d);
+                rig.backLeg.rotation.set(0, 0, -0.22 * d);
+                rig.frontArm.rotation.set(0, 0, 0.5 * d);
+            } else if (pose === 'BREAK ARM') {
+                rig.frontArm.rotation.set(0.25, 0, 1.55 * d);
+                rig.backArm.rotation.set(-0.25, 0, 1.55 * d);
+            } else if (pose === 'WIN') {
+                rig.frontArm.rotation.set(0, 0, 2.85 * d);
+                rig.backArm.rotation.set(0, 0, 0.35 * d);
+            } else if (pose === 'HURT') {
+                rig.frontArm.rotation.set(0, 0, -0.5 * d);
+                rig.backArm.rotation.set(0, 0, -0.5 * d);
+            }
+        }
+
+        function dojo3dRenderLoop() {
+            if (!dojoRenderer) return;
+            const dt = dojoClock.getDelta();
+            const elapsed = dojoClock.getElapsedTime();
+
+            // Smooth Fighter Positions
+            if (seagalRig) {
+                seagalRig.root.position.x += (dojo3dState.p1TargetX - seagalRig.root.position.x) * 0.18;
+                p1SpotLight.position.x = seagalRig.root.position.x;
+                updateRigAnimation(seagalRig, dojo3dState.p1Pose, elapsed);
+            }
+            if (villainRig) {
+                villainRig.root.position.x += (dojo3dState.cpuTargetX - villainRig.root.position.x) * 0.18;
+                cpuSpotLight.position.x = villainRig.root.position.x;
+                updateRigAnimation(villainRig, dojo3dState.cpuPose, elapsed);
+            }
+
+            // Dynamic Camera Tracking & Victory Orbit
+            if (dojo3dState.victoryOrbit && seagalRig) {
+                const angle = elapsed * 1.4;
+                dojoCamera.position.x = seagalRig.root.position.x + Math.sin(angle) * 3.4;
+                dojoCamera.position.z = Math.cos(angle) * 3.4;
+                dojoCamera.position.y = 2.0;
+                dojoCamera.lookAt(seagalRig.root.position.x, 1.4, 0);
+            } else {
+                const swayX = Math.sin(elapsed * 0.8) * 0.25;
+                dojoCamera.position.x += (dojo3dState.camTargetPos.x + swayX - dojoCamera.position.x) * 0.1;
+                dojoCamera.position.y += (dojo3dState.camTargetPos.y - dojoCamera.position.y) * 0.1;
+                dojoCamera.position.z += (dojo3dState.camTargetPos.z - dojoCamera.position.z) * 0.1;
+                dojoCamera.lookAt(dojo3dState.camLookTarget);
+            }
+
+            // Update 3D Impact Sparks
+            for (let i = sparkParticles.length - 1; i >= 0; i--) {
+                const p = sparkParticles[i];
+                p.life -= dt;
+                p.vel.y -= 14 * dt;
+                p.mesh.position.addScaledVector(p.vel, dt);
+                p.mesh.rotation.x += 8 * dt;
+                p.mesh.rotation.y += 8 * dt;
+                if (p.life <= 0) {
+                    dojoScene.remove(p.mesh);
+                    sparkParticles.splice(i, 1);
+                }
+            }
+
+            // Drift Background Neon Embers
+            if (emberParticles) {
+                const posArr = emberParticles.geometry.attributes.position.array;
+                for (let i = 0; i < posArr.length; i += 3) {
+                    posArr[i + 1] += 0.35 * dt;
+                    if (posArr[i + 1] > 4.5) posArr[i + 1] = 0.1;
+                }
+                emberParticles.geometry.attributes.position.needsUpdate = true;
+            }
+
+            dojoRenderer.render(dojoScene, dojoCamera);
+            dojo3dFrameId = requestAnimationFrame(dojo3dRenderLoop);
         }
 
         function pickRandomVillain() {
@@ -1370,21 +1825,21 @@
             document.getElementById('dojoOverlay').style.display = 'flex';
             document.body.style.overflow = 'hidden';
             resetDojoMatch(true);
-            speakHostTerminal(`AIKIDO SHOWDOWN: STEVEN SEAGAL VS ${currentVillain.name}!`);
-            if (!dojoAnimFrameId) {
-                dojoGameLoop();
+            speakHostTerminal(`3D AIKIDO SHOWDOWN: STEVEN SEAGAL VS ${currentVillain.name}!`);
+            if (!dojo3dFrameId) {
+                dojo3dRenderLoop();
             }
         }
 
         function closeDojoModal() {
             document.getElementById('dojoOverlay').style.display = 'none';
             document.body.style.overflow = 'auto';
-            if (dojoAnimFrameId) {
-                cancelAnimationFrame(dojoAnimFrameId);
-                dojoAnimFrameId = null;
+            if (dojo3dFrameId) {
+                cancelAnimationFrame(dojo3dFrameId);
+                dojo3dFrameId = null;
             }
             playTapeEjectSweep();
-            speakHostTerminal("EXITING DOJO ARENA. RETURNING TO ARCHIVE SHELVES.");
+            speakHostTerminal("EXITING 3D DOJO ARENA. RETURNING TO ARCHIVE SHELVES.");
         }
 
         function triggerDojoShake() {
@@ -1413,17 +1868,17 @@
             dojoCpuHp = 3;
             dojoRound = 1;
             dojoAnimating = false;
-            dojoAnimState.p1Pose = 'IDLE';
-            dojoAnimState.cpuPose = 'IDLE';
-            dojoAnimState.p1X = 210;
-            dojoAnimState.cpuX = 490;
-            dojoAnimState.sparkTimer = 0;
-            dojoAnimState.floatingTimer = 0;
-            dojoAnimState.speechBubbleTimer = 0;
-            dojoAnimState.shockwaveAlpha = 0;
-            dojoAnimState.flashAlpha = 0;
+            dojo3dState.p1Pose = 'IDLE';
+            dojo3dState.cpuPose = 'IDLE';
+            dojo3dState.p1TargetX = -1.8;
+            dojo3dState.cpuTargetX = 1.8;
+            dojo3dState.camTargetPos.set(0, 2.3, 6.2);
+            dojo3dState.victoryOrbit = false;
+            hideSpeechBubble3D();
+            document.getElementById('koBannerOverlay').style.display = 'none';
             document.getElementById('dojoResetBtn').style.display = 'none';
             document.getElementById('dojoAnnouncerText').innerText = currentVillain.taunt;
+            initDojo3D();
             updateDojoHud();
             setDojoButtonsDisabled(false);
             if (!silent) sfxDojoClash();
@@ -1450,45 +1905,27 @@
                 outcome = 'CPU_WIN';
             }
 
-            dojoAnimState.p1X = 295;
-            dojoAnimState.cpuX = 405;
+            // Rush in toward center
+            dojo3dState.p1TargetX = -0.68;
+            dojo3dState.cpuTargetX = 0.68;
+            dojo3dState.camTargetPos.set(0, 1.95, 4.65);
 
             if (outcome === 'DRAW') {
-                dojoAnimState.p1Pose = p1Move;
-                dojoAnimState.cpuPose = cpuMove;
-                dojoAnimState.sparkX = 350;
-                dojoAnimState.sparkY = 175;
-                dojoAnimState.sparkColor = '#ffe600';
-                dojoAnimState.sparkTimer = 25;
-                dojoAnimState.shockwaveRadius = 12;
-                dojoAnimState.shockwaveAlpha = 0.8;
-                dojoAnimState.floatingText = 'AIKIDO PARRY!';
-                dojoAnimState.floatingColor = '#ffe600';
-                dojoAnimState.floatingTimer = 35;
+                dojo3dState.p1Pose = p1Move;
+                dojo3dState.cpuPose = cpuMove;
+                spawn3DSparks(0, 1.55, 0.2, 0xffe600);
+                showCallout3D('AIKIDO PARRY!', '#ffe600');
                 sfxDojoClash();
                 announcer.innerText = `BOTH THREW ${p1Move}! CLASH — NO DAMAGE.`;
             } else if (outcome === 'P1_WIN') {
                 dojoCpuHp--;
                 const oneLiner = getSeagalLine(p1Move);
-                dojoAnimState.p1Pose = p1Move;
-                dojoAnimState.cpuPose = 'HURT';
-                dojoAnimState.cpuX = 455;
-                dojoAnimState.sparkX = 395;
-                dojoAnimState.sparkY = p1Move === 'KICK' ? 190 : 160;
-                dojoAnimState.sparkColor = '#00f3ff';
-                dojoAnimState.sparkTimer = 32;
-                dojoAnimState.shockwaveRadius = 15;
-                dojoAnimState.shockwaveAlpha = 0.95;
-                dojoAnimState.flashAlpha = 0.28;
-                dojoAnimState.hitStopFrames = 5;
-                dojoAnimState.floatingText = p1Move === 'BREAK ARM' ? 'SNAP!! -1 HP' : `${p1Move}! -1 HP`;
-                dojoAnimState.floatingColor = '#00f3ff';
-                dojoAnimState.floatingTimer = 42;
-
-                // Show Seagal speech bubble on canvas
-                dojoAnimState.speechBubbleText = oneLiner.replace(/"/g, '');
-                dojoAnimState.speechBubbleColor = '#00f3ff';
-                dojoAnimState.speechBubbleTimer = 65;
+                dojo3dState.p1Pose = p1Move;
+                dojo3dState.cpuPose = 'HURT';
+                dojo3dState.cpuTargetX = 1.45;
+                spawn3DSparks(0.45, 1.55, 0.25, 0x00f3ff);
+                showCallout3D(p1Move === 'BREAK ARM' ? 'SNAP!! -1 HP' : `${p1Move}! -1 HP`, '#00f3ff');
+                showSpeechBubble3D(oneLiner, '#00f3ff');
 
                 triggerDojoShake();
                 if (p1Move === 'PUNCH') sfxDojoPunch();
@@ -1499,24 +1936,12 @@
             } else {
                 dojoP1Hp--;
                 const hurtLine = getSeagalLine('HURT');
-                dojoAnimState.p1Pose = 'HURT';
-                dojoAnimState.cpuPose = cpuMove;
-                dojoAnimState.p1X = 245;
-                dojoAnimState.sparkX = 305;
-                dojoAnimState.sparkY = cpuMove === 'KICK' ? 190 : 160;
-                dojoAnimState.sparkColor = '#ff00ff';
-                dojoAnimState.sparkTimer = 32;
-                dojoAnimState.shockwaveRadius = 15;
-                dojoAnimState.shockwaveAlpha = 0.95;
-                dojoAnimState.flashAlpha = 0.28;
-                dojoAnimState.hitStopFrames = 5;
-                dojoAnimState.floatingText = cpuMove === 'BREAK ARM' ? 'CRACK!! -1 HP' : `HIT! -1 HP`;
-                dojoAnimState.floatingColor = '#ff00ff';
-                dojoAnimState.floatingTimer = 42;
-
-                dojoAnimState.speechBubbleText = hurtLine.replace(/"/g, '');
-                dojoAnimState.speechBubbleColor = '#ff00ff';
-                dojoAnimState.speechBubbleTimer = 55;
+                dojo3dState.p1Pose = 'HURT';
+                dojo3dState.cpuPose = cpuMove;
+                dojo3dState.p1TargetX = -1.45;
+                spawn3DSparks(-0.45, 1.55, 0.25, 0xff00ff);
+                showCallout3D(cpuMove === 'BREAK ARM' ? 'CRACK!! -1 HP' : 'HIT! -1 HP', '#ff00ff');
+                showSpeechBubble3D(hurtLine, '#ff00ff');
 
                 triggerDojoShake();
                 if (cpuMove === 'PUNCH') sfxDojoPunch();
@@ -1530,37 +1955,39 @@
 
             setTimeout(() => {
                 if (dojoCpuHp <= 0) {
-                    dojoAnimState.p1Pose = 'WIN';
-                    dojoAnimState.cpuPose = 'KO';
-                    dojoAnimState.p1X = 280;
-                    dojoAnimState.cpuX = 480;
+                    dojo3dState.p1Pose = 'WIN';
+                    dojo3dState.cpuPose = 'KO';
+                    dojo3dState.p1TargetX = -0.6;
+                    dojo3dState.cpuTargetX = 1.5;
+                    dojo3dState.victoryOrbit = true;
+                    document.getElementById('koBannerOverlay').style.display = 'block';
                     sfxDojoVictory();
 
                     const winLine = getSeagalLine('WIN');
-                    dojoAnimState.speechBubbleText = winLine.replace(/"/g, '');
-                    dojoAnimState.speechBubbleColor = '#ffe600';
-                    dojoAnimState.speechBubbleTimer = 85;
+                    showSpeechBubble3D(winLine, '#ffe600');
 
                     const randomChoiceIndex = Math.floor(Math.random() * activePool.length);
                     const chosenTape = activePool[randomChoiceIndex];
 
                     announcer.innerHTML = `<span style="color:var(--neon-yellow)">SEAGAL: ${winLine} // UNLOCKING: ${chosenTape.title}</span>`;
-                    speakHostTerminal(`SEAGAL DEFEATED ${currentVillain.name}! UNLOCKING: ${chosenTape.title}.`);
+                    speakHostTerminal(`SEAGAL DEFEATED ${currentVillain.name} IN 3D! UNLOCKING: ${chosenTape.title}.`);
 
                     setTimeout(() => {
                         document.getElementById('dojoOverlay').style.display = 'none';
-                        if (dojoAnimFrameId) {
-                            cancelAnimationFrame(dojoAnimFrameId);
-                            dojoAnimFrameId = null;
+                        if (dojo3dFrameId) {
+                            cancelAnimationFrame(dojo3dFrameId);
+                            dojo3dFrameId = null;
                         }
                         dojoAnimating = false;
                         openModal(chosenTape);
-                    }, 1500);
+                    }, 1700);
                 } else if (dojoP1Hp <= 0) {
-                    dojoAnimState.p1Pose = 'KO';
-                    dojoAnimState.cpuPose = 'WIN';
-                    dojoAnimState.p1X = 210;
-                    dojoAnimState.cpuX = 425;
+                    dojo3dState.p1Pose = 'KO';
+                    dojo3dState.cpuPose = 'WIN';
+                    dojo3dState.p1TargetX = -1.6;
+                    dojo3dState.cpuTargetX = 0.8;
+                    dojo3dState.camTargetPos.set(0, 2.3, 6.2);
+                    document.getElementById('koBannerOverlay').style.display = 'block';
                     announcer.innerHTML = `<span style="color:var(--neon-pink)">${currentVillain.name} WINS! NO TAPE FOR YOU.</span>`;
                     speakHostTerminal(`${currentVillain.name} TOOK THE MATCH. HIT FIGHT AGAIN FOR REMATCH.`);
                     document.getElementById('dojoResetBtn').style.display = 'block';
@@ -1568,633 +1995,15 @@
                 } else {
                     dojoRound++;
                     updateDojoHud();
-                    dojoAnimState.p1Pose = 'IDLE';
-                    dojoAnimState.cpuPose = 'IDLE';
-                    dojoAnimState.p1X = 210;
-                    dojoAnimState.cpuX = 490;
+                    dojo3dState.p1Pose = 'IDLE';
+                    dojo3dState.cpuPose = 'IDLE';
+                    dojo3dState.p1TargetX = -1.8;
+                    dojo3dState.cpuTargetX = 1.8;
+                    dojo3dState.camTargetPos.set(0, 2.3, 6.2);
                     dojoAnimating = false;
                     setDojoButtonsDisabled(false);
                 }
-            }, 1050);
-        }
-
-        /* =========================================================
-           16-BIT SHADED DOJO ARENA & DETAILED CHARACTER SPRITES
-           ========================================================= */
-        function drawDojoBackground(ctx, canvas) {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // Multi-stop Cyberpunk Dojo Sky / Wall Gradient
-            const grad = ctx.createLinearGradient(0, 0, 0, 232);
-            grad.addColorStop(0, '#05010d');
-            grad.addColorStop(0.55, '#17042e');
-            grad.addColorStop(1, '#2a0747');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, 232);
-
-            // Glowing Outrun Sun with Horizontal Scanlines
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(350, 130, 84, 0, Math.PI * 2);
-            const sunGrad = ctx.createLinearGradient(0, 46, 0, 214);
-            sunGrad.addColorStop(0, 'rgba(255, 230, 0, 0.42)');
-            sunGrad.addColorStop(0.5, 'rgba(255, 0, 255, 0.34)');
-            sunGrad.addColorStop(1, 'rgba(157, 0, 255, 0.14)');
-            ctx.fillStyle = sunGrad;
-            ctx.fill();
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = 'rgba(255, 0, 255, 0.65)';
-            ctx.stroke();
-
-            ctx.fillStyle = '#140326';
-            for (let sy = 144; sy < 210; sy += 12) {
-                ctx.fillRect(260, sy, 180, 4);
-            }
-            ctx.restore();
-
-            // Wooden Dojo Pillars & Shoji Screens
-            const drawShojiPanel = (sx) => {
-                ctx.fillStyle = '#0b0b14';
-                ctx.fillRect(sx - 6, 16, 126, 216);
-                ctx.fillStyle = 'rgba(0, 243, 255, 0.06)';
-                ctx.fillRect(sx, 22, 114, 204);
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.4)';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(sx, 22, 114, 204);
-                ctx.lineWidth = 1;
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.2)';
-                ctx.beginPath();
-                ctx.moveTo(sx + 57, 22); ctx.lineTo(sx + 57, 226);
-                for (let ly = 62; ly < 226; ly += 40) {
-                    ctx.moveTo(sx, ly); ctx.lineTo(sx + 114, ly);
-                }
-                ctx.stroke();
-            };
-            drawShojiPanel(75);
-            drawShojiPanel(511);
-
-            // Center Dojo Kanji Scroll Banner (合気道)
-            ctx.fillStyle = '#080810';
-            ctx.fillRect(326, 20, 48, 102);
-            ctx.strokeStyle = '#ff00ff';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(326, 20, 48, 102);
-            ctx.fillStyle = '#ffe600';
-            ctx.font = 'bold 19px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('合', 350, 46);
-            ctx.fillText('気', 350, 75);
-            ctx.fillText('道', 350, 104);
-
-            // Hanging Neon Lanterns with Sway
-            const drawLantern = (lx) => {
-                const sway = Math.sin(dojoFrameCount * 0.05 + lx) * 2.5;
-                ctx.strokeStyle = '#777';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(lx, 0); ctx.lineTo(lx + sway, 24);
-                ctx.stroke();
-
-                ctx.fillStyle = '#ff00ff';
-                ctx.shadowColor = '#ff00ff';
-                ctx.shadowBlur = 14;
-                ctx.beginPath();
-                ctx.roundRect(lx - 11 + sway, 24, 22, 30, 5);
-                ctx.fill();
-                ctx.shadowBlur = 0;
-                ctx.fillStyle = '#ffe600';
-                ctx.fillRect(lx - 8 + sway, 22, 16, 3);
-                ctx.fillRect(lx - 8 + sway, 54, 16, 3);
-            };
-            drawLantern(40);
-            drawLantern(660);
-
-            // Ambient Floating Neon Embers
-            dojoEmbers.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.y < 10) { p.y = 228; p.x = Math.random() * 700; }
-                ctx.fillStyle = p.color;
-                ctx.globalAlpha = 0.55;
-                ctx.fillRect(p.x, p.y, p.r, p.r);
-            });
-            ctx.globalAlpha = 1;
-
-            // Tatami Mat Floor with Perspective Grid & Rim Glow
-            const floorGrad = ctx.createLinearGradient(0, 232, 0, 300);
-            floorGrad.addColorStop(0, '#0f101d');
-            floorGrad.addColorStop(1, '#030307');
-            ctx.fillStyle = floorGrad;
-            ctx.fillRect(0, 232, canvas.width, 68);
-
-            ctx.strokeStyle = 'rgba(0, 243, 255, 0.38)';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(0, 232); ctx.lineTo(canvas.width, 232);
-            ctx.moveTo(0, 260); ctx.lineTo(canvas.width, 260);
-            ctx.moveTo(0, 290); ctx.lineTo(canvas.width, 290);
-            for (let x = -120; x <= 820; x += 70) {
-                ctx.moveTo(x, 232);
-                ctx.lineTo(350 + (x - 350) * 1.48, 300);
-            }
-            ctx.stroke();
-
-            // Impact Flash Overlay
-            if (dojoAnimState.flashAlpha > 0) {
-                ctx.fillStyle = `rgba(255, 255, 255, ${dojoAnimState.flashAlpha})`;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                dojoAnimState.flashAlpha -= 0.045;
-            }
-        }
-
-        function drawGroundShadow(ctx, x, y, rimColor) {
-            ctx.save();
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
-            ctx.beginPath();
-            ctx.ellipse(x, y + 4, 46, 10, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = rimColor;
-            ctx.globalAlpha = 0.35;
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        /* =========================================================
-           16-BIT SHADED STEVEN SEAGAL SPRITE RENDERER
-           ========================================================= */
-        function drawSeagalFighter(ctx, x, y, pose) {
-            drawGroundShadow(ctx, x, y, '#00f3ff');
-            ctx.save();
-            ctx.translate(x, y);
-
-            const bob = pose === 'IDLE' ? Math.sin(dojoFrameCount * 0.12) * 3 : 0;
-            const skin = '#f2b880';
-            const skinShade = '#c98a54';
-            const giDark = '#0e1018';
-            const giMid = '#1b2030';
-            const rimCyan = '#00f3ff';
-
-            if (pose === 'KO') {
-                ctx.fillStyle = giDark;
-                ctx.strokeStyle = rimCyan;
-                ctx.lineWidth = 2;
-                ctx.fillRect(-62, -22, 100, 20);
-                ctx.strokeRect(-62, -22, 100, 20);
-                ctx.fillStyle = skin;
-                ctx.fillRect(40, -25, 24, 22);
-                ctx.fillStyle = '#07070a';
-                ctx.fillRect(40, -27, 24, 7);
-                ctx.fillRect(64, -23, 16, 6);
-                ctx.restore();
-                return;
-            }
-
-            if (pose === 'HURT') ctx.rotate(-0.22);
-
-            // 1. BACK ARM (Depth Layer)
-            ctx.fillStyle = giDark;
-            ctx.fillRect(-32, -110 + bob, 15, 34);
-            ctx.fillStyle = skinShade;
-            ctx.fillRect(-32, -78 + bob, 13, 12);
-
-            // 2. LEGS (Shaded Hakama Pants + Boots)
-            if (pose === 'KICK') {
-                // Planted standing leg
-                ctx.fillStyle = giDark;
-                ctx.fillRect(-18, -64, 22, 54);
-                ctx.fillStyle = giMid;
-                ctx.fillRect(-14, -64, 8, 54);
-                ctx.fillStyle = '#050508';
-                ctx.fillRect(-20, -10, 26, 10); // Boot
-
-                // High Side-Kick Motion Blur Arc
-                ctx.save();
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.45)';
-                ctx.lineWidth = 6;
-                ctx.beginPath();
-                ctx.arc(8, -50, 76, -0.65, -0.15);
-                ctx.stroke();
-                ctx.restore();
-
-                // Extended Kick Leg
-                ctx.fillStyle = giDark;
-                ctx.strokeStyle = rimCyan;
-                ctx.lineWidth = 2;
-                ctx.fillRect(4, -88, 76, 20);
-                ctx.strokeRect(4, -88, 76, 20);
-                ctx.fillStyle = giMid;
-                ctx.fillRect(8, -84, 66, 7);
-                // Kick Boot
-                ctx.fillStyle = '#fff';
-                ctx.shadowColor = rimCyan;
-                ctx.shadowBlur = 10;
-                ctx.fillRect(74, -90, 14, 24);
-                ctx.shadowBlur = 0;
-            } else {
-                // Left & Right Wide Stance Legs
-                ctx.fillStyle = giDark;
-                ctx.strokeStyle = rimCyan;
-                ctx.lineWidth = 1.5;
-                // Back Leg
-                ctx.fillRect(-28, -64 + bob * 0.3, 22, 54 - bob * 0.3);
-                ctx.strokeRect(-28, -64 + bob * 0.3, 22, 54 - bob * 0.3);
-                ctx.fillStyle = giMid;
-                ctx.fillRect(-22, -62 + bob * 0.3, 8, 50 - bob * 0.3);
-                ctx.fillStyle = '#050508';
-                ctx.fillRect(-30, -10, 26, 10);
-
-                // Front Leg
-                ctx.fillStyle = giDark;
-                ctx.fillRect(8, -64 + bob * 0.3, 22, 54 - bob * 0.3);
-                ctx.strokeRect(8, -64 + bob * 0.3, 22, 54 - bob * 0.3);
-                ctx.fillStyle = giMid;
-                ctx.fillRect(14, -62 + bob * 0.3, 8, 50 - bob * 0.3);
-                ctx.fillStyle = '#050508';
-                ctx.fillRect(8, -10, 28, 10);
-            }
-
-            // 3. TORSO (Broad Shaded Black Aikido Gi)
-            ctx.fillStyle = giDark;
-            ctx.strokeStyle = rimCyan;
-            ctx.lineWidth = 2;
-            ctx.shadowColor = rimCyan;
-            ctx.shadowBlur = 10;
-            ctx.fillRect(-26, -126 + bob, 54, 64);
-            ctx.strokeRect(-26, -126 + bob, 54, 64);
-            ctx.shadowBlur = 0;
-
-            // Chest Muscle / Gi Fabric Highlight
-            ctx.fillStyle = giMid;
-            ctx.fillRect(-18, -122 + bob, 36, 44);
-
-            // Gi Cross-Collar Lapels
-            ctx.strokeStyle = '#4c5678';
-            ctx.lineWidth = 3.5;
-            ctx.beginPath();
-            ctx.moveTo(-8, -126 + bob); ctx.lineTo(12, -92 + bob);
-            ctx.moveTo(16, -126 + bob); ctx.lineTo(2, -98 + bob);
-            ctx.stroke();
-
-            // 4. BLACK BELT + GOLD TRIM + SWAYING TAILS
-            ctx.fillStyle = '#050508';
-            ctx.fillRect(-27, -74 + bob, 56, 10);
-            ctx.strokeStyle = '#ffe600';
-            ctx.lineWidth = 1.5;
-            ctx.strokeRect(-27, -74 + bob, 56, 10);
-
-            const beltWave = Math.sin(dojoFrameCount * 0.18) * 3.5;
-            ctx.fillStyle = '#050508';
-            ctx.fillRect(10, -64 + bob, 8, 24 + beltWave);
-            ctx.fillRect(20, -64 + bob, 8, 20 - beltWave);
-
-            // 5. HEAD + SHADED JAW + SLICKED HAIR + PONYTAIL
-            ctx.fillStyle = skin;
-            ctx.fillRect(-14, -158 + bob, 30, 32);
-            // Jaw/neck shadow
-            ctx.fillStyle = skinShade;
-            ctx.fillRect(-14, -132 + bob, 30, 6);
-
-            // Slicked-back Jet Black Hair + Gloss Highlight
-            ctx.fillStyle = '#07070a';
-            ctx.fillRect(-17, -162 + bob, 33, 11);
-            ctx.fillRect(-18, -155 + bob, 9, 24);
-            ctx.fillStyle = '#2d334a';
-            ctx.fillRect(-12, -160 + bob, 22, 3); // Hair shine
-
-            // Iconic Swinging Ponytail
-            const ponyWave = Math.sin(dojoFrameCount * 0.18) * 4.5;
-            ctx.fillStyle = '#07070a';
-            ctx.fillRect(-29, -151 + bob + ponyWave * 0.5, 12, 9);
-            ctx.fillRect(-37, -144 + bob + ponyWave, 11, 16);
-
-            // Reflective Amber/Yellow Aviator Sunglasses
-            ctx.fillStyle = '#ffe600';
-            ctx.shadowColor = '#ffe600';
-            ctx.shadowBlur = 8;
-            ctx.fillRect(1, -149 + bob, 17, 7);
-            ctx.shadowBlur = 0;
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(3, -148 + bob, 6, 2); // Lens glare
-            ctx.fillStyle = '#111';
-            ctx.fillRect(-2, -148 + bob, 20, 2); // Frame bar
-
-            // Goatee
-            ctx.fillStyle = '#111';
-            ctx.fillRect(7, -135 + bob, 10, 8);
-
-            // 6. FRONT ARM & COMBAT STRIKES
-            if (pose === 'PUNCH') {
-                // Speed-line motion trail
-                ctx.fillStyle = 'rgba(0, 243, 255, 0.35)';
-                ctx.fillRect(18, -118, 68, 22);
-
-                ctx.fillStyle = giDark;
-                ctx.strokeStyle = rimCyan;
-                ctx.lineWidth = 2;
-                ctx.fillRect(20, -115, 56, 17);
-                ctx.strokeRect(20, -115, 56, 17);
-                ctx.fillStyle = giMid;
-                ctx.fillRect(24, -112, 46, 6);
-
-                // Glowing Fist Impact
-                ctx.fillStyle = skin;
-                ctx.fillRect(76, -116, 15, 19);
-                ctx.strokeStyle = '#fff';
-                ctx.strokeRect(76, -116, 15, 19);
-            } else if (pose === 'BREAK ARM') {
-                // Two-handed Aikido wrist-lock & bone-snap pose
-                ctx.fillStyle = giDark;
-                ctx.strokeStyle = '#ff00ff';
-                ctx.lineWidth = 2;
-                ctx.fillRect(18, -114, 48, 15);
-                ctx.strokeRect(18, -114, 48, 15);
-                ctx.fillRect(18, -95, 48, 15);
-                ctx.strokeRect(18, -95, 48, 15);
-
-                // Glowing Snapped Bone Bar
-                ctx.fillStyle = '#ffe600';
-                ctx.shadowColor = '#ffe600';
-                ctx.shadowBlur = 14;
-                ctx.save();
-                ctx.translate(68, -120);
-                ctx.rotate(0.42);
-                ctx.fillRect(0, 0, 12, 28);
-                ctx.restore();
-                ctx.save();
-                ctx.translate(74, -90);
-                ctx.rotate(-0.48);
-                ctx.fillRect(0, 0, 12, 28);
-                ctx.restore();
-                ctx.shadowBlur = 0;
-            } else if (pose === 'WIN') {
-                // Stoic Victory Raised Fist
-                ctx.fillStyle = giDark;
-                ctx.strokeStyle = rimCyan;
-                ctx.lineWidth = 2;
-                ctx.fillRect(15, -172, 17, 56);
-                ctx.strokeRect(15, -172, 17, 56);
-                ctx.fillStyle = skin;
-                ctx.fillRect(15, -185, 17, 14);
-            } else {
-                // Classic Seagal Open-Hand Knife-Edge Aikido Guard
-                ctx.fillStyle = giDark;
-                ctx.strokeStyle = rimCyan;
-                ctx.lineWidth = 2;
-                ctx.fillRect(18, -115 + bob, 28, 15);
-                ctx.strokeRect(18, -115 + bob, 28, 15);
-                ctx.fillStyle = giMid;
-                ctx.fillRect(21, -112 + bob, 20, 6);
-                // Open Knife-Hand Blade
-                ctx.fillStyle = skin;
-                ctx.fillRect(46, -120 + bob, 12, 20);
-            }
-
-            ctx.restore();
-        }
-
-        /* =========================================================
-           16-BIT SHADED VILLAIN SPRITE RENDERER
-           ========================================================= */
-        function drawVillainFighter(ctx, x, y, pose, villain) {
-            drawGroundShadow(ctx, x, y, villain.primary);
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.scale(-1, 1);
-
-            const bob = pose === 'IDLE' ? Math.sin(dojoFrameCount * 0.13 + 1.5) * 3 : 0;
-            const skin = villain.style === 'DREADS' ? '#8d5524' : '#e0ac69';
-            const skinShade = villain.style === 'DREADS' ? '#633915' : '#b88242';
-            const outfit = villain.primary;
-            const accent = villain.accent;
-
-            if (pose === 'KO') {
-                ctx.fillStyle = outfit;
-                ctx.fillRect(-62, -22, 100, 20);
-                ctx.fillStyle = skin;
-                ctx.fillRect(40, -25, 24, 22);
-                ctx.restore();
-                return;
-            }
-
-            if (pose === 'HURT') ctx.rotate(-0.24);
-
-            // Back Arm
-            ctx.fillStyle = '#14141f';
-            ctx.fillRect(-30, -108 + bob, 14, 32);
-
-            // Legs
-            ctx.fillStyle = '#151520';
-            ctx.strokeStyle = outfit;
-            ctx.lineWidth = 2;
-            if (pose === 'KICK') {
-                ctx.fillRect(-18, -64, 22, 54);
-                ctx.strokeRect(-18, -64, 22, 54);
-                ctx.fillRect(4, -88, 76, 20);
-                ctx.strokeRect(4, -88, 76, 20);
-                ctx.fillStyle = '#fff';
-                ctx.fillRect(74, -90, 14, 24);
-            } else {
-                ctx.fillRect(-28, -64 + bob * 0.3, 22, 54 - bob * 0.3);
-                ctx.strokeRect(-28, -64 + bob * 0.3, 22, 54 - bob * 0.3);
-                ctx.fillRect(8, -64 + bob * 0.3, 22, 54 - bob * 0.3);
-                ctx.strokeRect(8, -64 + bob * 0.3, 22, 54 - bob * 0.3);
-                ctx.fillStyle = '#08080c';
-                ctx.fillRect(-30, -10, 26, 10);
-                ctx.fillRect(8, -10, 28, 10);
-            }
-
-            // Torso
-            ctx.fillStyle = outfit;
-            ctx.shadowColor = outfit;
-            ctx.shadowBlur = 10;
-            ctx.fillRect(-25, -124 + bob, 52, 62);
-            ctx.shadowBlur = 0;
-
-            // Shaded Jacket / Vest Details
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-            ctx.fillRect(-25, -124 + bob, 16, 62);
-
-            if (villain.style === 'TRACKSUIT') {
-                // Richie Madano's open chest + gold chain + racing stripes
-                ctx.fillStyle = skin;
-                ctx.fillRect(6, -124 + bob, 14, 24);
-                ctx.strokeStyle = '#ffe600';
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
-                ctx.arc(13, -114 + bob, 8, 0, Math.PI);
-                ctx.stroke();
-            } else if (villain.style === 'SUIT') {
-                ctx.fillStyle = '#fff';
-                ctx.fillRect(8, -124 + bob, 12, 28);
-                ctx.fillStyle = accent;
-                ctx.fillRect(12, -122 + bob, 4, 24);
-            } else {
-                ctx.fillStyle = accent;
-                ctx.fillRect(-25, -74 + bob, 52, 8);
-            }
-
-            // Head
-            ctx.fillStyle = skin;
-            ctx.fillRect(-14, -156 + bob, 29, 30);
-            ctx.fillStyle = skinShade;
-            ctx.fillRect(-14, -131 + bob, 29, 5);
-
-            // Headgear / Hair
-            if (villain.style === 'BERET') {
-                ctx.fillStyle = '#ff0033';
-                ctx.fillRect(-19, -165 + bob, 36, 10);
-            } else if (villain.style === 'DREADS') {
-                ctx.fillStyle = '#111';
-                ctx.fillRect(-19, -160 + bob, 36, 10);
-                for (let dx = -21; dx <= 5; dx += 6) {
-                    ctx.fillRect(dx, -151 + bob, 4, 26);
-                }
-            } else if (villain.style === 'NAVAL') {
-                ctx.fillStyle = '#fff';
-                ctx.fillRect(-17, -166 + bob, 36, 10);
-                ctx.fillStyle = '#111';
-                ctx.fillRect(-15, -157 + bob, 34, 4);
-            } else {
-                ctx.fillStyle = '#1d1d26';
-                ctx.fillRect(-16, -161 + bob, 32, 9);
-            }
-
-            // Menacing Glowing Eyes
-            ctx.fillStyle = '#ffe600';
-            ctx.fillRect(7, -147 + bob, 8, 4);
-
-            // Front Arm
-            ctx.fillStyle = outfit;
-            if (pose === 'PUNCH') {
-                ctx.fillRect(20, -113, 56, 16);
-                ctx.fillStyle = skin;
-                ctx.fillRect(76, -114, 15, 18);
-            } else if (pose === 'BREAK ARM') {
-                ctx.fillRect(18, -112, 48, 15);
-                ctx.fillRect(18, -93, 48, 15);
-            } else if (pose === 'WIN') {
-                ctx.fillRect(15, -170, 16, 54);
-            } else {
-                ctx.fillRect(18, -113 + bob, 26, 15);
-                ctx.fillStyle = skin;
-                ctx.fillRect(44, -115 + bob, 12, 17);
-            }
-
-            ctx.restore();
-        }
-
-        /* =========================================================
-           COMIC SPEECH BUBBLE + SHOCKWAVE + HIT-SPARK EFFECTS
-           ========================================================= */
-        function drawDojoEffects(ctx) {
-            // Expanding Shockwave Ring
-            if (dojoAnimState.shockwaveAlpha > 0 && dojoAnimState.sparkX !== null) {
-                ctx.save();
-                ctx.strokeStyle = dojoAnimState.sparkColor;
-                ctx.globalAlpha = dojoAnimState.shockwaveAlpha;
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.arc(dojoAnimState.sparkX, dojoAnimState.sparkY, dojoAnimState.shockwaveRadius, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-                dojoAnimState.shockwaveRadius += 4.5;
-                dojoAnimState.shockwaveAlpha -= 0.055;
-            }
-
-            // Starburst Hit-Sparks
-            if (dojoAnimState.sparkTimer > 0 && dojoAnimState.sparkX !== null) {
-                ctx.save();
-                ctx.strokeStyle = dojoAnimState.sparkColor;
-                ctx.shadowColor = dojoAnimState.sparkColor;
-                ctx.shadowBlur = 18;
-                ctx.lineWidth = 3.5;
-                const radius = (34 - dojoAnimState.sparkTimer) * 2.2;
-                for (let i = 0; i < 12; i++) {
-                    const angle = (Math.PI * 2 / 12) * i + dojoFrameCount * 0.12;
-                    ctx.beginPath();
-                    ctx.moveTo(dojoAnimState.sparkX + Math.cos(angle) * 6, dojoAnimState.sparkY + Math.sin(angle) * 6);
-                    ctx.lineTo(dojoAnimState.sparkX + Math.cos(angle) * radius, dojoAnimState.sparkY + Math.sin(angle) * radius);
-                    ctx.stroke();
-                }
-                ctx.restore();
-                dojoAnimState.sparkTimer--;
-            }
-
-            // Floating Damage Callout
-            if (dojoAnimState.floatingTimer > 0) {
-                ctx.save();
-                ctx.font = '900 22px Orbitron, sans-serif';
-                ctx.fillStyle = dojoAnimState.floatingColor;
-                ctx.shadowColor = dojoAnimState.floatingColor;
-                ctx.shadowBlur = 14;
-                ctx.textAlign = 'center';
-                const floatY = 115 - (42 - dojoAnimState.floatingTimer) * 0.65;
-                ctx.fillText(dojoAnimState.floatingText, 350, floatY);
-                ctx.restore();
-                dojoAnimState.floatingTimer--;
-            }
-
-            // Seagal Arcade One-Liner Speech Bubble above Player
-            if (dojoAnimState.speechBubbleTimer > 0 && dojoAnimState.speechBubbleText) {
-                ctx.save();
-                ctx.font = 'bold 15px VT323, monospace';
-                const text = dojoAnimState.speechBubbleText;
-                const metrics = ctx.measureText(text);
-                const boxW = Math.min(340, Math.max(150, metrics.width + 24));
-                const boxH = 30;
-                const boxX = Math.max(12, Math.min(340 - boxW, dojoAnimState.p1X - boxW * 0.35));
-                const boxY = 18;
-
-                // Bubble Box
-                ctx.fillStyle = 'rgba(5, 5, 12, 0.94)';
-                ctx.strokeStyle = dojoAnimState.speechBubbleColor;
-                ctx.shadowColor = dojoAnimState.speechBubbleColor;
-                ctx.shadowBlur = 12;
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.roundRect(boxX, boxY, boxW, boxH, 4);
-                ctx.fill();
-                ctx.stroke();
-
-                // Bubble Pointer Tail toward Seagal
-                ctx.shadowBlur = 0;
-                ctx.beginPath();
-                ctx.moveTo(dojoAnimState.p1X - 6, boxY + boxH);
-                ctx.lineTo(dojoAnimState.p1X + 4, boxY + boxH + 10);
-                ctx.lineTo(dojoAnimState.p1X + 10, boxY + boxH);
-                ctx.closePath();
-                ctx.fillStyle = dojoAnimState.speechBubbleColor;
-                ctx.fill();
-
-                // Bubble Text
-                ctx.fillStyle = '#fff';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(text, boxX + boxW / 2, boxY + boxH / 2 + 1, boxW - 14);
-                ctx.restore();
-                dojoAnimState.speechBubbleTimer--;
-            }
-        }
-
-        function dojoGameLoop() {
-            const canvas = document.getElementById('dojoCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-
-            // Arcade Hit-Stop Freeze Frame effect on heavy impacts
-            if (dojoAnimState.hitStopFrames > 0) {
-                dojoAnimState.hitStopFrames--;
-                dojoAnimFrameId = requestAnimationFrame(dojoGameLoop);
-                return;
-            }
-
-            dojoFrameCount++;
-            drawDojoBackground(ctx, canvas);
-            drawSeagalFighter(ctx, dojoAnimState.p1X, 238, dojoAnimState.p1Pose);
-            drawVillainFighter(ctx, dojoAnimState.cpuX, 238, dojoAnimState.cpuPose, currentVillain);
-            drawDojoEffects(ctx);
-            dojoAnimFrameId = requestAnimationFrame(dojoGameLoop);
+            }, 1100);
         }
 
         function generateReceiptManifest() {
