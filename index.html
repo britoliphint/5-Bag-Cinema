@@ -11,6 +11,7 @@
             --neon-pink: #ff00ff;
             --neon-cyan: #00f3ff;
             --neon-purple: #9d00ff;
+            --neon-yellow: #ffe600;
             --bg-black: #050505;
             --grid-line: rgba(0, 243, 255, 0.1);
             --spill-color: rgba(157, 0, 255, 0.15); 
@@ -96,21 +97,24 @@
             box-shadow: 0 0 15px var(--neon-pink), inset 0 0 10px rgba(255, 0, 255, 0.2); text-shadow: 0 0 5px #fff;
         }
 
-        .search-container { display: flex; flex-grow: 1; max-width: 400px; gap: 8px; align-items: center; }
+        .search-container { display: flex; flex-grow: 1; max-width: 440px; gap: 8px; align-items: center; }
 
         #searchBar {
             width: 100%; background: #000; border: 2px solid var(--neon-cyan); color: var(--neon-cyan); padding: 8px 12px;
             font-size: 1.3rem; font-family: 'VT323', monospace; outline: none; box-shadow: 0 0 10px var(--neon-cyan); text-transform: uppercase; box-sizing: border-box;
         }
 
-        .random-btn, .print-btn {
+        .random-btn, .dojo-btn, .print-btn {
             background: transparent; border: 2px solid var(--neon-pink); color: var(--neon-pink); padding: 4px 10px;
             font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 0 10px rgba(255, 0, 255, 0.2); transition: all 0.2s ease;
             display: flex; align-items: center; justify-content: center; height: 38px; box-sizing: border-box; flex-shrink: 0;
         }
 
+        .dojo-btn { border-color: var(--neon-yellow); color: var(--neon-yellow); box-shadow: 0 0 10px rgba(255, 230, 0, 0.2); }
         .print-btn { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
+
         .random-btn:hover { background: var(--neon-pink); box-shadow: 0 0 20px var(--neon-pink); filter: drop-shadow(0 0 4px #fff); }
+        .dojo-btn:hover { background: var(--neon-yellow); color: #000; box-shadow: 0 0 20px var(--neon-yellow); }
         .print-btn:hover { background: var(--neon-cyan); box-shadow: 0 0 20px var(--neon-cyan); }
 
         .genre-console { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 5px; }
@@ -265,16 +269,16 @@
         }
 
         .dossier-window {
-            background: #000; border: 3px solid var(--neon-cyan); width: 95%; max-width: 950px; max-height: 85vh; display: flex; flex-wrap: nowrap; box-shadow: 0 0 30px var(--neon-cyan); position: relative; overflow: hidden;
+            background: #000; border: 3px solid var(--neon-cyan); width: 95%; max-width: 1100px; max-height: 85vh; display: flex; flex-wrap: nowrap; box-shadow: 0 0 30px var(--neon-cyan); position: relative; overflow: hidden;
         }
 
-        .dossier-poster { flex: 0 0 320px; max-height: 85vh; object-fit: contain; border-right: 3px solid var(--neon-cyan); background: #000; }
+        .dossier-poster { flex: 0 0 240px; max-height: 85vh; object-fit: cover; border-right: 3px solid var(--neon-cyan); background: #000; }
         
-        .video-tv-frame { flex: 0 0 450px; background: #050505; border-right: 3px solid var(--neon-cyan); display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; position: relative; }
+        .video-tv-frame { flex: 0 0 440px; background: #050505; border-right: 3px solid var(--neon-cyan); display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; position: relative; }
         .video-tv-inner { width: 100%; aspect-ratio: 16/9; border: 4px solid #222; box-shadow: 0 0 20px var(--neon-pink); background: #000; position: relative; overflow: hidden; }
         .video-tv-inner iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:none; }
 
-        .dossier-content { flex: 1 1 auto; padding: 35px; display: flex; flex-direction: column; color: #fff; max-height: 85vh; overflow-y: auto; box-sizing: border-box; }
+        .dossier-content { flex: 1 1 auto; padding: 30px; display: flex; flex-direction: column; color: #fff; max-height: 85vh; overflow-y: auto; box-sizing: border-box; min-width: 0; }
         .dossier-title { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--neon-pink); margin-bottom: 20px; text-transform: uppercase; line-height: 1.2; }
         .data-point { margin-bottom: 12px; font-size: 1.3rem; border-left: 4px solid var(--neon-purple); padding-left: 15px; }
         .label { color: var(--neon-cyan); text-transform: uppercase; margin-right: 10px; font-size: 0.9rem; }
@@ -289,15 +293,107 @@
         }
         .journal-header-label { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: var(--neon-pink); font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; }
 
-        .imdb-link { margin-top: 25px; padding: 15px; background: var(--neon-cyan); color: #000; text-decoration: none; text-align: center; font-weight: bold; font-family: 'Orbitron', sans-serif; transition: 0.2s; }
+        .imdb-link { margin-top: 25px; padding: 15px; background: var(--neon-cyan); color: #000; text-decoration: none; text-align: center; font-weight: bold; font-family: 'Orbitron', sans-serif; transition: 0.2s; flex-shrink: 0; }
         .imdb-link:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px var(--neon-pink); }
         .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
+
+        /* =========================================================
+           5-BAG DOJO ARCADE OVERLAY STYLES
+           ========================================================= */
+        #dojoOverlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92); z-index: 25000; justify-content: center; align-items: center;
+            padding: 15px; box-sizing: border-box; user-select: none;
+        }
+
+        .arcade-cabinet {
+            background: #08080c; border: 3px solid var(--neon-cyan);
+            box-shadow: 0 0 35px rgba(0, 243, 255, 0.35), inset 0 0 25px rgba(157, 0, 255, 0.25);
+            width: 100%; max-width: 720px; padding: 20px; box-sizing: border-box; position: relative;
+        }
+
+        .arcade-cabinet.shake { animation: dojoHitShake 0.25s ease-in-out; }
+        @keyframes dojoHitShake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-8px, 4px); }
+            40% { transform: translate(8px, -4px); }
+            60% { transform: translate(-6px, -2px); }
+            80% { transform: translate(6px, 3px); }
+        }
+
+        .cabinet-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid var(--neon-pink); padding-bottom: 10px; margin-bottom: 14px; padding-right: 55px;
+        }
+
+        .cabinet-title {
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.3rem;
+            color: #fff; text-shadow: 0 0 8px var(--neon-pink); letter-spacing: 2px; margin: 0;
+        }
+
+        .matchup-legend { font-size: 1rem; color: var(--neon-yellow); letter-spacing: 1px; }
+
+        .dojo-close-btn {
+            position: absolute; top: 14px; right: 16px; color: var(--neon-pink); font-size: 1.7rem;
+            cursor: pointer; z-index: 25005; text-shadow: 0 0 5px var(--neon-pink); background: transparent; border: none; font-family: 'VT323', monospace;
+        }
+
+        .hud-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 12px; }
+        .fighter-hud { flex: 1; }
+        .fighter-name { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 900; margin-bottom: 5px; display: flex; justify-content: space-between; }
+        .p1-name { color: var(--neon-cyan); }
+        .cpu-name { color: var(--neon-pink); flex-direction: row-reverse; }
+
+        .hp-track { display: flex; gap: 6px; height: 18px; background: #111; padding: 3px; border: 2px solid #333; }
+        .cpu-hud .hp-track { flex-direction: row-reverse; }
+        .hp-pip { flex: 1; height: 100%; transition: all 0.25s ease; }
+        .p1-pip { background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
+        .cpu-pip { background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
+        .hp-pip.lost { background: #1c1c24; box-shadow: none; opacity: 0.3; }
+
+        .canvas-frame {
+            position: relative; border: 2px solid var(--neon-purple); background: #030308;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9); overflow: hidden;
+        }
+        #dojoCanvas { display: block; width: 100%; height: 280px; }
+
+        .announcer-bar {
+            background: rgba(157, 0, 255, 0.12); border: 1px solid var(--neon-purple); border-left: 4px solid var(--neon-pink);
+            padding: 10px 14px; margin: 12px 0; font-size: 1.3rem; color: #fff; text-transform: uppercase;
+            min-height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+
+        .controls-deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+        .move-btn {
+            background: #000; border: 2px solid var(--neon-cyan); color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.95rem;
+            padding: 14px 8px; cursor: pointer; transition: all 0.15s ease; text-transform: uppercase;
+            display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 0 10px rgba(0, 243, 255, 0.15);
+        }
+        .move-btn span.sub-hint { font-family: 'VT323', monospace; font-size: 1.05rem; font-weight: normal; color: #aaa; }
+        .move-btn:hover:not(:disabled) { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); transform: translateY(-2px); }
+        .move-btn:hover:not(:disabled) span.sub-hint { color: #000; }
+
+        .move-btn.btn-break { border-color: var(--neon-pink); color: var(--neon-pink); box-shadow: 0 0 10px rgba(255, 0, 255, 0.15); }
+        .move-btn.btn-break:hover:not(:disabled) { background: var(--neon-pink); color: #fff; box-shadow: 0 0 20px var(--neon-pink); }
+        .move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .reset-btn {
+            width: 100%; margin-top: 12px; background: var(--neon-yellow); color: #000; border: none;
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1rem; padding: 12px;
+            cursor: pointer; display: none; box-shadow: 0 0 15px var(--neon-yellow);
+        }
+        .reset-btn:hover { background: #fff; }
 
         /* OVERRIDES */
         @media (max-width: 992px) {
             header { padding: 20px; flex-direction: column; align-items: center; text-align: center; }
             .header-right-block { max-width: 100%; width: 100%; justify-content: center; flex-wrap: wrap; }
             .search-container { max-width: 100%; width: 100%; }
+            .dossier-window { flex-wrap: wrap; }
+            .dossier-poster { flex: 0 0 200px; }
+            .video-tv-frame { flex: 0 0 380px; }
         }
 
         @media (max-width: 768px) {
@@ -307,9 +403,9 @@
             .host-telemetry-box { height: 70px; margin-left: 10px; }
             .host-terminal-text { height: 44px; font-size: 1rem; }
             .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 15px; }
-            .dossier-window { flex-direction: column; max-height: 85vh; width: 100%; overflow-y: hidden; flex-wrap: nowrap; }
             
-            .dossier-poster { border-right: none; border-bottom: 3px solid var(--neon-cyan); max-height: 35vh; width: 100%; flex: 0 0 35vh; object-fit: contain; }
+            .dossier-window { flex-direction: column; max-height: 85vh; width: 100%; overflow-y: hidden; flex-wrap: nowrap; }
+            .dossier-poster { display: none !important; }
             .video-tv-frame { border-right: none; border-bottom: 3px solid var(--neon-cyan); flex: 0 0 auto; width: 100%; padding: 10px; }
             
             .dossier-content { padding: 20px; max-height: 48vh; overflow-y: auto; flex: 1 1 auto; }
@@ -321,8 +417,12 @@
             .stat-btn { font-size: 1.1rem; padding: 4px 6px; }
             .search-container { flex-direction: row; width: 95%; gap: 6px; }
             #searchBar { flex: 1; }
-            .random-btn, .print-btn { flex: none; width: 50px; padding: 0; }
+            .random-btn, .dojo-btn, .print-btn { flex: none; width: 44px; padding: 0; }
             h1 { font-size: 1.5rem; }
+
+            .cabinet-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .move-btn { font-size: 0.78rem; padding: 12px 4px; }
+            #dojoCanvas { height: 220px; }
         }
     </style>
 </head>
@@ -342,6 +442,7 @@
             <div class="search-container">
                 <input type="text" id="searchBar" placeholder="SCANNING DATABASE...">
                 <button class="random-btn" id="headerRandBtn" onclick="triggerVhsRandomizer()" title="AUTO LOAD RANDOM FILM">📼</button>
+                <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT FOR A RANDOM FILM">🥋</button>
                 <button class="print-btn" id="headerPrintBtn" onclick="generateReceiptManifest()" title="PRINT CURRENT INVENTORY TICKET">🎟️</button>
             </div>
             
@@ -369,6 +470,69 @@
     <div id="rewindOverlay">
         <div class="spools"><div class="spool"></div><div class="spool"></div></div>
         <div class="rewind-label">BE KIND, REWIND...</div>
+    </div>
+
+    <!-- 5-BAG DOJO ARCADE OVERLAY -->
+    <div id="dojoOverlay">
+        <div class="arcade-cabinet" id="dojoCabinet">
+            <button class="dojo-close-btn" onclick="closeDojoModal()">[X]</button>
+            <div class="cabinet-header">
+                <h2 class="cabinet-title">5_BAG_DOJO // TAPE_UNLOCK</h2>
+                <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
+            </div>
+
+            <div class="hud-row">
+                <div class="fighter-hud p1-hud">
+                    <div class="fighter-name p1-name">
+                        <span>SENSEI_CLERK</span>
+                        <span id="p1HpText">3/3</span>
+                    </div>
+                    <div class="hp-track" id="p1HpTrack">
+                        <div class="hp-pip p1-pip"></div>
+                        <div class="hp-pip p1-pip"></div>
+                        <div class="hp-pip p1-pip"></div>
+                    </div>
+                </div>
+
+                <div class="fighter-hud cpu-hud">
+                    <div class="fighter-name cpu-name">
+                        <span>BOOTLEG_GOON</span>
+                        <span id="cpuHpText">3/3</span>
+                    </div>
+                    <div class="hp-track" id="cpuHpTrack">
+                        <div class="hp-pip cpu-pip"></div>
+                        <div class="hp-pip cpu-pip"></div>
+                        <div class="hp-pip cpu-pip"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-frame">
+                <canvas id="dojoCanvas" width="680" height="280"></canvas>
+            </div>
+
+            <div class="announcer-bar">
+                <span id="dojoAnnouncerText">DEFEAT THE GOON TO UNLOCK A RANDOM TAPE...</span>
+                <span id="dojoRoundTag" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-size: 0.8rem; flex-shrink:0;">RD 01</span>
+            </div>
+
+            <div class="controls-deck" id="dojoControlsDeck">
+                <button class="move-btn" onclick="playDojoTurn('PUNCH')">
+                    <span>[ PUNCH ]</span>
+                    <span class="sub-hint">BEATS BREAK ARM</span>
+                </button>
+                <button class="move-btn" onclick="playDojoTurn('KICK')">
+                    <span>[ KICK ]</span>
+                    <span class="sub-hint">BEATS PUNCH</span>
+                </button>
+                <button class="move-btn btn-break" onclick="playDojoTurn('BREAK ARM')">
+                    <span>[ BREAK ARM ]</span>
+                    <span class="sub-hint">BEATS KICK</span>
+                </button>
+            </div>
+
+            <button class="reset-btn" id="dojoResetBtn" onclick="resetDojoMatch()">[ INSERT COIN // FIGHT AGAIN ]</button>
+        </div>
     </div>
 
     <div id="receiptOverlay">
@@ -414,8 +578,8 @@
         <div class="dossier-window">
             <span class="close-btn" onclick="closeModal()">[X]</span>
             
-            <img id="modalPoster" class="dossier-poster" src="" alt="" style="display:none;">
-            <div id="modalTvFrame" class="video-tv-frame" style="display:none;">
+            <img id="modalPoster" class="dossier-poster" src="" alt="">
+            <div id="modalTvFrame" class="video-tv-frame">
                 <div class="video-tv-inner">
                     <iframe id="modalYoutubeIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
@@ -491,7 +655,6 @@
             document.documentElement.style.setProperty('--mouse-y', `${yPercent}%`);
         });
 
-        /* 📱 ACTIVE MOBILE SCROLL HIDING CORE PROTOCOL */
         let lastScrollY = window.scrollY;
         const mainHeaderElement = document.getElementById('mainHeader');
         
@@ -590,6 +753,112 @@
                 gainNode.connect(audioCtx.destination);
                 osc.start();
                 osc.stop(now + 0.13);
+            } catch(e){}
+        }
+
+        /* DOJO COMBAT SYNTH EFFECTS */
+        function sfxDojoPunch() {
+            try {
+                initAudioChassis();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(55, now + 0.12);
+                gain.gain.setValueAtTime(0.35, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(now + 0.14);
+            } catch(e){}
+        }
+
+        function sfxDojoKick() {
+            try {
+                initAudioChassis();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(110, now);
+                osc.frequency.exponentialRampToValueAtTime(32, now + 0.22);
+                gain.gain.setValueAtTime(0.5, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(now + 0.24);
+            } catch(e){}
+        }
+
+        function sfxDojoBreakArm() {
+            try {
+                initAudioChassis();
+                const now = audioCtx.currentTime;
+                const bufferSize = audioCtx.sampleRate * 0.14;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.04));
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1200, now);
+                filter.Q.value = 2.5;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.6, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start();
+
+                sfxDojoKick();
+            } catch(e){}
+        }
+
+        function sfxDojoClash() {
+            try {
+                initAudioChassis();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(280, now + 0.09);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(now + 0.11);
+            } catch(e){}
+        }
+
+        function sfxDojoVictory() {
+            try {
+                initAudioChassis();
+                const notes = [261.63, 329.63, 392.00, 523.25];
+                notes.forEach((freq, i) => {
+                    const now = audioCtx.currentTime + i * 0.09;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.26);
+                });
             } catch(e){}
         }
 
@@ -693,6 +962,7 @@
                     document.getElementById('genreContainer').style.display = 'flex';
                     document.getElementById('counterPanel').style.display = 'flex';
                     document.getElementById('headerRandBtn').style.display = 'flex';
+                    document.getElementById('headerDojoBtn').style.display = 'flex';
                     document.getElementById('headerPrintBtn').style.display = 'flex';
                     const genres = ['ALL', ...new Set(movies.map(m => m.genre.split(',')[0].trim().toUpperCase()))];
                     renderGenres(genres.sort());
@@ -703,6 +973,7 @@
                     document.getElementById('genreContainer').style.display = 'none';
                     document.getElementById('counterPanel').style.display = 'none';
                     document.getElementById('headerRandBtn').style.display = 'none';
+                    document.getElementById('headerDojoBtn').style.display = 'none';
                     document.getElementById('headerPrintBtn').style.display = 'none';
                 }
                 
@@ -827,14 +1098,21 @@
             const cleanTitle = item.title.toLowerCase();
 
             if (item.type === 'movie') {
-                tvFrame.style.display = 'none';
-                ytIframe.src = "";
                 posterImg.src = item.poster;
                 posterImg.style.display = 'block';
                 imdbBtn.style.display = 'block';
                 journalLabel.innerText = "[ LOGGED_CHRONICLE_ENTRY ]";
                 
                 applyGenreSpill(item.genre);
+
+                const trailerId = extractYoutubeId(item.imdb);
+                if (trailerId) {
+                    ytIframe.src = `https://www.youtube.com/embed/${trailerId}?autoplay=1&modestbranding=1&rel=0&mute=1`;
+                    tvFrame.style.display = 'flex';
+                } else {
+                    ytIframe.src = "";
+                    tvFrame.style.display = 'none';
+                }
 
                 metaDeck.innerHTML = `
                     <div class="data-point"><span class="label">EDITION:</span> ${item.format}</div>
@@ -843,6 +1121,7 @@
                     <div class="data-point"><span class="label">DIRECTOR:</span> ${item.director}</div>
                     <div class="data-point"><span class="label">CAST:</span> ${item.actors}</div>
                 `;
+                
                 imdbBtn.href = item.imdb.startsWith('http') ? item.imdb : `https://www.imdb.com/title/${item.imdb}`;
 
                 if (item.journal && item.journal.trim() !== "") {
@@ -881,7 +1160,7 @@
                 const videoId = extractYoutubeId(item.url);
                 if (videoId) {
                     ytIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&modestbranding=1&rel=0`;
-                    tvFrame.style.display = 'block';
+                    tvFrame.style.display = 'flex';
                 } else {
                     tvFrame.style.display = 'none';
                 }
@@ -948,6 +1227,380 @@
             }, 1000);
         }
 
+        /* =========================================================
+           5-BAG DOJO ARCADE ENGINE (WIRED TO ACTIVE MOVIE POOL)
+           ========================================================= */
+        const DOJO_MOVES = ['PUNCH', 'KICK', 'BREAK ARM'];
+        let dojoP1Hp = 3;
+        let dojoCpuHp = 3;
+        let dojoRound = 1;
+        let dojoAnimating = false;
+        let dojoAnimFrameId = null;
+        let dojoFrameCount = 0;
+
+        let dojoAnimState = {
+            p1Pose: 'IDLE',
+            cpuPose: 'IDLE',
+            p1X: 210,
+            cpuX: 470,
+            sparkX: null,
+            sparkY: null,
+            sparkColor: '#fff',
+            sparkTimer: 0,
+            floatingText: '',
+            floatingColor: '#fff',
+            floatingTimer: 0
+        };
+
+        function openDojoModal() {
+            if (activePool.length === 0 || currentSourceMode !== 'VAULT') {
+                speakHostTerminal("NO TAPES IN CURRENT FILTER POOL TO FIGHT FOR!");
+                return;
+            }
+            playVcrThump();
+            speakHostTerminal("ENTERING THE 5-BAG DOJO. DEFEAT THE BOOTLEG GOON TO UNLOCK A TAPE.");
+            document.getElementById('dojoOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            resetDojoMatch(true);
+            if (!dojoAnimFrameId) {
+                dojoGameLoop();
+            }
+        }
+
+        function closeDojoModal() {
+            document.getElementById('dojoOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            if (dojoAnimFrameId) {
+                cancelAnimationFrame(dojoAnimFrameId);
+                dojoAnimFrameId = null;
+            }
+            playTapeEjectSweep();
+            speakHostTerminal("EXITING DOJO ARENA. RETURNING TO ARCHIVE SHELVES.");
+        }
+
+        function triggerDojoShake() {
+            const cab = document.getElementById('dojoCabinet');
+            cab.classList.remove('shake');
+            void cab.offsetWidth;
+            cab.classList.add('shake');
+        }
+
+        function setDojoButtonsDisabled(disabled) {
+            document.querySelectorAll('#dojoControlsDeck .move-btn').forEach(btn => btn.disabled = disabled);
+        }
+
+        function updateDojoHud() {
+            document.getElementById('p1HpText').innerText = `${dojoP1Hp}/3`;
+            document.getElementById('cpuHpText').innerText = `${dojoCpuHp}/3`;
+            document.getElementById('dojoRoundTag').innerText = `RD ${String(dojoRound).padStart(2, '0')}`;
+
+            document.querySelectorAll('#p1HpTrack .hp-pip').forEach((pip, idx) => pip.classList.toggle('lost', idx >= dojoP1Hp));
+            document.querySelectorAll('#cpuHpTrack .hp-pip').forEach((pip, idx) => pip.classList.toggle('lost', idx >= dojoCpuHp));
+        }
+
+        function resetDojoMatch(silent = false) {
+            dojoP1Hp = 3;
+            dojoCpuHp = 3;
+            dojoRound = 1;
+            dojoAnimating = false;
+            dojoAnimState.p1Pose = 'IDLE';
+            dojoAnimState.cpuPose = 'IDLE';
+            dojoAnimState.p1X = 210;
+            dojoAnimState.cpuX = 470;
+            dojoAnimState.sparkTimer = 0;
+            dojoAnimState.floatingTimer = 0;
+            document.getElementById('dojoResetBtn').style.display = 'none';
+            document.getElementById('dojoAnnouncerText').innerText = 'DEFEAT THE GOON TO UNLOCK A RANDOM TAPE...';
+            updateDojoHud();
+            setDojoButtonsDisabled(false);
+            if (!silent) sfxDojoClash();
+        }
+
+        function playDojoTurn(p1Move) {
+            if (dojoAnimating || dojoP1Hp <= 0 || dojoCpuHp <= 0) return;
+            dojoAnimating = true;
+            setDojoButtonsDisabled(true);
+
+            const cpuMove = DOJO_MOVES[Math.floor(Math.random() * DOJO_MOVES.length)];
+            const announcer = document.getElementById('dojoAnnouncerText');
+
+            let outcome = 'DRAW';
+            if (p1Move === cpuMove) {
+                outcome = 'DRAW';
+            } else if (
+                (p1Move === 'PUNCH' && cpuMove === 'BREAK ARM') ||
+                (p1Move === 'KICK' && cpuMove === 'PUNCH') ||
+                (p1Move === 'BREAK ARM' && cpuMove === 'KICK')
+            ) {
+                outcome = 'P1_WIN';
+            } else {
+                outcome = 'CPU_WIN';
+            }
+
+            dojoAnimState.p1X = 285;
+            dojoAnimState.cpuX = 395;
+
+            if (outcome === 'DRAW') {
+                dojoAnimState.p1Pose = p1Move;
+                dojoAnimState.cpuPose = cpuMove;
+                dojoAnimState.sparkX = 340;
+                dojoAnimState.sparkY = 165;
+                dojoAnimState.sparkColor = '#ffe600';
+                dojoAnimState.sparkTimer = 25;
+                dojoAnimState.floatingText = 'CLASH!';
+                dojoAnimState.floatingColor = '#ffe600';
+                dojoAnimState.floatingTimer = 35;
+                sfxDojoClash();
+                announcer.innerText = `BOTH THREW ${p1Move}! CLASH — NO DAMAGE.`;
+            } else if (outcome === 'P1_WIN') {
+                dojoCpuHp--;
+                dojoAnimState.p1Pose = p1Move;
+                dojoAnimState.cpuPose = 'HURT';
+                dojoAnimState.cpuX = 435;
+                dojoAnimState.sparkX = 385;
+                dojoAnimState.sparkY = p1Move === 'KICK' ? 185 : 155;
+                dojoAnimState.sparkColor = '#00f3ff';
+                dojoAnimState.sparkTimer = 30;
+                dojoAnimState.floatingText = p1Move === 'BREAK ARM' ? 'CRACK!! -1 HP' : `${p1Move}! -1 HP`;
+                dojoAnimState.floatingColor = '#00f3ff';
+                dojoAnimState.floatingTimer = 40;
+
+                triggerDojoShake();
+                if (p1Move === 'PUNCH') sfxDojoPunch();
+                if (p1Move === 'KICK') sfxDojoKick();
+                if (p1Move === 'BREAK ARM') sfxDojoBreakArm();
+
+                announcer.innerText = `YOUR ${p1Move} CRUSHED GOON'S ${cpuMove}!`;
+            } else {
+                dojoP1Hp--;
+                dojoAnimState.p1Pose = 'HURT';
+                dojoAnimState.cpuPose = cpuMove;
+                dojoAnimState.p1X = 245;
+                dojoAnimState.sparkX = 295;
+                dojoAnimState.sparkY = cpuMove === 'KICK' ? 185 : 155;
+                dojoAnimState.sparkColor = '#ff00ff';
+                dojoAnimState.sparkTimer = 30;
+                dojoAnimState.floatingText = cpuMove === 'BREAK ARM' ? 'SNAP!! -1 HP' : `HIT! -1 HP`;
+                dojoAnimState.floatingColor = '#ff00ff';
+                dojoAnimState.floatingTimer = 40;
+
+                triggerDojoShake();
+                if (cpuMove === 'PUNCH') sfxDojoPunch();
+                if (cpuMove === 'KICK') sfxDojoKick();
+                if (cpuMove === 'BREAK ARM') sfxDojoBreakArm();
+
+                announcer.innerText = `GOON'S ${cpuMove} COUNTERED YOUR ${p1Move}!`;
+            }
+
+            updateDojoHud();
+
+            setTimeout(() => {
+                if (dojoCpuHp <= 0) {
+                    dojoAnimState.p1Pose = 'WIN';
+                    dojoAnimState.cpuPose = 'KO';
+                    dojoAnimState.p1X = 270;
+                    dojoAnimState.cpuX = 460;
+                    sfxDojoVictory();
+
+                    const randomChoiceIndex = Math.floor(Math.random() * activePool.length);
+                    const chosenTape = activePool[randomChoiceIndex];
+
+                    announcer.innerHTML = `<span style="color:var(--neon-yellow)">K.O.! UNLOCKING: ${chosenTape.title}</span>`;
+                    speakHostTerminal(`FLAWLESS VICTORY! DEPLOYING PRIZE CASSETTE: ${chosenTape.title}.`);
+
+                    setTimeout(() => {
+                        document.getElementById('dojoOverlay').style.display = 'none';
+                        if (dojoAnimFrameId) {
+                            cancelAnimationFrame(dojoAnimFrameId);
+                            dojoAnimFrameId = null;
+                        }
+                        dojoAnimating = false;
+                        openModal(chosenTape);
+                    }, 1250);
+                } else if (dojoP1Hp <= 0) {
+                    dojoAnimState.p1Pose = 'KO';
+                    dojoAnimState.cpuPose = 'WIN';
+                    dojoAnimState.p1X = 210;
+                    dojoAnimState.cpuX = 410;
+                    announcer.innerHTML = `<span style="color:var(--neon-pink)">DEFEATED! NO TAPE FOR YOU.</span>`;
+                    speakHostTerminal("BRUTAL KNOCKOUT. INSERT COIN TO REMATCH THE GOON.");
+                    document.getElementById('dojoResetBtn').style.display = 'block';
+                    dojoAnimating = false;
+                } else {
+                    dojoRound++;
+                    updateDojoHud();
+                    dojoAnimState.p1Pose = 'IDLE';
+                    dojoAnimState.cpuPose = 'IDLE';
+                    dojoAnimState.p1X = 210;
+                    dojoAnimState.cpuX = 470;
+                    dojoAnimating = false;
+                    setDojoButtonsDisabled(false);
+                }
+            }, 850);
+        }
+
+        function drawDojoBackground(ctx, canvas) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const grad = ctx.createLinearGradient(0, 0, 0, 220);
+            grad.addColorStop(0, '#090214');
+            grad.addColorStop(1, '#1c0533');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, 220);
+
+            ctx.beginPath();
+            ctx.arc(340, 125, 70, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 0, 255, 0.14)';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(255, 0, 255, 0.45)';
+            ctx.stroke();
+
+            ctx.fillStyle = '#0d0d16';
+            ctx.fillRect(60, 18, 18, 202);
+            ctx.fillRect(602, 18, 18, 202);
+
+            ctx.fillStyle = '#0a0a12';
+            ctx.fillRect(0, 220, canvas.width, 60);
+
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.25)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(0, 220);
+            ctx.lineTo(canvas.width, 220);
+            ctx.moveTo(0, 250);
+            ctx.lineTo(canvas.width, 250);
+            for (let x = -100; x <= 780; x += 65) {
+                ctx.moveTo(x, 220);
+                ctx.lineTo(340 + (x - 340) * 1.4, 280);
+            }
+            ctx.stroke();
+        }
+
+        function drawDojoFighter(ctx, x, y, facing, color, headbandColor, pose) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(facing, 1);
+
+            const bob = pose === 'IDLE' ? Math.sin(dojoFrameCount * 0.12) * 3 : 0;
+
+            if (pose === 'KO') {
+                ctx.fillStyle = color;
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 12;
+                ctx.fillRect(-55, -22, 95, 20);
+                ctx.fillRect(42, -24, 22, 22);
+                ctx.fillStyle = headbandColor;
+                ctx.fillRect(42, -20, 22, 5);
+                ctx.restore();
+                return;
+            }
+
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 14;
+
+            if (pose === 'HURT') ctx.rotate(-0.22);
+
+            if (pose === 'KICK') {
+                ctx.fillRect(-12, -55, 16, 55);
+                ctx.fillRect(4, -75, 68, 16);
+            } else {
+                ctx.fillRect(-22, -55 + bob * 0.3, 16, 55 - bob * 0.3);
+                ctx.fillRect(8, -55 + bob * 0.3, 16, 55 - bob * 0.3);
+            }
+
+            ctx.fillRect(-20, -112 + bob, 42, 58);
+            ctx.fillStyle = '#111';
+            ctx.fillRect(-21, -68 + bob, 44, 8);
+
+            ctx.fillStyle = color;
+            ctx.fillRect(-14, -142 + bob, 28, 26);
+
+            ctx.fillStyle = headbandColor;
+            ctx.shadowColor = headbandColor;
+            ctx.fillRect(-15, -136 + bob, 30, 6);
+            const tailWave = Math.sin(dojoFrameCount * 0.2) * 4;
+            ctx.fillRect(-32, -135 + bob + tailWave, 17, 5);
+            ctx.fillRect(-28, -129 + bob - tailWave, 13, 4);
+
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            if (pose === 'PUNCH') {
+                ctx.fillRect(18, -104, 62, 14);
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(74, -106, 12, 18);
+            } else if (pose === 'BREAK ARM') {
+                ctx.fillRect(16, -102, 48, 13);
+                ctx.fillRect(16, -86, 48, 13);
+                ctx.fillStyle = '#ffe600';
+                ctx.shadowColor = '#ffe600';
+                ctx.save();
+                ctx.translate(62, -108);
+                ctx.rotate(0.35);
+                ctx.fillRect(0, 0, 10, 24);
+                ctx.restore();
+                ctx.save();
+                ctx.translate(68, -82);
+                ctx.rotate(-0.45);
+                ctx.fillRect(0, 0, 10, 24);
+                ctx.restore();
+            } else if (pose === 'WIN') {
+                ctx.fillRect(12, -158, 14, 52);
+                ctx.fillRect(-26, -104, 14, 34);
+            } else {
+                ctx.fillRect(16, -104 + bob, 24, 13);
+                ctx.fillRect(-28, -100 + bob, 14, 30);
+            }
+
+            ctx.restore();
+        }
+
+        function drawDojoEffects(ctx) {
+            if (dojoAnimState.sparkTimer > 0 && dojoAnimState.sparkX !== null) {
+                ctx.save();
+                ctx.strokeStyle = dojoAnimState.sparkColor;
+                ctx.shadowColor = dojoAnimState.sparkColor;
+                ctx.shadowBlur = 15;
+                ctx.lineWidth = 3;
+                const radius = (32 - dojoAnimState.sparkTimer) * 1.8;
+                for (let i = 0; i < 8; i++) {
+                    const angle = (Math.PI * 2 / 8) * i + dojoFrameCount * 0.1;
+                    ctx.beginPath();
+                    ctx.moveTo(dojoAnimState.sparkX + Math.cos(angle) * 8, dojoAnimState.sparkY + Math.sin(angle) * 8);
+                    ctx.lineTo(dojoAnimState.sparkX + Math.cos(angle) * radius, dojoAnimState.sparkY + Math.sin(angle) * radius);
+                    ctx.stroke();
+                }
+                ctx.restore();
+                dojoAnimState.sparkTimer--;
+            }
+
+            if (dojoAnimState.floatingTimer > 0) {
+                ctx.save();
+                ctx.font = '900 22px Orbitron, sans-serif';
+                ctx.fillStyle = dojoAnimState.floatingColor;
+                ctx.shadowColor = dojoAnimState.floatingColor;
+                ctx.shadowBlur = 12;
+                ctx.textAlign = 'center';
+                const floatY = 70 - (40 - dojoAnimState.floatingTimer) * 0.7;
+                ctx.fillText(dojoAnimState.floatingText, 340, floatY);
+                ctx.restore();
+                dojoAnimState.floatingTimer--;
+            }
+        }
+
+        function dojoGameLoop() {
+            const canvas = document.getElementById('dojoCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            dojoFrameCount++;
+            drawDojoBackground(ctx, canvas);
+            drawDojoFighter(ctx, dojoAnimState.p1X, 230, 1, '#00f3ff', '#ff00ff', dojoAnimState.p1Pose);
+            drawDojoFighter(ctx, dojoAnimState.cpuX, 230, -1, '#ff00ff', '#ffe600', dojoAnimState.cpuPose);
+            drawDojoEffects(ctx);
+            dojoAnimFrameId = requestAnimationFrame(dojoGameLoop);
+        }
+
         function generateReceiptManifest() {
             if (activePool.length === 0 || currentSourceMode !== 'VAULT') return;
             speakHostTerminal("COMPILING ANALOG DATA MANIFEST INVENTORY SLIP... ENGAGING THERMAL MATRIX.");
@@ -983,6 +1636,7 @@
         }
 
         function extractYoutubeId(url) {
+            if (!url) return null;
             const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
             const match = url.match(regExp);
             return (match && match[2].length === 11) ? match[2] : null;
@@ -998,6 +1652,7 @@
         window.onclick = (event) => { 
             if (event.target == document.getElementById('modalOverlay')) closeModal();
             if (event.target == document.getElementById('receiptOverlay')) closeReceiptManifest();
+            if (event.target == document.getElementById('dojoOverlay')) closeDojoModal();
         }
         
         initTerminalSystem();
