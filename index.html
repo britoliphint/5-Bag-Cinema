@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v7.1</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
@@ -31,7 +31,6 @@
             padding-bottom: 140px;
         }
 
-        /* LIVE AMBIENT REACTIVE NEON SPILL BACKDROP GENERATOR */
         body::after {
             content: " ";
             display: block;
@@ -45,7 +44,6 @@
             transition: background 0.5s cubic-bezier(0.1, 0.8, 0.2, 1);
         }
 
-        /* CRT GLASS MONITOR GLARE ENGINE */
         body::before {
             content: " ";
             display: block;
@@ -61,7 +59,6 @@
             transition: background 0.05s ease;
         }
 
-        /* HIGH-DENSITY COMPACT DESKTOP HEADER CHASSIS */
         header {
             background: rgba(0, 0, 0, 0.95);
             border-bottom: 3px solid var(--neon-pink);
@@ -145,7 +142,6 @@
         }
 
         .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px; padding: 40px; max-width: 1400px; margin: 0 auto; }
-
         #debugMessage { text-align: center; margin-top: 50px; font-size: 1.5rem; color: var(--neon-pink); }
 
         .tape-case {
@@ -161,17 +157,14 @@
             background: var(--neon-pink); color: #fff; font-weight: 900; z-index: 10; box-shadow: 2px 2px 0px #000;
         }
 
-        /* BROADCAST CARD SHELVES */
         .bootleg-case {
             background: #000; border: 2px solid #222; padding: 8px;
             cursor: pointer; position: relative; transition: 0.3s; aspect-ratio: 2/3;
             box-shadow: 5px 5px 0px var(--neon-purple); box-sizing: border-box; overflow: hidden;
         }
         .bootleg-case:hover { border-color: var(--neon-pink); transform: translateY(-10px) rotate(-1deg); box-shadow: 0 0 20px var(--neon-pink); }
-        
         .bootleg-thumb-wrapper { width: 100%; height: 100%; position: relative; overflow: hidden; background: #111; }
         .bootleg-img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.15) brightness(0.85); }
-        
         .bootleg-overlay-card {
             position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.95) 40%);
             padding: 30px 10px 10px 10px; display: flex; flex-direction: column; justify-content: flex-end;
@@ -180,7 +173,6 @@
         .bootleg-title { font-size: 1.3rem; line-height: 1.1; color: #fff; font-weight: bold; text-transform: uppercase; margin: 2px 0 5px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .bootleg-date { font-family: 'Courier New', monospace; font-size: 0.75rem; color: var(--neon-cyan); }
 
-        /* LATE NIGHT CABLE CRT BROADCAST HOST CHASSIS */
         .host-crt-frame {
             position: fixed; bottom: 20px; right: 20px; width: 460px; height: 110px;
             background: #15151c; border: 4px solid #333645; border-radius: 8px;
@@ -217,7 +209,6 @@
         .host-cursor { animation: blink 0.8s infinite; color: var(--neon-cyan); font-weight: bold; }
         @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
-        /* REWIND OVERLAYS */
         #rewindOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 40000; justify-content: center; align-items: center; flex-direction: column;
         }
@@ -230,17 +221,14 @@
         @keyframes rapidRewind { 100% { transform: rotate(-360deg); } }
         .rewind-label { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; color: #fff; letter-spacing: 3px; text-shadow: 0 0 8px var(--neon-pink); }
 
-        /* PRINTER */
         #receiptOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.85); z-index: 20000; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 40px 10px; box-sizing: border-box;
         }
-
         .receipt-paper {
             background: #fdfdfd; color: #111; width: 100%; max-width: 420px; padding: 30px 25px; box-shadow: 0 0 30px rgba(0,0,0,0.8), 10px 10px 0px var(--neon-cyan);
             font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; line-height: 1.4; position: relative; border-radius: 2px; animation: printSlideDown 0.6s cubic-bezier(0.1, 1, 0.1, 1);
         }
-
         @keyframes printSlideDown { 0% { transform: translateY(-100%) scaleY(0); transform-origin: top; } 100% { transform: translateY(0) scaleY(1); } }
         .receipt-header { text-align: center; border-bottom: 2px dashed #333; padding-bottom: 15px; margin-bottom: 15px; }
         .receipt-store { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.4rem; letter-spacing: 2px; margin: 0; }
@@ -255,7 +243,6 @@
         .receipt-control-btn { font-family: 'VT323', monospace; font-size: 1.2rem; padding: 6px 16px; cursor: pointer; border: 2px solid #111; background: transparent; text-transform: uppercase; }
         .receipt-control-btn.p-exec { background: #111; color: #fff; }
 
-        /* VCR STATIC LINE GENERATOR */
         #vhsGlitchOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #111; z-index: 999999; opacity: 0.95; overflow: hidden;
         }
@@ -264,36 +251,28 @@
         .vcr-shake { animation: vcrTremor 0.15s infinite; }
         @keyframes vcrTremor { 0% { transform: translate(1px, 1px) rotate(0deg); filter: hue-rotate(0deg); } 40% { transform: translate(-3px, 0px) rotate(1deg); filter: hue-rotate(90deg); } 80% { transform: translate(2px, -1px) rotate(1deg); filter: hue-rotate(180deg); } 100% { transform: translate(-1px, 1px) rotate(-1deg); } }
 
-        /* DOSSIER WINDOWS */
         #modalOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 10000; justify-content: center; align-items: center; padding: 10px; box-sizing: border-box;
         }
-
         .dossier-window {
             background: #000; border: 3px solid var(--neon-cyan); width: 95%; max-width: 1100px; max-height: 85vh; display: flex; flex-wrap: nowrap; box-shadow: 0 0 30px var(--neon-cyan); position: relative; overflow: hidden;
         }
-
         .dossier-poster { flex: 0 0 240px; max-height: 85vh; object-fit: cover; border-right: 3px solid var(--neon-cyan); background: #000; }
-        
         .video-tv-frame { flex: 0 0 440px; background: #050505; border-right: 3px solid var(--neon-cyan); display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; position: relative; }
         .video-tv-inner { width: 100%; aspect-ratio: 16/9; border: 4px solid #222; box-shadow: 0 0 20px var(--neon-pink); background: #000; position: relative; overflow: hidden; }
         .video-tv-inner iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:none; }
-
         .dossier-content { flex: 1 1 auto; padding: 30px; display: flex; flex-direction: column; color: #fff; max-height: 85vh; overflow-y: auto; box-sizing: border-box; min-width: 0; }
         .dossier-title { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--neon-pink); margin-bottom: 20px; text-transform: uppercase; line-height: 1.2; }
         .data-point { margin-bottom: 12px; font-size: 1.3rem; border-left: 4px solid var(--neon-purple); padding-left: 15px; }
         .label { color: var(--neon-cyan); text-transform: uppercase; margin-right: 10px; font-size: 0.9rem; }
-        
         .host-commentary-bubble {
             margin-bottom: 15px; padding: 12px; background: rgba(0, 243, 255, 0.05); border: 1px solid var(--neon-cyan); border-left: 4px solid var(--neon-cyan); font-size: 1.15rem; color: #fff; text-transform: uppercase;
         }
         .host-commentary-header { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--neon-cyan); font-weight: bold; margin-bottom: 4px; letter-spacing: 1px; }
-
         .journal-block {
             margin-top: 10px; padding: 15px; background: rgba(157, 0, 255, 0.05); border: 1px dashed var(--neon-purple); border-left: 4px solid var(--neon-pink); font-family: 'Courier New', Courier, monospace; font-size: 1.1rem; line-height: 1.5; color: #eee; box-shadow: inset 0 0 15px rgba(157,0,255,0.1);
         }
         .journal-header-label { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: var(--neon-pink); font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; }
-
         .imdb-link { margin-top: 25px; padding: 15px; background: var(--neon-cyan); color: #000; text-decoration: none; text-align: center; font-weight: bold; font-family: 'Orbitron', sans-serif; transition: 0.2s; flex-shrink: 0; }
         .imdb-link:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px var(--neon-pink); }
         .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
@@ -303,14 +282,14 @@
            ========================================================= */
         #dojoOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.92); z-index: 25000; justify-content: center; align-items: center;
+            background: rgba(0, 0, 0, 0.94); z-index: 25000; justify-content: center; align-items: center;
             padding: 15px; box-sizing: border-box; user-select: none;
         }
 
         .arcade-cabinet {
-            background: #08080c; border: 3px solid var(--neon-cyan);
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.35), inset 0 0 25px rgba(157, 0, 255, 0.25);
-            width: 100%; max-width: 780px; padding: 20px; box-sizing: border-box; position: relative;
+            background: #07070b; border: 3px solid var(--neon-cyan);
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.4), inset 0 0 30px rgba(157, 0, 255, 0.25);
+            width: 100%; max-width: 820px; padding: 20px; box-sizing: border-box; position: relative;
         }
 
         .arcade-cabinet.shake { animation: dojoHitShake 0.28s ease-in-out; }
@@ -355,11 +334,10 @@
         .cpu-pip { background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
         .hp-pip.lost { background: #1c1c24; box-shadow: none; opacity: 0.3; }
 
-        /* 3D WEBGL STAGE CONTAINER & HUD OVERLAYS */
         .stage-3d-frame {
             position: relative; border: 2px solid var(--neon-purple); background: #030308;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9); overflow: hidden;
-            width: 100%; height: 320px;
+            box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.95); overflow: hidden;
+            width: 100%; height: 350px;
         }
         #dojo3dContainer {
             width: 100%; height: 100%; display: block;
@@ -385,15 +363,15 @@
 
         .ko-banner-overlay {
             position: absolute; top: 20px; right: 24px;
-            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 2.1rem;
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 2.3rem;
             color: #fff; text-shadow: 0 0 10px var(--neon-pink), 0 0 25px var(--neon-pink);
             letter-spacing: 3px; pointer-events: none; display: none; z-index: 10;
         }
 
         .impact-callout-overlay {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.6rem;
-            color: var(--neon-yellow); text-shadow: 0 0 12px var(--neon-yellow);
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.7rem;
+            color: var(--neon-yellow); text-shadow: 0 0 14px var(--neon-yellow);
             pointer-events: none; display: none; z-index: 10; white-space: nowrap;
         }
 
@@ -426,7 +404,6 @@
         }
         .reset-btn:hover { background: #fff; }
 
-        /* OVERRIDES */
         @media (max-width: 992px) {
             header { padding: 20px; flex-direction: column; align-items: center; text-align: center; }
             .header-right-block { max-width: 100%; width: 100%; justify-content: center; flex-wrap: wrap; }
@@ -443,11 +420,9 @@
             .host-telemetry-box { height: 70px; margin-left: 10px; }
             .host-terminal-text { height: 44px; font-size: 1rem; }
             .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 15px; }
-            
             .dossier-window { flex-direction: column; max-height: 85vh; width: 100%; overflow-y: hidden; flex-wrap: nowrap; }
             .dossier-poster { display: none !important; }
             .video-tv-frame { border-right: none; border-bottom: 3px solid var(--neon-cyan); flex: 0 0 auto; width: 100%; padding: 10px; }
-            
             .dossier-content { padding: 20px; max-height: 48vh; overflow-y: auto; flex: 1 1 auto; }
             .close-btn { position: fixed; top: 15px; right: 20px; background: rgba(0,0,0,0.85); border: 1px solid var(--neon-pink); padding: 2px 10px; font-size: 1.5rem; box-shadow: 0 0 10px var(--neon-pink); }
             .dossier-title { font-size: 1.4rem; padding-right: 40px; }
@@ -459,10 +434,9 @@
             #searchBar { flex: 1; }
             .random-btn, .dojo-btn, .print-btn { flex: none; width: 44px; padding: 0; }
             h1 { font-size: 1.5rem; }
-
             .cabinet-header { flex-direction: column; align-items: flex-start; gap: 4px; }
             .move-btn { font-size: 0.78rem; padding: 12px 4px; }
-            .stage-3d-frame { height: 250px; }
+            .stage-3d-frame { height: 260px; }
         }
     </style>
 </head>
@@ -517,7 +491,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // 3D_AIKIDO_SHOWDOWN</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // 3D_AIKIDO_SHOWDOWN_v7.1</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -527,7 +501,7 @@
                         <span>STEVEN SEAGAL</span>
                         <span id="p1HpText">3/3</span>
                     </div>
-                    <div class="fighter-sub">7TH-DAN AIKIDO // 3D WEBGL ENGINE</div>
+                    <div class="fighter-sub">7TH-DAN AIKIDO // SCULPTED 3D RIG</div>
                     <div class="hp-track" id="p1HpTrack">
                         <div class="hp-pip p1-pip"></div>
                         <div class="hp-pip p1-pip"></div>
@@ -717,12 +691,8 @@
         });
 
         function initAudioChassis() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
         }
 
         function playTactileClick() {
@@ -755,31 +725,6 @@
                 gainOsc.connect(audioCtx.destination);
                 osc.start();
                 osc.stop(now + 0.16);
-
-                const bufferSize = audioCtx.sampleRate * 0.05;
-                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-                const data = buffer.getChannelData(0);
-                let b0=0, b1=0, b2=0, b3=0, b4=0, b5=0, b6=0;
-                for (let i = 0; i < bufferSize; i++) {
-                    const white = Math.random() * 2 - 1;
-                    b0 = 0.99886 * b0 + white * 0.0555179;
-                    b1 = 0.99332 * b1 + white * 0.0750759;
-                    b2 = 0.96900 * b2 + white * 0.1538520;
-                    b3 = 0.86650 * b3 + white * 0.3104856;
-                    b4 = 0.55000 * b4 + white * 0.5329522;
-                    b5 = -0.7616 * b5 - white * 0.0168980;
-                    data[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
-                    data[i] *= 0.11;
-                    b6 = white * 0.115926;
-                }
-                const noiseNode = audioCtx.createBufferSource();
-                noiseNode.buffer = buffer;
-                const gainNoise = audioCtx.createGain();
-                gainNoise.gain.setValueAtTime(0.08, now);
-                gainNoise.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
-                noiseNode.connect(gainNoise);
-                gainNoise.connect(audioCtx.destination);
-                noiseNode.start();
             } catch(e){}
         }
 
@@ -801,7 +746,6 @@
             } catch(e){}
         }
 
-        /* DOJO COMBAT SYNTH EFFECTS */
         function sfxDojoPunch() {
             try {
                 initAudioChassis();
@@ -850,21 +794,17 @@
                 }
                 const noise = audioCtx.createBufferSource();
                 noise.buffer = buffer;
-
                 const filter = audioCtx.createBiquadFilter();
                 filter.type = 'bandpass';
                 filter.frequency.setValueAtTime(1250, now);
                 filter.Q.value = 2.6;
-
                 const gain = audioCtx.createGain();
                 gain.gain.setValueAtTime(0.65, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-
                 noise.connect(filter);
                 filter.connect(gain);
                 gain.connect(audioCtx.destination);
                 noise.start();
-
                 sfxDojoKick();
             } catch(e){}
         }
@@ -912,7 +852,6 @@
             const target = document.getElementById('hostTerminalOutput');
             let index = 0;
             target.innerHTML = "";
-            
             function typeNextChar() {
                 if (index < message.length) {
                     target.innerHTML += message.charAt(index);
@@ -930,7 +869,6 @@
             }
             const tags = genreString ? genreString.toUpperCase() : "";
             let finalColor = "rgba(157, 0, 255, 0.15)"; 
-            
             for (const key in COLOR_MATRIX) {
                 if (tags.includes(key)) {
                     finalColor = COLOR_MATRIX[key];
@@ -989,7 +927,6 @@
             document.getElementById('glitchLabelText').innerText = "TUNING FEED...";
             glitchOverlay.style.display = 'block';
             document.body.classList.add('vcr-shake');
-            
             playVcrThump();
 
             document.getElementById('chanVault').classList.toggle('active', source === 'VAULT');
@@ -1136,7 +1073,6 @@
             const hostTxt = document.getElementById('modalHostCommentaryText');
 
             document.getElementById('modalTitle').innerText = item.title;
-            
             playVcrThump();
 
             let commentaryText = "";
@@ -1147,7 +1083,6 @@
                 posterImg.style.display = 'block';
                 imdbBtn.style.display = 'block';
                 journalLabel.innerText = "[ LOGGED_CHRONICLE_ENTRY ]";
-                
                 applyGenreSpill(item.genre);
 
                 const trailerId = extractYoutubeId(item.imdb);
@@ -1199,7 +1134,6 @@
                 posterImg.style.display = 'none';
                 imdbBtn.style.display = 'none';
                 journalLabel.innerText = "[ BROADCAST_SHOW_NOTES ]";
-
                 applyGenreSpill('LIVE');
 
                 const videoId = extractYoutubeId(item.url);
@@ -1243,7 +1177,6 @@
             document.getElementById('modalYoutubeIframe').src = "";
             speakHostTerminal("EJECTING CASSETTE CHAMBER... RETURNING NODE TO SYSTEM SHELF.");
             resetSpillColor();
-            
             playTapeEjectSweep();
 
             setTimeout(() => {
@@ -1260,7 +1193,6 @@
             glitchOverlay.style.display = 'block';
             document.body.classList.add('vcr-shake');
             speakHostTerminal("INITIATING RANDOMIZED MAGNETIC LOTTERY SEQUENCE... SPINS DEPLOYING!");
-            
             playVcrThump();
 
             setTimeout(() => {
@@ -1273,7 +1205,7 @@
         }
 
         /* =========================================================
-           5-BAG 3D WEBGL DOJO ENGINE (THREE.JS + SEAGAL ONE-LINERS)
+           5-BAG 3D WEBGL DOJO ENGINE v7.1 (SCULPTED ROUNDED MODELS + PROCEDURAL TEXTURES)
            ========================================================= */
         const SEAGAL_ONE_LINERS = {
             "PUNCH": [
@@ -1311,7 +1243,7 @@
                 name: "RICHIE MADANO",
                 movie: "OUT FOR JUSTICE (1991)",
                 style: "TRACKSUIT",
-                primary: 0xff00ff,
+                primary: 0xb81d7a,
                 accent: 0xffe600,
                 taunt: "\"ANYBODY SEEN RICHIE?!\" — TAKE HIM DOWN TO UNLOCK A TAPE!"
             },
@@ -1319,7 +1251,7 @@
                 name: "WILLIAM STRANNIX",
                 movie: "UNDER SIEGE (1992)",
                 style: "BERET",
-                primary: 0xff2a6d,
+                primary: 0xc22048,
                 accent: 0x05d9e8,
                 taunt: "\"WELCOME TO THE REVOLUTION!\" — BREAK STRANNIX TO UNLOCK A TAPE!"
             },
@@ -1327,7 +1259,7 @@
                 name: "SCREWFACE",
                 movie: "MARKED FOR DEATH (1990)",
                 style: "DREADS",
-                primary: 0xb829ff,
+                primary: 0x7b1fa2,
                 accent: 0xffe600,
                 taunt: "\"EVERYBODY WANT TO GO TO HEAVEN...\" — DEFEAT SCREWFACE FOR A TAPE!"
             },
@@ -1335,7 +1267,7 @@
                 name: "COMMANDER KRILL",
                 movie: "UNDER SIEGE (1992)",
                 style: "NAVAL",
-                primary: 0xff5e00,
+                primary: 0xd94e00,
                 accent: 0xffffff,
                 taunt: "\"LOCK THE COOK IN THE FREEZER!\" — KICK KRILL TO UNLOCK A TAPE!"
             },
@@ -1343,7 +1275,7 @@
                 name: "SENATOR TRENT",
                 movie: "HARD TO KILL (1990)",
                 style: "SUIT",
-                primary: 0xff0099,
+                primary: 0x2a2d43,
                 accent: 0x00f3ff,
                 taunt: "\"YOU'RE HARD TO KILL, MASON!\" — TAKE DOWN TRENT FOR A TAPE!"
             }
@@ -1357,21 +1289,21 @@
         let dojoAnimating = false;
         let dojo3dFrameId = null;
 
-        // Three.js Scene Globals
         let dojoScene, dojoCamera, dojoRenderer;
         let seagalRig = null;
         let villainRig = null;
         let p1SpotLight, cpuSpotLight;
         let sparkParticles = [];
-        let emberParticles = null;
+        let rainStreaks = null;
+        let lanterns = [];
         let dojoClock = new THREE.Clock();
 
         let dojo3dState = {
             p1Pose: 'IDLE',
             cpuPose: 'IDLE',
-            p1TargetX: -1.8,
-            cpuTargetX: 1.8,
-            camTargetPos: new THREE.Vector3(0, 2.3, 6.2),
+            p1TargetX: -1.75,
+            cpuTargetX: 1.75,
+            camTargetPos: new THREE.Vector3(0, 2.25, 5.8),
             camLookTarget: new THREE.Vector3(0, 1.35, 0),
             victoryOrbit: false
         };
@@ -1402,289 +1334,453 @@
             setTimeout(() => { el.style.display = 'none'; }, 750);
         }
 
+        // Procedural Textures for Realistic Hardwood, Tatami Mats & Shoji Screens
+        function createDojoFloorTexture() {
+            const c = document.createElement('canvas');
+            c.width = 512; c.height = 512;
+            const g = c.getContext('2d');
+
+            // Polished Dark Hardwood Base
+            g.fillStyle = '#241712';
+            g.fillRect(0, 0, 512, 512);
+
+            // Wood Planks & Grain
+            for (let y = 0; y < 512; y += 32) {
+                g.fillStyle = (y / 32) % 2 === 0 ? '#2b1b14' : '#21140f';
+                g.fillRect(0, y, 512, 30);
+                g.fillStyle = 'rgba(0,0,0,0.45)';
+                g.fillRect(0, y + 30, 512, 2);
+                for (let i = 0; i < 18; i++) {
+                    g.fillStyle = 'rgba(255,200,160,0.03)';
+                    g.fillRect(Math.random() * 512, y + Math.random() * 28, 40 + Math.random() * 80, 1);
+                }
+            }
+
+            // Tatami Mat Border & Weave
+            g.strokeStyle = '#111622';
+            g.lineWidth = 14;
+            g.strokeRect(18, 18, 476, 476);
+
+            g.strokeStyle = '#00f3ff';
+            g.lineWidth = 2;
+            g.strokeRect(18, 18, 476, 476);
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(3, 2);
+            return tex;
+        }
+
+        function createShojiTexture(glowHex) {
+            const c = document.createElement('canvas');
+            c.width = 256; c.height = 512;
+            const g = c.getContext('2d');
+
+            const grad = g.createLinearGradient(0, 0, 0, 512);
+            grad.addColorStop(0, '#12182b');
+            grad.addColorStop(0.5, glowHex);
+            grad.addColorStop(1, '#090c18');
+            g.fillStyle = grad;
+            g.fillRect(0, 0, 256, 512);
+
+            // Wooden Shoji Lattice Grid
+            g.fillStyle = '#18100d';
+            for (let x = 0; x <= 256; x += 64) g.fillRect(x - 4, 0, 8, 512);
+            for (let y = 0; y <= 512; y += 64) g.fillRect(0, y - 4, 256, 8);
+
+            return new THREE.CanvasTexture(c);
+        }
+
         function initDojo3D() {
             const container = document.getElementById('dojo3dContainer');
             if (!container || typeof THREE === 'undefined') return;
 
             if (!dojoRenderer) {
                 dojoScene = new THREE.Scene();
-                dojoScene.background = new THREE.Color(0x060211);
-                dojoScene.fog = new THREE.FogExp2(0x060211, 0.055);
+                dojoScene.background = new THREE.Color(0x070412);
+                dojoScene.fog = new THREE.FogExp2(0x070412, 0.048);
 
-                const w = container.clientWidth || 740;
-                const h = container.clientHeight || 320;
-                dojoCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-                dojoCamera.position.set(0, 2.3, 6.2);
+                const w = container.clientWidth || 780;
+                const h = container.clientHeight || 350;
+                dojoCamera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+                dojoCamera.position.set(0, 2.25, 5.8);
 
                 dojoRenderer = new THREE.WebGLRenderer({ antialias: true });
                 dojoRenderer.setSize(w, h);
                 dojoRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
                 dojoRenderer.shadowMap.enabled = true;
                 dojoRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+                dojoRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+                dojoRenderer.toneMappingExposure = 1.25;
                 container.innerHTML = '';
                 container.appendChild(dojoRenderer.domElement);
 
                 buildDojo3DEnvironment();
-                seagalRig = build3DFighterRig(true, currentVillain);
+                seagalRig = buildSculptedFighterRig(true, currentVillain);
                 dojoScene.add(seagalRig.root);
 
                 window.addEventListener('resize', () => {
                     if (!dojoRenderer || document.getElementById('dojoOverlay').style.display !== 'flex') return;
-                    const nw = container.clientWidth || 740;
-                    const nh = container.clientHeight || 320;
+                    const nw = container.clientWidth || 780;
+                    const nh = container.clientHeight || 350;
                     dojoCamera.aspect = nw / nh;
                     dojoCamera.updateProjectionMatrix();
                     dojoRenderer.setSize(nw, nh);
                 });
             }
 
-            // Rebuild Villain Rig for current opponent
             if (villainRig) {
                 dojoScene.remove(villainRig.root);
             }
-            villainRig = build3DFighterRig(false, currentVillain);
+            villainRig = buildSculptedFighterRig(false, currentVillain);
             dojoScene.add(villainRig.root);
         }
 
         function buildDojo3DEnvironment() {
-            // Ambient & Rim Lighting
-            const hemiLight = new THREE.HemisphereLight(0x8a2be2, 0x050510, 0.85);
+            const hemiLight = new THREE.HemisphereLight(0x9d7bff, 0x181018, 0.95);
             dojoScene.add(hemiLight);
 
-            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
-            dirLight.position.set(2, 7, 5);
-            dirLight.castShadow = true;
-            dirLight.shadow.mapSize.width = 1024;
-            dirLight.shadow.mapSize.height = 1024;
-            dojoScene.add(dirLight);
+            const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.15);
+            keyLight.position.set(1.5, 7.5, 5.5);
+            keyLight.castShadow = true;
+            keyLight.shadow.mapSize.width = 1024;
+            keyLight.shadow.mapSize.height = 1024;
+            dojoScene.add(keyLight);
 
-            p1SpotLight = new THREE.PointLight(0x00f3ff, 2.2, 7);
-            p1SpotLight.position.set(-2.2, 2.5, 1.5);
+            p1SpotLight = new THREE.PointLight(0x00f3ff, 2.6, 7.5);
+            p1SpotLight.position.set(-2.0, 2.6, 1.6);
             dojoScene.add(p1SpotLight);
 
-            cpuSpotLight = new THREE.PointLight(0xff00ff, 2.2, 7);
-            cpuSpotLight.position.set(2.2, 2.5, 1.5);
+            cpuSpotLight = new THREE.PointLight(0xff00ff, 2.6, 7.5);
+            cpuSpotLight.position.set(2.0, 2.6, 1.6);
             dojoScene.add(cpuSpotLight);
 
-            // Reflective Dark Wood & Tatami Floor
+            // Polished Tatami & Hardwood Floor
+            const floorTex = createDojoFloorTexture();
             const floorGeo = new THREE.PlaneGeometry(24, 16);
             const floorMat = new THREE.MeshStandardMaterial({
-                color: 0x10111a,
-                roughness: 0.22,
-                metalness: 0.65
+                map: floorTex,
+                roughness: 0.24,
+                metalness: 0.42
             });
             const floorMesh = new THREE.Mesh(floorGeo, floorMat);
             floorMesh.rotation.x = -Math.PI / 2;
             floorMesh.receiveShadow = true;
             dojoScene.add(floorMesh);
 
-            // Neon Grid Overlay on Floor
-            const gridHelper = new THREE.GridHelper(18, 18, 0x00f3ff, 0x3b0d66);
-            gridHelper.position.y = 0.01;
-            dojoScene.add(gridHelper);
-
-            // Back Dojo Wall & Glowing Shoji Screens
-            const wallGeo = new THREE.PlaneGeometry(22, 8);
-            const wallMat = new THREE.MeshStandardMaterial({ color: 0x0b0718, roughness: 0.8 });
+            // Back Dojo Wall
+            const wallGeo = new THREE.PlaneGeometry(24, 9);
+            const wallMat = new THREE.MeshStandardMaterial({ color: 0x120c14, roughness: 0.85 });
             const wallMesh = new THREE.Mesh(wallGeo, wallMat);
-            wallMesh.position.set(0, 4, -3.5);
+            wallMesh.position.set(0, 4.2, -3.4);
             dojoScene.add(wallMesh);
 
-            const shojiPositions = [-5.2, -2.6, 2.6, 5.2];
-            shojiPositions.forEach((sx, idx) => {
+            // Wooden Dojo Pillars
+            const woodMat = new THREE.MeshStandardMaterial({ color: 0x24140e, roughness: 0.55 });
+            [-6.4, -3.8, -1.2, 1.2, 3.8, 6.4].forEach(px => {
+                const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 6.5, 16), woodMat);
+                pillar.position.set(px, 3.25, -3.2);
+                dojoScene.add(pillar);
+            });
+
+            // Illuminated Shoji Screens
+            const cyanShojiTex = createShojiTexture('#006b8f');
+            const pinkShojiTex = createShojiTexture('#7a0066');
+            [-5.1, -2.5, 2.5, 5.1].forEach((sx, idx) => {
                 const isCyan = idx % 2 === 0;
-                const shojiGeo = new THREE.BoxGeometry(2.0, 3.8, 0.12);
                 const shojiMat = new THREE.MeshStandardMaterial({
-                    color: isCyan ? 0x003344 : 0x330033,
-                    emissive: isCyan ? 0x00f3ff : 0xff00ff,
-                    emissiveIntensity: 0.35,
+                    map: isCyan ? cyanShojiTex : pinkShojiTex,
+                    emissive: isCyan ? 0x00aaff : 0xff00aa,
+                    emissiveIntensity: 0.45,
                     roughness: 0.4
                 });
-                const shoji = new THREE.Mesh(shojiGeo, shojiMat);
-                shoji.position.set(sx, 2.0, -3.35);
+                const shoji = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.9, 0.12), shojiMat);
+                shoji.position.set(sx, 2.0, -3.3);
                 dojoScene.add(shoji);
             });
 
-            // Center Neon Kanji Plaque
-            const plaqueGeo = new THREE.BoxGeometry(1.6, 2.8, 0.15);
-            const plaqueMat = new THREE.MeshStandardMaterial({
-                color: 0x111118,
-                emissive: 0x9d00ff,
-                emissiveIntensity: 0.4
-            });
-            const plaque = new THREE.Mesh(plaqueGeo, plaqueMat);
-            plaque.position.set(0, 2.3, -3.3);
-            dojoScene.add(plaque);
+            // Center Aikido Calligraphy Scroll
+            const scrollCanvas = document.createElement('canvas');
+            scrollCanvas.width = 256; scrollCanvas.height = 512;
+            const sg = scrollCanvas.getContext('2d');
+            sg.fillStyle = '#e8dec8';
+            sg.fillRect(16, 16, 224, 480);
+            sg.strokeStyle = '#18100d';
+            sg.lineWidth = 14;
+            sg.strokeRect(16, 16, 224, 480);
+            sg.fillStyle = '#111';
+            sg.font = 'bold 95px serif';
+            sg.textAlign = 'center';
+            sg.fillText('合', 128, 165);
+            sg.fillText('気', 128, 290);
+            sg.fillText('道', 128, 415);
 
-            // Floating 3D Neon Embers
-            const emberCount = 90;
-            const emberGeo = new THREE.BufferGeometry();
-            const emberPos = new Float32Array(emberCount * 3);
-            for (let i = 0; i < emberCount; i++) {
-                emberPos[i * 3] = (Math.random() - 0.5) * 12;
-                emberPos[i * 3 + 1] = Math.random() * 4.5;
-                emberPos[i * 3 + 2] = (Math.random() - 0.5) * 6;
-            }
-            emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
-            const emberMat = new THREE.PointsMaterial({
-                color: 0x00f3ff,
-                size: 0.06,
-                transparent: true,
-                opacity: 0.75
+            const scrollMat = new THREE.MeshStandardMaterial({
+                map: new THREE.CanvasTexture(scrollCanvas),
+                roughness: 0.7
             });
-            emberParticles = new THREE.Points(emberGeo, emberMat);
-            dojoScene.add(emberParticles);
+            const scrollMesh = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.8, 0.08), scrollMat);
+            scrollMesh.position.set(0, 2.35, -3.28);
+            dojoScene.add(scrollMesh);
+
+            // Hanging Glowing Paper Lanterns
+            lanterns = [];
+            [-3.8, 3.8].forEach(lx => {
+                const lanternGroup = new THREE.Group();
+                lanternGroup.position.set(lx, 3.85, -2.5);
+                const body = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.24, 0.24, 0.56, 20),
+                    new THREE.MeshStandardMaterial({
+                        color: 0xff3366,
+                        emissive: 0xff1144,
+                        emissiveIntensity: 0.85,
+                        roughness: 0.3
+                    })
+                );
+                const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.25, 0.08, 16), woodMat);
+                capTop.position.y = 0.3;
+                const capBot = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.16, 0.08, 16), woodMat);
+                capBot.position.y = -0.3;
+                lanternGroup.add(body, capTop, capBot);
+                dojoScene.add(lanternGroup);
+                lanterns.push(lanternGroup);
+            });
+
+            // Falling Cyberpunk Rain Streaks Outside Shoji
+            const rainCount = 120;
+            const rainGeo = new THREE.BufferGeometry();
+            const rainPos = new Float32Array(rainCount * 3);
+            for (let i = 0; i < rainCount; i++) {
+                rainPos[i * 3] = (Math.random() - 0.5) * 14;
+                rainPos[i * 3 + 1] = Math.random() * 5.5;
+                rainPos[i * 3 + 2] = -2.8 + Math.random() * 3.5;
+            }
+            rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+            const rainMat = new THREE.PointsMaterial({
+                color: 0x66f3ff,
+                size: 0.055,
+                transparent: true,
+                opacity: 0.55
+            });
+            rainStreaks = new THREE.Points(rainGeo, rainMat);
+            dojoScene.add(rainStreaks);
         }
 
-        function build3DFighterRig(isSeagal, villain) {
+        function buildSculptedFighterRig(isSeagal, villain) {
             const root = new THREE.Group();
             const dir = isSeagal ? 1 : -1;
-            root.position.set(isSeagal ? -1.8 : 1.8, 0, 0);
+            root.position.set(isSeagal ? -1.75 : 1.75, 0, 0);
 
-            const skinColor = isSeagal ? 0xebb07a : (villain.style === 'DREADS' ? 0x8d5524 : 0xe0ac69);
-            const outfitColor = isSeagal ? 0x141722 : villain.primary;
+            const skinColor = isSeagal ? 0xe5a872 : (villain.style === 'DREADS' ? 0x844c22 : 0xdca064);
+            const outfitColor = isSeagal ? 0x151821 : villain.primary;
             const rimColor = isSeagal ? 0x00f3ff : villain.primary;
 
-            const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.45 });
+            const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.42, metalness: 0.05 });
             const outfitMat = new THREE.MeshStandardMaterial({
                 color: outfitColor,
-                roughness: isSeagal ? 0.32 : 0.25,
-                metalness: isSeagal ? 0.25 : 0.45
+                roughness: isSeagal ? 0.36 : 0.22,
+                metalness: isSeagal ? 0.22 : 0.52
             });
-            const darkMat = new THREE.MeshStandardMaterial({ color: 0x08080c, roughness: 0.3 });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0e, roughness: 0.3 });
 
-            // Hips / Pelvis Pivot
+            // Pelvis / Hips Pivot
             const hips = new THREE.Group();
-            hips.position.y = 1.05;
+            hips.position.y = 1.04;
             root.add(hips);
 
-            // Torso
-            const torsoGeo = new THREE.BoxGeometry(0.68, 0.85, 0.38);
-            const torso = new THREE.Mesh(torsoGeo, outfitMat);
-            torso.position.y = 0.42;
-            torso.castShadow = true;
-            hips.add(torso);
+            // Sculpted Pelvis & Torso (Rounded Cylinders + Spheres)
+            const pelvisMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.24, 20), outfitMat);
+            pelvisMesh.castShadow = true;
+            hips.add(pelvisMesh);
 
-            // Belt / Trim
-            const beltGeo = new THREE.BoxGeometry(0.72, 0.12, 0.42);
-            const beltMat = isSeagal ? darkMat : new THREE.MeshStandardMaterial({ color: villain.accent, metalness: 0.6, roughness: 0.2 });
-            const belt = new THREE.Mesh(beltGeo, beltMat);
-            belt.position.y = 0.06;
-            hips.add(belt);
+            const torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.28, 0.78, 24), outfitMat);
+            torsoMesh.position.y = 0.48;
+            torsoMesh.scale.set(0.76, 1, 1.15);
+            torsoMesh.castShadow = true;
+            hips.add(torsoMesh);
 
-            // Head Group
+            // Gi Cross-Lapel V-Neck
+            const lapelLeft = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.56, 0.08), darkMat);
+            lapelLeft.position.set(0.23 * dir, 0.56, 0.09);
+            lapelLeft.rotation.x = 0.24;
+            hips.add(lapelLeft);
+
+            const lapelRight = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.56, 0.08), darkMat);
+            lapelRight.position.set(0.23 * dir, 0.56, -0.09);
+            lapelRight.rotation.x = -0.24;
+            hips.add(lapelRight);
+
+            // Obi Belt / Tracksuit Waistband
+            const beltMat = isSeagal
+                ? darkMat
+                : new THREE.MeshStandardMaterial({ color: villain.accent, metalness: 0.7, roughness: 0.2 });
+            const beltMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.305, 0.305, 0.11, 24), beltMat);
+            beltMesh.position.y = 0.12;
+            beltMesh.scale.set(0.78, 1, 1.16);
+            hips.add(beltMesh);
+
+            // Neck & Rounded Head
+            const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.18, 16), skinMat);
+            neckMesh.position.y = 0.92;
+            hips.add(neckMesh);
+
             const headGroup = new THREE.Group();
-            headGroup.position.set(0, 1.05, 0);
+            headGroup.position.set(0, 1.12, 0);
             hips.add(headGroup);
 
-            const headMesh = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.42, 0.38), skinMat);
+            const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 24), skinMat);
+            headMesh.scale.set(0.95, 1.12, 0.92);
             headMesh.castShadow = true;
             headGroup.add(headMesh);
 
             let ponytail = null;
             if (isSeagal) {
-                // Slicked Black Hair
-                const hair = new THREE.Mesh(new THREE.BoxGeometry(0.41, 0.14, 0.42), darkMat);
-                hair.position.set(0, 0.18, -0.02);
-                headGroup.add(hair);
+                // Slicked-Back Hair Cap
+                const hairCap = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.218, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.55),
+                    darkMat
+                );
+                hairCap.scale.set(0.97, 1.12, 0.94);
+                hairCap.rotation.z = 0.22 * dir;
+                headGroup.add(hairCap);
 
-                // Swinging 3D Ponytail
-                ponytail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.14), darkMat);
-                ponytail.position.set(-0.24 * dir, 0.02, 0);
+                // Sculpted Multi-Part Ponytail
+                ponytail = new THREE.Group();
+                ponytail.position.set(-0.21 * dir, 0.02, 0);
+                const tie = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), darkMat);
+                const tailBody = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.34, 14), darkMat);
+                tailBody.position.set(-0.04 * dir, -0.15, 0);
+                tailBody.rotation.z = -0.25 * dir;
+                ponytail.add(tie, tailBody);
                 headGroup.add(ponytail);
 
-                // Reflective Amber Aviator Shades
-                const shadesMat = new THREE.MeshStandardMaterial({
+                // Reflective Amber Aviator Lenses
+                const lensMat = new THREE.MeshStandardMaterial({
                     color: 0xffaa00,
-                    emissive: 0xff8800,
-                    emissiveIntensity: 0.5,
-                    metalness: 0.9,
-                    roughness: 0.1
+                    emissive: 0xff7700,
+                    emissiveIntensity: 0.65,
+                    metalness: 0.92,
+                    roughness: 0.08
                 });
-                const shades = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.09, 0.34), shadesMat);
-                shades.position.set(0.18 * dir, 0.05, 0);
-                headGroup.add(shades);
+                const lensL = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.045, 0.02, 16), lensMat);
+                lensL.rotation.z = Math.PI / 2;
+                lensL.position.set(0.195 * dir, 0.03, 0.065);
 
-                // Goatee
-                const goatee = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.16), darkMat);
-                goatee.position.set(0.18 * dir, -0.13, 0);
+                const lensR = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.045, 0.02, 16), lensMat);
+                lensR.rotation.z = Math.PI / 2;
+                lensR.position.set(0.195 * dir, 0.03, -0.065);
+
+                const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.015, 0.16), new THREE.MeshStandardMaterial({ color: 0xffe600, metalness: 0.9 }));
+                bridge.position.set(0.198 * dir, 0.05, 0);
+                headGroup.add(lensL, lensR, bridge);
+
+                // Goatee & Mustache
+                const goatee = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.03, 0.09, 12), darkMat);
+                goatee.position.set(0.18 * dir, -0.12, 0);
                 headGroup.add(goatee);
             } else {
-                // Villain Headgear
+                // Villain Hair / Headgear
                 if (villain.style === 'BERET') {
-                    const beret = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.12, 0.44), new THREE.MeshStandardMaterial({ color: 0xff0033 }));
-                    beret.position.set(-0.04 * dir, 0.22, 0);
+                    const beret = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.19, 0.09, 20), new THREE.MeshStandardMaterial({ color: 0xd90429, roughness: 0.5 }));
+                    beret.position.set(-0.03 * dir, 0.17, 0.02);
+                    beret.rotation.z = 0.25 * dir;
                     headGroup.add(beret);
                 } else if (villain.style === 'NAVAL') {
-                    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.46), new THREE.MeshStandardMaterial({ color: 0xffffff }));
-                    cap.position.set(0, 0.23, 0);
+                    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.2, 0.1, 20), new THREE.MeshStandardMaterial({ color: 0xf8f9fa, roughness: 0.3 }));
+                    cap.position.set(0, 0.18, 0);
                     headGroup.add(cap);
                 } else {
-                    const hair = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.42), darkMat);
-                    hair.position.set(0, 0.19, 0);
-                    headGroup.add(hair);
+                    const hairCap = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.22, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.52),
+                        darkMat
+                    );
+                    hairCap.scale.set(0.98, 1.12, 0.95);
+                    headGroup.add(hairCap);
                 }
-                // Villain Gold Chain on Tracksuit
+
+                // Gold Chain for Tracksuit Villain
                 if (villain.style === 'TRACKSUIT') {
                     const chain = new THREE.Mesh(
-                        new THREE.TorusGeometry(0.14, 0.022, 8, 16, Math.PI),
-                        new THREE.MeshStandardMaterial({ color: 0xffe600, emissive: 0xaa8800, metalness: 0.9, roughness: 0.1 })
+                        new THREE.TorusGeometry(0.13, 0.018, 10, 20, Math.PI),
+                        new THREE.MeshStandardMaterial({ color: 0xffe600, emissive: 0x997700, metalness: 0.95, roughness: 0.1 })
                     );
-                    chain.position.set(0.2 * dir, 0.72, 0);
+                    chain.position.set(0.21 * dir, 0.76, 0);
                     chain.rotation.y = Math.PI / 2;
                     chain.rotation.z = Math.PI;
                     hips.add(chain);
                 }
             }
 
-            // Articulated Arms
-            const makeArm = (zOffset) => {
+            // Articulated Two-Segment Arms (Shoulder -> Upper Arm -> Elbow -> Forearm -> Fist)
+            const makeSculptedArm = (zOffset) => {
                 const shoulder = new THREE.Group();
-                shoulder.position.set(0, 0.75, zOffset);
+                shoulder.position.set(0, 0.78, zOffset);
                 hips.add(shoulder);
 
-                const armMesh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.58, 0.22), outfitMat);
-                armMesh.position.y = -0.24;
-                armMesh.castShadow = true;
-                shoulder.add(armMesh);
+                const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 16), outfitMat);
+                shoulder.add(deltoid);
 
-                const fist = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), skinMat);
-                fist.position.y = -0.58;
-                shoulder.add(fist);
+                const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.09, 0.32, 16), outfitMat);
+                upperArm.position.y = -0.16;
+                upperArm.castShadow = true;
+                shoulder.add(upperArm);
 
-                return shoulder;
+                const elbow = new THREE.Group();
+                elbow.position.y = -0.32;
+                shoulder.add(elbow);
+
+                const foreArm = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.072, 0.28, 16), outfitMat);
+                foreArm.position.y = -0.14;
+                foreArm.castShadow = true;
+                elbow.add(foreArm);
+
+                const fist = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), skinMat);
+                fist.position.y = -0.30;
+                elbow.add(fist);
+
+                return { shoulder, elbow };
             };
 
-            const frontArm = makeArm(0.26 * dir);
-            const backArm = makeArm(-0.26 * dir);
+            const frontArm = makeSculptedArm(0.32 * dir);
+            const backArm = makeSculptedArm(-0.32 * dir);
 
-            // Articulated Legs
-            const makeLeg = (zOffset) => {
+            // Articulated Two-Segment Legs (Hip -> Thigh -> Knee -> Shin -> Boot)
+            const makeSculptedLeg = (zOffset) => {
                 const hipJoint = new THREE.Group();
-                hipJoint.position.set(0, 0.0, zOffset);
+                hipJoint.position.set(0, -0.05, zOffset);
                 hips.add(hipJoint);
 
-                const legMesh = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.88, 0.26), outfitMat);
-                legMesh.position.y = -0.44;
-                legMesh.castShadow = true;
-                hipJoint.add(legMesh);
+                const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.125, 0.46, 18), outfitMat);
+                thigh.position.y = -0.23;
+                thigh.castShadow = true;
+                hipJoint.add(thigh);
 
-                const boot = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.28), darkMat);
-                boot.position.set(0.05 * dir, -0.92, 0);
-                hipJoint.add(boot);
+                const knee = new THREE.Group();
+                knee.position.y = -0.46;
+                hipJoint.add(knee);
 
-                return hipJoint;
+                const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.105, 0.44, 18), outfitMat);
+                shin.position.y = -0.22;
+                shin.castShadow = true;
+                knee.add(shin);
+
+                const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.15), darkMat);
+                shoe.position.set(0.05 * dir, -0.47, 0);
+                knee.add(shoe);
+
+                return { hipJoint, knee };
             };
 
-            const frontLeg = makeLeg(0.16 * dir);
-            const backLeg = makeLeg(-0.16 * dir);
+            const frontLeg = makeSculptedLeg(0.16 * dir);
+            const backLeg = makeSculptedLeg(-0.16 * dir);
 
-            // Neon Ground Ring Aura
-            const ringGeo = new THREE.RingGeometry(0.55, 0.68, 32);
-            const ringMat = new THREE.MeshBasicMaterial({ color: rimColor, side: THREE.DoubleSide, transparent: true, opacity: 0.65 });
+            // Neon Ground Aura Ring
+            const ringGeo = new THREE.RingGeometry(0.55, 0.66, 36);
+            const ringMat = new THREE.MeshBasicMaterial({ color: rimColor, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
             const ring = new THREE.Mesh(ringGeo, ringMat);
             ring.rotation.x = -Math.PI / 2;
-            ring.position.y = 0.02;
+            ring.position.y = 0.015;
             root.add(ring);
 
             return {
@@ -1693,15 +1789,15 @@
         }
 
         function spawn3DSparks(x, y, z, colorHex) {
-            const geo = new THREE.BoxGeometry(0.09, 0.09, 0.09);
+            const geo = new THREE.OctahedronGeometry(0.075, 0);
             const mat = new THREE.MeshBasicMaterial({ color: colorHex });
-            for (let i = 0; i < 24; i++) {
+            for (let i = 0; i < 28; i++) {
                 const mesh = new THREE.Mesh(geo, mat);
                 mesh.position.set(x, y, z);
                 const vel = new THREE.Vector3(
-                    (Math.random() - 0.5) * 7,
-                    (Math.random() - 0.2) * 6,
-                    (Math.random() - 0.5) * 7
+                    (Math.random() - 0.5) * 7.5,
+                    (Math.random() - 0.15) * 6.5,
+                    (Math.random() - 0.5) * 7.5
                 );
                 dojoScene.add(mesh);
                 sparkParticles.push({ mesh, vel, life: 0.55 });
@@ -1711,41 +1807,53 @@
         function updateRigAnimation(rig, pose, time) {
             if (!rig) return;
             const d = rig.dir;
-            const bob = Math.sin(time * 5 + (d > 0 ? 0 : 1.5)) * 0.04;
+            const bob = Math.sin(time * 5.2 + (d > 0 ? 0 : 1.5)) * 0.035;
 
-            // Reset defaults smoothly
-            rig.hips.position.y = 1.05 + (pose === 'KO' ? -0.82 : bob);
-            rig.hips.rotation.z = pose === 'KO' ? (Math.PI / 2) * d : (pose === 'HURT' ? 0.28 * d : 0);
+            rig.hips.position.y = 1.04 + (pose === 'KO' ? -0.85 : bob);
+            rig.hips.rotation.z = pose === 'KO' ? (Math.PI / 2) * d : (pose === 'HURT' ? 0.32 * d : 0);
             rig.hips.rotation.y = 0;
 
             if (rig.ponytail) {
                 rig.ponytail.rotation.z = Math.sin(time * 7) * 0.18;
             }
 
-            // Default Fighting Guard
-            rig.frontArm.rotation.set(0, 0, 1.15 * d);
-            rig.backArm.rotation.set(0, 0, 0.85 * d);
-            rig.frontLeg.rotation.set(0, 0, 0.15 * d);
-            rig.backLeg.rotation.set(0, 0, -0.15 * d);
+            // Default Martial Arts Guard Stance (with bent elbows & knees!)
+            rig.frontArm.shoulder.rotation.set(0, 0, 0.75 * d);
+            rig.frontArm.elbow.rotation.set(0, 0, 1.35 * d);
+
+            rig.backArm.shoulder.rotation.set(0, 0, 0.55 * d);
+            rig.backArm.elbow.rotation.set(0, 0, 1.45 * d);
+
+            rig.frontLeg.hipJoint.rotation.set(0, 0, 0.22 * d);
+            rig.frontLeg.knee.rotation.set(0, 0, -0.25 * d);
+
+            rig.backLeg.hipJoint.rotation.set(0, 0, -0.22 * d);
+            rig.backLeg.knee.rotation.set(0, 0, -0.18 * d);
 
             if (pose === 'PUNCH') {
-                rig.hips.rotation.y = -0.35 * d;
-                rig.frontArm.rotation.set(0, 0, 1.62 * d);
-                rig.backArm.rotation.set(0, 0, -0.4 * d);
+                rig.hips.rotation.y = -0.38 * d;
+                rig.frontArm.shoulder.rotation.set(0, 0, 1.58 * d);
+                rig.frontArm.elbow.rotation.set(0, 0, 0.08 * d);
+                rig.backArm.shoulder.rotation.set(0, 0, -0.35 * d);
+                rig.backArm.elbow.rotation.set(0, 0, 1.2 * d);
             } else if (pose === 'KICK') {
-                rig.hips.rotation.z = 0.22 * d;
-                rig.frontLeg.rotation.set(0, 0, 1.68 * d);
-                rig.backLeg.rotation.set(0, 0, -0.22 * d);
-                rig.frontArm.rotation.set(0, 0, 0.5 * d);
+                rig.hips.rotation.z = 0.28 * d;
+                rig.frontLeg.hipJoint.rotation.set(0, 0, 1.72 * d);
+                rig.frontLeg.knee.rotation.set(0, 0, 0.05 * d);
+                rig.backLeg.hipJoint.rotation.set(0, 0, -0.28 * d);
+                rig.frontArm.shoulder.rotation.set(0, 0, 0.45 * d);
             } else if (pose === 'BREAK ARM') {
-                rig.frontArm.rotation.set(0.25, 0, 1.55 * d);
-                rig.backArm.rotation.set(-0.25, 0, 1.55 * d);
+                rig.frontArm.shoulder.rotation.set(0.22, 0, 1.5 * d);
+                rig.frontArm.elbow.rotation.set(0, 0, 0.25 * d);
+                rig.backArm.shoulder.rotation.set(-0.22, 0, 1.5 * d);
+                rig.backArm.elbow.rotation.set(0, 0, 0.25 * d);
             } else if (pose === 'WIN') {
-                rig.frontArm.rotation.set(0, 0, 2.85 * d);
-                rig.backArm.rotation.set(0, 0, 0.35 * d);
+                rig.frontArm.shoulder.rotation.set(0, 0, 2.75 * d);
+                rig.frontArm.elbow.rotation.set(0, 0, 0.2 * d);
+                rig.backArm.shoulder.rotation.set(0, 0, 0.35 * d);
             } else if (pose === 'HURT') {
-                rig.frontArm.rotation.set(0, 0, -0.5 * d);
-                rig.backArm.rotation.set(0, 0, -0.5 * d);
+                rig.frontArm.shoulder.rotation.set(0, 0, -0.45 * d);
+                rig.backArm.shoulder.rotation.set(0, 0, -0.45 * d);
             }
         }
 
@@ -1754,7 +1862,6 @@
             const dt = dojoClock.getDelta();
             const elapsed = dojoClock.getElapsedTime();
 
-            // Smooth Fighter Positions
             if (seagalRig) {
                 seagalRig.root.position.x += (dojo3dState.p1TargetX - seagalRig.root.position.x) * 0.18;
                 p1SpotLight.position.x = seagalRig.root.position.x;
@@ -1766,15 +1873,20 @@
                 updateRigAnimation(villainRig, dojo3dState.cpuPose, elapsed);
             }
 
+            // Sway Hanging Lanterns
+            lanterns.forEach((l, i) => {
+                l.rotation.z = Math.sin(elapsed * 2 + i) * 0.06;
+            });
+
             // Dynamic Camera Tracking & Victory Orbit
             if (dojo3dState.victoryOrbit && seagalRig) {
-                const angle = elapsed * 1.4;
-                dojoCamera.position.x = seagalRig.root.position.x + Math.sin(angle) * 3.4;
-                dojoCamera.position.z = Math.cos(angle) * 3.4;
-                dojoCamera.position.y = 2.0;
-                dojoCamera.lookAt(seagalRig.root.position.x, 1.4, 0);
+                const angle = elapsed * 1.45;
+                dojoCamera.position.x = seagalRig.root.position.x + Math.sin(angle) * 3.2;
+                dojoCamera.position.z = Math.cos(angle) * 3.2;
+                dojoCamera.position.y = 1.95;
+                dojoCamera.lookAt(seagalRig.root.position.x, 1.38, 0);
             } else {
-                const swayX = Math.sin(elapsed * 0.8) * 0.25;
+                const swayX = Math.sin(elapsed * 0.85) * 0.22;
                 dojoCamera.position.x += (dojo3dState.camTargetPos.x + swayX - dojoCamera.position.x) * 0.1;
                 dojoCamera.position.y += (dojo3dState.camTargetPos.y - dojoCamera.position.y) * 0.1;
                 dojoCamera.position.z += (dojo3dState.camTargetPos.z - dojoCamera.position.z) * 0.1;
@@ -1785,24 +1897,24 @@
             for (let i = sparkParticles.length - 1; i >= 0; i--) {
                 const p = sparkParticles[i];
                 p.life -= dt;
-                p.vel.y -= 14 * dt;
+                p.vel.y -= 15 * dt;
                 p.mesh.position.addScaledVector(p.vel, dt);
-                p.mesh.rotation.x += 8 * dt;
-                p.mesh.rotation.y += 8 * dt;
+                p.mesh.rotation.x += 9 * dt;
+                p.mesh.rotation.y += 9 * dt;
                 if (p.life <= 0) {
                     dojoScene.remove(p.mesh);
                     sparkParticles.splice(i, 1);
                 }
             }
 
-            // Drift Background Neon Embers
-            if (emberParticles) {
-                const posArr = emberParticles.geometry.attributes.position.array;
+            // Animate Falling Rain
+            if (rainStreaks) {
+                const posArr = rainStreaks.geometry.attributes.position.array;
                 for (let i = 0; i < posArr.length; i += 3) {
-                    posArr[i + 1] += 0.35 * dt;
-                    if (posArr[i + 1] > 4.5) posArr[i + 1] = 0.1;
+                    posArr[i + 1] -= 5.5 * dt;
+                    if (posArr[i + 1] < 0) posArr[i + 1] = 5.5;
                 }
-                emberParticles.geometry.attributes.position.needsUpdate = true;
+                rainStreaks.geometry.attributes.position.needsUpdate = true;
             }
 
             dojoRenderer.render(dojoScene, dojoCamera);
@@ -1870,9 +1982,9 @@
             dojoAnimating = false;
             dojo3dState.p1Pose = 'IDLE';
             dojo3dState.cpuPose = 'IDLE';
-            dojo3dState.p1TargetX = -1.8;
-            dojo3dState.cpuTargetX = 1.8;
-            dojo3dState.camTargetPos.set(0, 2.3, 6.2);
+            dojo3dState.p1TargetX = -1.75;
+            dojo3dState.cpuTargetX = 1.75;
+            dojo3dState.camTargetPos.set(0, 2.25, 5.8);
             dojo3dState.victoryOrbit = false;
             hideSpeechBubble3D();
             document.getElementById('koBannerOverlay').style.display = 'none';
@@ -1905,10 +2017,9 @@
                 outcome = 'CPU_WIN';
             }
 
-            // Rush in toward center
-            dojo3dState.p1TargetX = -0.68;
-            dojo3dState.cpuTargetX = 0.68;
-            dojo3dState.camTargetPos.set(0, 1.95, 4.65);
+            dojo3dState.p1TargetX = -0.65;
+            dojo3dState.cpuTargetX = 0.65;
+            dojo3dState.camTargetPos.set(0, 1.9, 4.35);
 
             if (outcome === 'DRAW') {
                 dojo3dState.p1Pose = p1Move;
@@ -1986,7 +2097,7 @@
                     dojo3dState.cpuPose = 'WIN';
                     dojo3dState.p1TargetX = -1.6;
                     dojo3dState.cpuTargetX = 0.8;
-                    dojo3dState.camTargetPos.set(0, 2.3, 6.2);
+                    dojo3dState.camTargetPos.set(0, 2.25, 5.8);
                     document.getElementById('koBannerOverlay').style.display = 'block';
                     announcer.innerHTML = `<span style="color:var(--neon-pink)">${currentVillain.name} WINS! NO TAPE FOR YOU.</span>`;
                     speakHostTerminal(`${currentVillain.name} TOOK THE MATCH. HIT FIGHT AGAIN FOR REMATCH.`);
@@ -1997,9 +2108,9 @@
                     updateDojoHud();
                     dojo3dState.p1Pose = 'IDLE';
                     dojo3dState.cpuPose = 'IDLE';
-                    dojo3dState.p1TargetX = -1.8;
-                    dojo3dState.cpuTargetX = 1.8;
-                    dojo3dState.camTargetPos.set(0, 2.3, 6.2);
+                    dojo3dState.p1TargetX = -1.75;
+                    dojo3dState.cpuTargetX = 1.75;
+                    dojo3dState.camTargetPos.set(0, 2.25, 5.8);
                     dojoAnimating = false;
                     setDojoButtonsDisabled(false);
                 }
@@ -2013,7 +2124,6 @@
             document.getElementById('receiptTimestamp').innerText = `DATE: ${now.toLocaleDateString()} TIME: ${now.toLocaleTimeString()}`;
             const activeSearchText = document.getElementById('searchBar').value.toUpperCase() || "NONE";
             document.getElementById('receiptActiveFilters').innerText = `GENRE: ${currentGenre} | FMT: ${currentFormat} | SEARCH: ${activeSearchText}`;
-            
             playVcrThump();
 
             const itemsContainer = document.getElementById('receiptItemsContainer');
