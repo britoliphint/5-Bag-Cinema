@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v8.5</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v8.6</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -225,7 +225,7 @@
         @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
         /* =========================================================
-           VHS BUMPER TRANSITION GIF OVERLAY v8.5
+           SEAMLESS CROSS-DISSOLVE VHS BUMPER OVERLAY v8.6
            ========================================================= */
         #gifTransitionOverlay {
             display: none;
@@ -239,7 +239,13 @@
             padding: 20px;
             box-sizing: border-box;
             cursor: pointer;
-            animation: bumperFadeIn 0.18s ease-out;
+            opacity: 1;
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: bumperFadeIn 0.22s ease-out;
+        }
+        #gifTransitionOverlay.dissolving {
+            opacity: 0;
+            pointer-events: none;
         }
         @keyframes bumperFadeIn {
             0% { opacity: 0; }
@@ -254,6 +260,12 @@
             box-shadow: 0 0 35px var(--neon-cyan), 0 0 70px rgba(255, 0, 255, 0.35);
             background: #000;
             overflow: hidden;
+            transform: scale(1);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+        }
+        #gifTransitionOverlay.dissolving .gif-crt-bezel {
+            transform: scale(1.06);
+            filter: brightness(1.25) blur(2px);
         }
         .gif-crt-bezel img {
             width: 100%;
@@ -354,6 +366,14 @@
         }
         .dossier-window {
             background: #000; border: 3px solid var(--neon-cyan); width: 95%; max-width: 1100px; max-height: 85vh; display: flex; flex-wrap: nowrap; box-shadow: 0 0 30px var(--neon-cyan); position: relative; overflow: hidden;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+        }
+        .dossier-window.modal-dissolve-in {
+            animation: dossierGlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes dossierGlideIn {
+            0% { transform: scale(0.95); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
         }
         .dossier-poster { flex: 0 0 240px; max-height: 85vh; object-fit: cover; border-right: 3px solid var(--neon-cyan); background: #000; }
         .video-tv-frame { flex: 0 0 440px; background: #050505; border-right: 3px solid var(--neon-cyan); display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; position: relative; }
@@ -385,7 +405,7 @@
         .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
 
         /* =========================================================
-           5-BAG DOJO ILLUSTRATED + CUSTOM END-SCREENS v8.5
+           5-BAG DOJO ILLUSTRATED + CUSTOM END-SCREENS v8.6
            ========================================================= */
         #dojoOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -687,7 +707,7 @@
         </div>
     </div>
 
-    <!-- VHS BUMPER TRANSITION GIF OVERLAY -->
+    <!-- SEAMLESS CROSS-DISSOLVE VHS BUMPER OVERLAY -->
     <div id="gifTransitionOverlay" onclick="skipGifTransition()">
         <div class="gif-crt-bezel">
             <img id="gifTransitionImg" src="" alt="VHS Preview Bumper">
@@ -708,7 +728,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.5</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.6</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -745,7 +765,6 @@
                 <div class="seagal-speech-overlay" id="seagalSpeechOverlay">YOU'RE NOT ABOVE THE LAW.</div>
                 <div class="impact-callout-overlay" id="impactCalloutOverlay">AIKIDO STRIKE!</div>
 
-                <!-- CUSTOM VICTORY & DEFEAT (COMA WARD) END-SCREEN -->
                 <div class="dojo-end-screen" id="dojoEndScreen">
                     <div class="end-photo-frame">
                         <img id="dojoEndImg" src="seagal-win.png" alt="Match Result">
@@ -837,7 +856,7 @@
     <div class="movie-grid" id="movieGrid"></div>
 
     <div id="modalOverlay">
-        <div class="dossier-window">
+        <div class="dossier-window" id="dossierWindow">
             <span class="close-btn" onclick="closeModal()">[X]</span>
             
             <img id="modalPoster" class="dossier-poster" src="" alt="">
@@ -915,6 +934,7 @@
         let audioCtx = null;
 
         let gifTransitionTimer = null;
+        let gifCleanupTimer = null;
         let pendingGifItem = null;
 
         let localWatchOverrides = {};
@@ -1405,25 +1425,52 @@
             }
         }
 
-        function skipGifTransition() {
+        function dissolveGifTransition() {
             clearTimeout(gifTransitionTimer);
             const overlay = document.getElementById('gifTransitionOverlay');
             const img = document.getElementById('gifTransitionImg');
+
+            if (pendingGifItem) {
+                const targetItem = pendingGifItem;
+                pendingGifItem = null;
+                // Open the dossier modal underneath while the GIF is still at full opacity
+                openModal(targetItem, true, true);
+            }
+
+            // Trigger smooth 0.45s cross-dissolve while the GIF keeps playing through the fade
+            overlay.classList.add('dissolving');
+            clearTimeout(gifCleanupTimer);
+            gifCleanupTimer = setTimeout(() => {
+                overlay.style.display = 'none';
+                overlay.classList.remove('dissolving');
+                img.src = '';
+            }, 460);
+        }
+
+        function skipGifTransition() {
+            clearTimeout(gifTransitionTimer);
+            clearTimeout(gifCleanupTimer);
+            const overlay = document.getElementById('gifTransitionOverlay');
+            const img = document.getElementById('gifTransitionImg');
             overlay.style.display = 'none';
+            overlay.classList.remove('dissolving');
             img.src = '';
             if (pendingGifItem) {
                 const targetItem = pendingGifItem;
                 pendingGifItem = null;
-                openModal(targetItem, true);
+                openModal(targetItem, true, false);
             }
         }
 
-        function openModal(item, skipBumper = false) {
-            // Check for Column L TransitionGif on movie items
+        function openModal(item, skipBumper = false, fromCrossDissolve = false) {
             if (!skipBumper && item && item.type === 'movie' && item.transitionGif && item.transitionGif.toLowerCase().startsWith('http')) {
                 const overlay = document.getElementById('gifTransitionOverlay');
                 const img = document.getElementById('gifTransitionImg');
                 const caption = document.getElementById('gifBumperCaption');
+
+                clearTimeout(gifTransitionTimer);
+                clearTimeout(gifCleanupTimer);
+                overlay.classList.remove('dissolving');
 
                 pendingGifItem = item;
                 caption.innerText = `INSERTING TAPE: ${item.title}...`;
@@ -1435,9 +1482,9 @@
                 overlay.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
 
-                clearTimeout(gifTransitionTimer);
+                // Full 1.65s playback before beginning the 0.45s cross-dissolve tail
                 gifTransitionTimer = setTimeout(() => {
-                    skipGifTransition();
+                    dissolveGifTransition();
                 }, 1650);
                 return;
             }
@@ -1451,9 +1498,18 @@
             const journalLabel = document.getElementById('journalLabelBlock');
             const hostBox = document.getElementById('modalHostCommentaryBox');
             const hostTxt = document.getElementById('modalHostCommentaryText');
+            const dossierWin = document.getElementById('dossierWindow');
 
             document.getElementById('modalTitle').innerText = item.title;
-            playVcrThump();
+            if (!fromCrossDissolve) {
+                playVcrThump();
+            }
+
+            dossierWin.classList.remove('modal-dissolve-in');
+            if (fromCrossDissolve) {
+                void dossierWin.offsetWidth;
+                dossierWin.classList.add('modal-dissolve-in');
+            }
 
             let commentaryText = "";
             const cleanTitle = item.title.toLowerCase();
@@ -1599,7 +1655,7 @@
         }
 
         /* =========================================================
-           5-BAG DOJO SINGLE-FILE ILLUSTRATED ENGINE + END-SCREENS v8.5
+           5-BAG DOJO SINGLE-FILE ILLUSTRATED ENGINE + END-SCREENS v8.6
            ========================================================= */
         const SEAGAL_ONE_LINERS = {
             "PUNCH": [
