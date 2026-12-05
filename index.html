@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v8.1</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v8.2</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -277,12 +277,12 @@
         .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
 
         /* =========================================================
-           5-BAG DOJO SINGLE-FILE ILLUSTRATED ENGINE v8.1
+           5-BAG DOJO ILLUSTRATED + CUSTOM END-SCREENS v8.2
            ========================================================= */
         #dojoOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.94); z-index: 25000; justify-content: center; align-items: center;
-            padding: 15px; box-sizing: border-box; user-select: none;
+            padding: 15px; box-sizing: border-box; user-select: none; overflow-y: auto;
         }
 
         .arcade-cabinet {
@@ -360,19 +360,105 @@
             100% { transform: scale(1); opacity: 1; }
         }
 
-        .ko-banner-overlay {
-            position: absolute; top: 20px; right: 26px;
-            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 2.5rem;
-            color: #fff; text-shadow: 0 0 10px var(--neon-pink), 0 0 25px var(--neon-pink);
-            letter-spacing: 3px; pointer-events: none; display: none; z-index: 10;
-        }
-
         .impact-callout-overlay {
             position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
             font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.8rem;
             color: var(--neon-yellow); text-shadow: 0 0 14px var(--neon-yellow), 2px 2px 0 #000;
             pointer-events: none; display: none; z-index: 10; white-space: nowrap;
         }
+
+        /* =========================================================
+           CUSTOM VICTORY & DEFEAT (COMA WARD) END-SCREENS
+           ========================================================= */
+        .dojo-end-screen {
+            position: absolute; inset: 0; z-index: 25; display: none;
+            background: rgba(5, 5, 12, 0.96); padding: 18px; box-sizing: border-box;
+            flex-direction: row; align-items: center; gap: 20px;
+            animation: endFadeIn 0.35s ease-out;
+        }
+        @keyframes endFadeIn {
+            0% { opacity: 0; transform: scale(1.04); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .end-photo-frame {
+            flex: 0 0 48%; height: 100%; position: relative; overflow: hidden;
+            border: 3px solid var(--neon-cyan); box-shadow: 0 0 22px rgba(0, 243, 255, 0.45);
+            background: #0a0a12; display: flex; align-items: center; justify-content: center;
+        }
+        .dojo-end-screen.defeat-mode .end-photo-frame {
+            border-color: var(--neon-pink); box-shadow: 0 0 22px rgba(255, 0, 255, 0.45);
+        }
+        .end-photo-frame img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            filter: contrast(1.08) saturate(1.1);
+        }
+        .end-photo-scanlines {
+            position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%);
+            background-size: 100% 4px;
+        }
+
+        .end-dossier-panel {
+            flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+            text-align: left; overflow-y: auto; padding-right: 4px;
+        }
+        .end-status-tag {
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.45rem;
+            letter-spacing: 2px; margin: 0 0 6px 0;
+        }
+        .victory-mode .end-status-tag {
+            color: var(--neon-yellow); text-shadow: 0 0 12px var(--neon-yellow);
+        }
+        .defeat-mode .end-status-tag {
+            color: var(--neon-pink); text-shadow: 0 0 12px var(--neon-pink);
+        }
+
+        .end-quote-box {
+            background: rgba(0, 243, 255, 0.08); border-left: 4px solid var(--neon-cyan);
+            padding: 10px 12px; font-size: 1.25rem; line-height: 1.2; color: #fff;
+            text-transform: uppercase; margin-bottom: 10px;
+        }
+        .defeat-mode .end-quote-box {
+            background: rgba(255, 0, 255, 0.08); border-left-color: var(--neon-pink);
+        }
+        .end-quote-speaker {
+            font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: var(--neon-cyan);
+            letter-spacing: 1px; margin-bottom: 4px;
+        }
+        .defeat-mode .end-quote-speaker { color: var(--neon-pink); }
+
+        .end-reward-card {
+            background: rgba(255, 230, 0, 0.08); border: 1px dashed var(--neon-yellow);
+            padding: 10px 12px; margin-bottom: 10px;
+        }
+        .defeat-mode .end-reward-card {
+            background: rgba(157, 0, 255, 0.12); border-color: var(--neon-cyan);
+        }
+        .end-reward-label {
+            font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: var(--neon-yellow);
+            letter-spacing: 1px; margin-bottom: 4px;
+        }
+        .defeat-mode .end-reward-label { color: var(--neon-cyan); }
+        .end-reward-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 900;
+            color: #fff; text-transform: uppercase; line-height: 1.25;
+        }
+        .end-reward-sub {
+            font-size: 1.05rem; color: #ccc; margin-top: 3px;
+        }
+
+        .end-btn-row { display: flex; gap: 10px; }
+        .end-action-btn {
+            flex: 1; padding: 11px 8px; font-family: 'Orbitron', sans-serif; font-weight: 900;
+            font-size: 0.85rem; cursor: pointer; border: 2px solid var(--neon-cyan);
+            background: var(--neon-cyan); color: #000; text-transform: uppercase; transition: 0.15s;
+        }
+        .end-action-btn:hover { background: #fff; border-color: #fff; }
+        .end-action-btn.secondary {
+            background: transparent; color: var(--neon-yellow); border-color: var(--neon-yellow);
+        }
+        .end-action-btn.secondary:hover { background: var(--neon-yellow); color: #000; }
 
         .announcer-bar {
             background: rgba(157, 0, 255, 0.14); border: 1px solid var(--neon-purple); border-left: 4px solid var(--neon-yellow);
@@ -435,6 +521,9 @@
             h1 { font-size: 1.5rem; }
             .cabinet-header { flex-direction: column; align-items: flex-start; gap: 4px; }
             .move-btn { font-size: 0.78rem; padding: 12px 4px; }
+            .stage-canvas-frame { aspect-ratio: auto; min-height: 360px; }
+            .dojo-end-screen { flex-direction: column; overflow-y: auto; }
+            .end-photo-frame { flex: 0 0 165px; width: 100%; }
         }
     </style>
 </head>
@@ -489,7 +578,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.1</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.2</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -524,8 +613,33 @@
             <div class="stage-canvas-frame">
                 <canvas id="dojoCanvas" width="800" height="450"></canvas>
                 <div class="seagal-speech-overlay" id="seagalSpeechOverlay">YOU'RE NOT ABOVE THE LAW.</div>
-                <div class="ko-banner-overlay" id="koBannerOverlay">K.O.</div>
                 <div class="impact-callout-overlay" id="impactCalloutOverlay">AIKIDO STRIKE!</div>
+
+                <!-- CUSTOM VICTORY & DEFEAT (COMA WARD) END-SCREEN -->
+                <div class="dojo-end-screen" id="dojoEndScreen">
+                    <div class="end-photo-frame">
+                        <img id="dojoEndImg" src="seagal-win.png" alt="Match Result">
+                        <div class="end-photo-scanlines"></div>
+                    </div>
+                    <div class="end-dossier-panel">
+                        <div>
+                            <h3 class="end-status-tag" id="endStatusTag">K.O. // AIKIDO VICTORY</h3>
+                            <div class="end-quote-box">
+                                <div class="end-quote-speaker" id="endQuoteSpeaker">STEVEN SEAGAL:</div>
+                                <div id="endQuoteText">"YOU'RE NOT ABOVE THE LAW."</div>
+                            </div>
+                            <div class="end-reward-card">
+                                <div class="end-reward-label" id="endRewardLabel">UNLOCKED VAULT CASSETTE:</div>
+                                <div class="end-reward-title" id="endRewardTitle">ABOVE THE LAW (1988)</div>
+                                <div class="end-reward-sub" id="endRewardSub">FORMAT: 4K UHD // ACTION</div>
+                            </div>
+                        </div>
+                        <div class="end-btn-row">
+                            <button class="end-action-btn" id="endPrimaryBtn">[ WATCH / INSPECT TAPE ]</button>
+                            <button class="end-action-btn secondary" onclick="resetDojoMatch()">[ FIGHT AGAIN ]</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="announcer-bar">
@@ -841,6 +955,26 @@
                     gain.connect(audioCtx.destination);
                     osc.start(now);
                     osc.stop(now + 0.26);
+                });
+            } catch(e){}
+        }
+
+        function sfxDojoDefeat() {
+            try {
+                initAudioChassis();
+                const notes = [220.00, 196.00, 174.61, 130.81];
+                notes.forEach((freq, i) => {
+                    const now = audioCtx.currentTime + i * 0.14;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.36);
                 });
             } catch(e){}
         }
@@ -1203,7 +1337,7 @@
         }
 
         /* =========================================================
-           5-BAG DOJO SINGLE-FILE VECTOR-PAINTED ARCADE ENGINE v8.1
+           5-BAG DOJO SINGLE-FILE ILLUSTRATED ENGINE + END-SCREENS v8.2
            ========================================================= */
         const SEAGAL_ONE_LINERS = {
             "PUNCH": [
@@ -1227,7 +1361,8 @@
             "WIN": [
                 "\"I HOPE YOU'RE NOT DEAD. I STILL NEED MY TAPE.\"",
                 "\"YOU CAN'T BEAT SEVEN DAN AIKIDO.\"",
-                "\"TELL YOUR BOSS THE VAULT IS CLOSED.\""
+                "\"TELL YOUR BOSS THE VAULT IS CLOSED.\"",
+                "\"HAVEN'T YOU EVER HEARD OF AIKIDO? NOW WATCH YOUR MOVIE.\""
             ],
             "HURT": [
                 "\"LUCKY SHOT...\"",
@@ -1245,7 +1380,8 @@
                 secondary: "#6b0f47",
                 accent: "#ffe600",
                 skin: "#d89c68",
-                taunt: "\"ANYBODY SEEN RICHIE?!\" — TAKE HIM DOWN TO UNLOCK A TAPE!"
+                taunt: "\"ANYBODY SEEN RICHIE?!\" — TAKE HIM DOWN TO UNLOCK A TAPE!",
+                winQuote: "\"TELL YOUR CAT GOODNIGHT, GINO! YOU'RE TOO SOFT FOR ACTION MOVIES — GO WATCH SOMETHING PG!\""
             },
             {
                 name: "WILLIAM STRANNIX",
@@ -1255,7 +1391,8 @@
                 secondary: "#2b2d38",
                 accent: "#00f3ff",
                 skin: "#dca270",
-                taunt: "\"WELCOME TO THE REVOLUTION!\" — BREAK STRANNIX TO UNLOCK A TAPE!"
+                taunt: "\"WELCOME TO THE REVOLUTION!\" — BREAK STRANNIX TO UNLOCK A TAPE!",
+                winQuote: "\"LOOKS LIKE THE COOK JUST GOT BURNED! PUT HIM IN THE COMA WARD WITH A NICE FAMILY CARTOON.\""
             },
             {
                 name: "SCREWFACE",
@@ -1265,7 +1402,8 @@
                 secondary: "#2a0845",
                 accent: "#ffe600",
                 skin: "#7b4622",
-                taunt: "\"EVERYBODY WANT TO GO TO HEAVEN...\" — DEFEAT SCREWFACE FOR A TAPE!"
+                taunt: "\"EVERYBODY WANT TO GO TO HEAVEN...\" — DEFEAT SCREWFACE FOR A TAPE!",
+                winQuote: "\"NO ACTION VAULT FOR YOU TODAY, MON! REST UP WITH THE KITTEN AND ENJOY THIS WHOLESOME FAMILY FEATURE.\""
             },
             {
                 name: "COMMANDER KRILL",
@@ -1275,7 +1413,8 @@
                 secondary: "#0f1e33",
                 accent: "#ffe600",
                 skin: "#e0a672",
-                taunt: "\"LOCK THE COOK IN THE FREEZER!\" — KICK KRILL TO UNLOCK A TAPE!"
+                taunt: "\"LOCK THE COOK IN THE FREEZER!\" — KICK KRILL TO UNLOCK A TAPE!",
+                winQuote: "\"PUT HIM ON SICK BAY WITH THE KITTEN! STRIP HIS R-RATED CLEARANCE — FAMILY MOVIE NIGHT ONLY!\""
             },
             {
                 name: "SENATOR TRENT",
@@ -1285,8 +1424,16 @@
                 secondary: "#121520",
                 accent: "#00f3ff",
                 skin: "#e2aa78",
-                taunt: "\"YOU'RE HARD TO KILL, MASON!\" — TAKE DOWN TRENT FOR A TAPE!"
+                taunt: "\"YOU'RE HARD TO KILL, MASON!\" — TAKE DOWN TRENT FOR A TAPE!",
+                winQuote: "\"SEVEN YEARS IN A COMA WASN'T ENOUGH, MASON?! KEEP YOUR BLOOD PRESSURE DOWN WITH A G-RATED TAPE.\""
             }
+        ];
+
+        const FALLBACK_FAMILY_MOVIES = [
+            { title: "THE BRAVE LITTLE TOASTER (1987)", format: "VHS", genre: "FAMILY / ANIMATION", year: "1987", director: "Jerry Rees", actors: "Deanna Oliver, Timothy E. Day", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=BRAVE+LITTLE+TOASTER", imdb: "tt0092695", journal: "PRESCRIBED BY THE COMA WARD AFTER LOSING TO A 90s ACTION VILLAIN.", type: "movie" },
+            { title: "FERNGULLY: THE LAST RAINFOREST (1992)", format: "DVD", genre: "FAMILY / ANIMATION", year: "1992", director: "Bill Kroyer", actors: "Tim Curry, Robin Williams", poster: "https://via.placeholder.com/300x450/120826/ff00ff?text=FERNGULLY", imdb: "tt0104254", journal: "PRESCRIBED BY THE COMA WARD. NO BONE-BREAKING ALLOWED UNTIL YOU RECOVER.", type: "movie" },
+            { title: "BABE: PIG IN THE CITY (1998)", format: "BLU-RAY", genre: "FAMILY / COMEDY", year: "1998", director: "George Miller", actors: "Magda Szubanski, James Cromwell", poster: "https://via.placeholder.com/300x450/120826/ffe600?text=BABE+PIG+IN+THE+CITY", imdb: "tt0120595", journal: "PRESCRIBED BY THE COMA WARD. DIRECTED BY MAD MAX'S GEORGE MILLER.", type: "movie" },
+            { title: "FREE WILLY (1993)", format: "VHS", genre: "FAMILY / DRAMA", year: "1993", director: "Simon Wincer", actors: "Jason James Richter, Lori Petty", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=FREE+WILLY", imdb: "tt0106965", journal: "PRESCRIBED BY THE COMA WARD. TAKE IT EASY WITH THE KITTEN.", type: "movie" }
         ];
 
         const DOJO_MOVES = ['PUNCH', 'KICK', 'BREAK ARM'];
@@ -1321,6 +1468,69 @@
         function getSeagalLine(category) {
             const list = SEAGAL_ONE_LINERS[category] || SEAGAL_ONE_LINERS["PUNCH"];
             return list[Math.floor(Math.random() * list.length)];
+        }
+
+        function pickFamilyRecommendation() {
+            const familyPool = movies.filter(m => {
+                const g = (m.genre || '').toUpperCase();
+                return g.includes('FAMILY') || g.includes('ANIMATION') || g.includes('KIDS') || g.includes('ADVENTURE');
+            });
+            if (familyPool.length > 0) {
+                return familyPool[Math.floor(Math.random() * familyPool.length)];
+            }
+            return FALLBACK_FAMILY_MOVIES[Math.floor(Math.random() * FALLBACK_FAMILY_MOVIES.length)];
+        }
+
+        function showEndScreen(isVictory, tapeItem) {
+            const screen = document.getElementById('dojoEndScreen');
+            const img = document.getElementById('dojoEndImg');
+            const statusTag = document.getElementById('endStatusTag');
+            const speaker = document.getElementById('endQuoteSpeaker');
+            const quoteText = document.getElementById('endQuoteText');
+            const rewardLabel = document.getElementById('endRewardLabel');
+            const rewardTitle = document.getElementById('endRewardTitle');
+            const rewardSub = document.getElementById('endRewardSub');
+            const primaryBtn = document.getElementById('endPrimaryBtn');
+
+            screen.classList.remove('victory-mode', 'defeat-mode');
+
+            if (isVictory) {
+                screen.classList.add('victory-mode');
+                img.src = 'seagal-win.png';
+                statusTag.innerText = 'K.O. // AIKIDO VICTORY';
+                speaker.innerText = 'STEVEN SEAGAL:';
+                quoteText.innerText = getSeagalLine('WIN');
+                rewardLabel.innerText = 'UNLOCKED VAULT CASSETTE:';
+                rewardTitle.innerText = `${tapeItem.title} (${tapeItem.year || 'VAULT'})`;
+                rewardSub.innerText = `EDITION: ${tapeItem.format || 'VHS'} // ${tapeItem.genre || 'ACTION'}`;
+                primaryBtn.innerText = '[ OPEN UNLOCKED DOSSIER ]';
+            } else {
+                screen.classList.add('defeat-mode');
+                img.src = 'seagal-lose.png';
+                statusTag.innerText = 'K.O. // COMA WARD';
+                speaker.innerText = `${currentVillain.name}:`;
+                quoteText.innerText = currentVillain.winQuote;
+                rewardLabel.innerText = 'MANDATORY FAMILY MOVIE PRESCRIPTION:';
+                rewardTitle.innerText = `${tapeItem.title}`;
+                rewardSub.innerText = `RATED PG-SAFE // ${tapeItem.genre || 'FAMILY'} (${tapeItem.format || 'VHS'})`;
+                primaryBtn.innerText = '[ WATCH FAMILY MOVIE ]';
+            }
+
+            primaryBtn.onclick = () => {
+                document.getElementById('dojoOverlay').style.display = 'none';
+                if (dojoFrameId) {
+                    cancelAnimationFrame(dojoFrameId);
+                    dojoFrameId = null;
+                }
+                dojoAnimating = false;
+                openModal(tapeItem);
+            };
+
+            screen.style.display = 'flex';
+        }
+
+        function hideEndScreen() {
+            document.getElementById('dojoEndScreen').style.display = 'none';
         }
 
         function showSpeechBubble(text, colorHex) {
@@ -1359,7 +1569,6 @@
             }
         }
 
-        // Helper for shaded muscle/clothing limb segments
         function drawShadedLimb(ctx, x1, y1, x2, y2, r1, r2, baseColor, highlightColor, outlineColor = '#07070c') {
             const dx = x2 - x1;
             const dy = y2 - y1;
@@ -1390,16 +1599,13 @@
             ctx.restore();
         }
 
-        // Paint Multi-Layered 32-Bit Dojo Interior
         function drawIllustratedDojoBackground(ctx, W, H, t) {
-            // Back Wall Plaster
             const wallGrad = ctx.createLinearGradient(0, 0, 0, 295);
             wallGrad.addColorStop(0, '#100c1a');
             wallGrad.addColorStop(1, '#1d1528');
             ctx.fillStyle = wallGrad;
             ctx.fillRect(0, 0, W, 295);
 
-            // Neon Shoji Screens (Cyan & Magenta Backlit Lattice)
             const drawShojiPanel = (x, y, w, h, topCol, botCol) => {
                 const sGrad = ctx.createLinearGradient(x, y, x, y + h);
                 sGrad.addColorStop(0, topCol);
@@ -1430,7 +1636,6 @@
             drawShojiPanel(500, 145, 125, 145, 'rgba(0, 220, 255, 0.38)', 'rgba(150, 0, 220, 0.32)');
             drawShojiPanel(640, 145, 130, 145, 'rgba(0, 220, 255, 0.42)', 'rgba(180, 0, 220, 0.35)');
 
-            // Center Alcove & Circular Moon Window with Cyberpunk Skyline
             ctx.fillStyle = '#15101e';
             ctx.fillRect(310, 32, 180, 260);
 
@@ -1441,7 +1646,6 @@
             ctx.fill();
             ctx.clip();
 
-            // Skyline Silhouettes & Neon Windows
             const buildings = [
                 { x: 342, y: 82, w: 22, h: 95, col: '#0d223d' },
                 { x: 368, y: 65, w: 26, h: 112, col: '#122b4d' },
@@ -1459,7 +1663,6 @@
                 }
             });
 
-            // Animated Rain Inside Window
             ctx.strokeStyle = 'rgba(0, 243, 255, 0.55)';
             ctx.lineWidth = 1.4;
             dojoState.rain.forEach(r => {
@@ -1476,7 +1679,6 @@
             });
             ctx.restore();
 
-            // Wooden Window Frame & Lattice Bars
             ctx.strokeStyle = '#24140e';
             ctx.lineWidth = 7;
             ctx.beginPath();
@@ -1488,7 +1690,6 @@
             ctx.moveTo(334, 108); ctx.lineTo(466, 108);
             ctx.stroke();
 
-            // Aikido Calligraphy Scroll (合気道) + Katana Display Racks
             ctx.fillStyle = '#e5dcc5';
             ctx.fillRect(383, 188, 34, 72);
             ctx.strokeStyle = '#24140e';
@@ -1501,7 +1702,6 @@
             ctx.fillText('気', 400, 228);
             ctx.fillText('道', 400, 248);
 
-            // Katana Racks
             [332, 434].forEach(rx => {
                 ctx.strokeStyle = '#3a2016';
                 ctx.lineWidth = 2.5;
@@ -1519,7 +1719,6 @@
                 }
             });
 
-            // Heavy Dark Timber Beams & Pillars
             ctx.fillStyle = '#22120c';
             ctx.fillRect(0, 0, W, 28);
             ctx.fillRect(0, 128, W, 16);
@@ -1531,12 +1730,10 @@
                 ctx.fillRect(px, 0, 14, 295);
             });
 
-            // Swaying Red Hanging Lanterns with Warm Glow
             [95, 235, 565, 705].forEach((lx, idx) => {
                 const sway = Math.sin(t * 2.2 + idx) * 3;
                 const ly = idx === 1 || idx === 2 ? 75 : 55;
 
-                // Lantern Radial Aura
                 const glow = ctx.createRadialGradient(lx + sway, ly + 22, 4, lx + sway, ly + 22, 58);
                 glow.addColorStop(0, 'rgba(255, 65, 95, 0.55)');
                 glow.addColorStop(1, 'rgba(255, 20, 60, 0)');
@@ -1545,7 +1742,6 @@
                 ctx.arc(lx + sway, ly + 22, 58, 0, Math.PI * 2);
                 ctx.fill();
 
-                // String
                 ctx.strokeStyle = '#111';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
@@ -1553,7 +1749,6 @@
                 ctx.lineTo(lx + sway, ly);
                 ctx.stroke();
 
-                // Lantern Body
                 const lGrad = ctx.createRadialGradient(lx + sway - 4, ly + 18, 2, lx + sway, ly + 22, 22);
                 lGrad.addColorStop(0, '#ff9e7d');
                 lGrad.addColorStop(0.5, '#ff2a55');
@@ -1566,13 +1761,11 @@
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
 
-                // Caps
                 ctx.fillStyle = '#140a07';
                 ctx.fillRect(lx + sway - 9, ly, 18, 4);
                 ctx.fillRect(lx + sway - 9, ly + 41, 18, 4);
             });
 
-            // Polished Dark Hardwood & Tatami Floor with Perspective Planks
             const floorGrad = ctx.createLinearGradient(0, 292, 0, H);
             floorGrad.addColorStop(0, '#1c100c');
             floorGrad.addColorStop(0.45, '#321c14');
@@ -1580,7 +1773,6 @@
             ctx.fillStyle = floorGrad;
             ctx.fillRect(0, 292, W, H - 292);
 
-            // Tatami Mat Side Panels
             ctx.fillStyle = 'rgba(130, 125, 95, 0.22)';
             ctx.beginPath();
             ctx.moveTo(0, 305); ctx.lineTo(220, 305); ctx.lineTo(135, H); ctx.lineTo(0, H);
@@ -1592,7 +1784,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Perspective Floorboard Lines
             ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
             ctx.lineWidth = 1.5;
             for (let i = -8; i <= 8; i++) {
@@ -1602,7 +1793,6 @@
                 ctx.stroke();
             }
 
-            // Neon Floor Reflections
             const cyanSheen = ctx.createRadialGradient(255, 395, 10, 255, 395, 175);
             cyanSheen.addColorStop(0, 'rgba(0, 243, 255, 0.22)');
             cyanSheen.addColorStop(1, 'rgba(0, 243, 255, 0)');
@@ -1616,13 +1806,11 @@
             ctx.fillRect(340, 295, 420, 155);
         }
 
-        // High-Detail Vector-Painted Steven Seagal Renderer
         function drawDetailedSeagal(ctx, x, floorY, pose, t) {
             const bob = pose === 'IDLE' ? Math.sin(t * 6.5) * 3.5 : 0;
             ctx.save();
             ctx.translate(x, floorY + bob);
 
-            // Ground Contact Shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
             ctx.beginPath();
             ctx.ellipse(0, 3, 62, 12, 0, 0, Math.PI * 2);
@@ -1647,10 +1835,8 @@
             const giBase = '#171923';
             const giHi = '#32374a';
 
-            // 1. Back Leg (Wide Hakama / Aikido Gi Trousers)
             drawShadedLimb(ctx, -16, -98, -36, -52, 17, 15, giBase, giHi);
             drawShadedLimb(ctx, -36, -52, -46, -10, 15, 13, giBase, giHi);
-            // Back Tabi Boot
             ctx.fillStyle = '#0d0e14';
             ctx.strokeStyle = '#050508';
             ctx.lineWidth = 2;
@@ -1658,17 +1844,14 @@
             ctx.ellipse(-42, -4, 16, 7, 0, 0, Math.PI * 2);
             ctx.fill(); ctx.stroke();
 
-            // 2. Front Leg (Dynamic High Side Kick vs Planted Stance)
             if (pose === 'KICK') {
                 drawShadedLimb(ctx, 14, -102, 62, -124, 17, 15, giBase, giHi);
                 drawShadedLimb(ctx, 62, -124, 114, -142, 15, 12, giBase, giHi);
-                // Extended Kicking Boot
                 ctx.fillStyle = '#0d0e14';
                 ctx.beginPath();
                 ctx.ellipse(122, -145, 17, 8, -0.35, 0, Math.PI * 2);
                 ctx.fill(); ctx.stroke();
 
-                // Cyan Aikido Motion Arc
                 ctx.save();
                 ctx.strokeStyle = 'rgba(0, 243, 255, 0.85)';
                 ctx.shadowColor = '#00f3ff';
@@ -1689,14 +1872,12 @@
                 ctx.fill(); ctx.stroke();
             }
 
-            // 3. Back Arm
             if (pose === 'BREAK ARM') {
                 drawShadedLimb(ctx, 16, -162, 56, -158, 13, 11, giBase, giHi);
                 drawShadedLimb(ctx, 56, -158, 92, -148, 10, 8, skinBase, skinHi);
             } else {
                 drawShadedLimb(ctx, 18, -160, 44, -142, 13, 11, giBase, giHi);
                 drawShadedLimb(ctx, 44, -142, 68, -156, 10, 8, skinBase, skinHi);
-                // Open Knife-Hand Guard
                 ctx.fillStyle = skinHi;
                 ctx.strokeStyle = '#111';
                 ctx.lineWidth = 1.8;
@@ -1705,7 +1886,6 @@
                 ctx.fill(); ctx.stroke();
             }
 
-            // 4. Muscular Torso & Pleated Black Aikido Gi Jacket
             const torsoGrad = ctx.createLinearGradient(-34, -175, 34, -95);
             torsoGrad.addColorStop(0, '#2c3142');
             torsoGrad.addColorStop(0.5, '#171923');
@@ -1723,7 +1903,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Chest Skin V-Neck & Crossed Gi Lapels
             ctx.fillStyle = skinBase;
             ctx.beginPath();
             ctx.moveTo(-4, -173);
@@ -1739,7 +1918,6 @@
             ctx.moveTo(19, -172); ctx.lineTo(4, -124);
             ctx.stroke();
 
-            // 7th-Dan Black Obi Belt + Hanging Tails
             ctx.fillStyle = '#090a0f';
             ctx.strokeStyle = '#2c3142';
             ctx.lineWidth = 1.5;
@@ -1750,12 +1928,10 @@
             drawShadedLimb(ctx, 8, -112, -2 + beltSway, -78, 5, 4, '#090a0f', '#2c3142');
             drawShadedLimb(ctx, 13, -112, 22 + beltSway, -80, 5, 4, '#090a0f', '#2c3142');
 
-            // 5. Iconic Steven Seagal Head (Slicked Hair, Ponytail, Amber Aviators, Goatee)
             ctx.save();
             ctx.translate(4, -196);
             if (pose === 'HURT') ctx.rotate(-0.22);
 
-            // Swinging Ponytail (Behind Head)
             const tailSway = Math.sin(t * 7.5) * 4;
             ctx.fillStyle = '#0b0b10';
             ctx.strokeStyle = '#000';
@@ -1767,11 +1943,9 @@
             ctx.closePath();
             ctx.fill(); ctx.stroke();
 
-            // Neck
             ctx.fillStyle = skinBase;
             ctx.fillRect(-10, 12, 22, 16);
 
-            // Sculpted Jawline & Head
             const headGrad = ctx.createRadialGradient(6, -4, 3, 2, 0, 24);
             headGrad.addColorStop(0, skinHi);
             headGrad.addColorStop(0.75, skinBase);
@@ -1786,7 +1960,6 @@
             ctx.closePath();
             ctx.fill(); ctx.stroke();
 
-            // Slicked-Back Jet-Black Hair with Widow's Peak
             ctx.fillStyle = '#0c0d12';
             ctx.beginPath();
             ctx.moveTo(-17, 2);
@@ -1799,7 +1972,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Furrowed Eyebrows
             ctx.strokeStyle = '#09090d';
             ctx.lineWidth = 2.6;
             ctx.beginPath();
@@ -1807,7 +1979,6 @@
             ctx.moveTo(15, -6); ctx.lineTo(20, -8);
             ctx.stroke();
 
-            // Iconic Gold-Rimmed Amber Aviator Sunglasses
             const lensGrad = ctx.createLinearGradient(4, -6, 21, 3);
             lensGrad.addColorStop(0, '#ffcf40');
             lensGrad.addColorStop(0.5, '#e67e00');
@@ -1816,7 +1987,6 @@
             ctx.strokeStyle = '#ffe600';
             ctx.lineWidth = 1.4;
 
-            // Left & Right Teardrop Lenses
             ctx.beginPath();
             ctx.roundRect(3, -6, 10, 7, 2);
             ctx.fill(); ctx.stroke();
@@ -1824,14 +1994,12 @@
             ctx.roundRect(14, -6, 7, 7, 2);
             ctx.fill(); ctx.stroke();
 
-            // Lens Specular Glint
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(5, -4); ctx.lineTo(9, -1);
             ctx.stroke();
 
-            // Signature Goatee & Mustache
             ctx.fillStyle = '#0c0d12';
             ctx.beginPath();
             ctx.moveTo(7, 9);
@@ -1840,7 +2008,6 @@
             ctx.quadraticCurveTo(13, 22, 7, 19);
             ctx.closePath();
             ctx.fill();
-            // Mouth Line inside Goatee
             ctx.strokeStyle = skinBase;
             ctx.lineWidth = 1.5;
             ctx.beginPath();
@@ -1849,11 +2016,9 @@
 
             ctx.restore();
 
-            // 6. Front Arm (Foreground — Punch, Break Arm Wrist-Lock, or Aikido Guard)
             if (pose === 'PUNCH') {
                 drawShadedLimb(ctx, -12, -162, 42, -160, 14, 12, giBase, giHi);
                 drawShadedLimb(ctx, 42, -160, 96, -160, 11, 9, skinBase, skinHi);
-                // Heavy Fist + Cyan Energy Burst
                 ctx.fillStyle = skinHi;
                 ctx.strokeStyle = '#050508';
                 ctx.lineWidth = 2;
@@ -1874,7 +2039,6 @@
                 ctx.arc(98, -142, 10, 0, Math.PI * 2);
                 ctx.fill(); ctx.stroke();
             } else {
-                // Classic Aikido Forward Guard Arm
                 drawShadedLimb(ctx, -14, -162, -6, -128, 14, 12, giBase, giHi);
                 drawShadedLimb(ctx, -6, -128, 34, -134, 11, 9, skinBase, skinHi);
                 ctx.fillStyle = skinHi;
@@ -1888,13 +2052,11 @@
             ctx.restore();
         }
 
-        // High-Detail Vector-Painted Villain Renderer
         function drawDetailedVillain(ctx, x, floorY, pose, villain, t) {
             const bob = pose === 'IDLE' ? Math.sin(t * 6.5 + 1.5) * 3.5 : 0;
             ctx.save();
             ctx.translate(x, floorY + bob);
 
-            // Ground Contact Shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
             ctx.beginPath();
             ctx.ellipse(0, 3, 60, 12, 0, 0, Math.PI * 2);
@@ -1919,7 +2081,6 @@
             const clothBase = villain.primary;
             const clothHi = villain.accent;
 
-            // Back Leg
             drawShadedLimb(ctx, 16, -96, 36, -50, 15, 13, clothBase, clothHi);
             drawShadedLimb(ctx, 36, -50, 44, -10, 13, 11, clothBase, clothHi);
             ctx.fillStyle = '#111';
@@ -1927,7 +2088,6 @@
             ctx.ellipse(40, -4, 16, 7, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Front Leg
             if (pose === 'KICK') {
                 drawShadedLimb(ctx, -14, -98, -60, -120, 15, 13, clothBase, clothHi);
                 drawShadedLimb(ctx, -60, -120, -110, -136, 13, 10, clothBase, clothHi);
@@ -1944,11 +2104,9 @@
                 ctx.fill();
             }
 
-            // Back Arm
             drawShadedLimb(ctx, -16, -158, -42, -140, 12, 10, clothBase, clothHi);
             drawShadedLimb(ctx, -42, -140, -64, -152, 9, 8, skinBase, skinHi);
 
-            // Torso Jacket
             const bodyGrad = ctx.createLinearGradient(-32, -172, 32, -92);
             bodyGrad.addColorStop(0, clothBase);
             bodyGrad.addColorStop(1, villain.secondary);
@@ -1963,7 +2121,6 @@
             ctx.closePath();
             ctx.fill(); ctx.stroke();
 
-            // Tracksuit White Stripes & Gold Chain
             if (villain.style === 'TRACKSUIT') {
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 2.5;
@@ -1979,7 +2136,6 @@
                 ctx.stroke();
             }
 
-            // Head
             ctx.save();
             ctx.translate(-4, -192);
             if (pose === 'HURT') ctx.rotate(0.24);
@@ -1991,7 +2147,6 @@
             ctx.arc(0, 0, 19, 0, Math.PI * 2);
             ctx.fill(); ctx.stroke();
 
-            // Hair / Beret / Dreads
             if (villain.style === 'BERET') {
                 ctx.fillStyle = '#d90429';
                 ctx.beginPath();
@@ -2009,7 +2164,6 @@
                 ctx.fill();
             }
 
-            // Scowling Eyes & Mustache
             ctx.fillStyle = '#fff';
             ctx.fillRect(-13, -4, 6, 4);
             ctx.fillStyle = '#111';
@@ -2017,7 +2171,6 @@
             ctx.fillRect(-14, 7, 11, 3);
             ctx.restore();
 
-            // Front Arm
             if (pose === 'PUNCH' || pose === 'BREAK ARM') {
                 drawShadedLimb(ctx, 12, -158, -42, -156, 13, 11, clothBase, clothHi);
                 drawShadedLimb(ctx, -42, -156, -92, -156, 10, 9, skinBase, skinHi);
@@ -2052,17 +2205,14 @@
             ctx.save();
             ctx.clearRect(0, 0, W, H);
 
-            // Dynamic Camera Zoom
             ctx.translate(W / 2, H * 0.64);
             ctx.scale(dojoState.camZoom, dojoState.camZoom);
             ctx.translate(-dojoState.camFocusX, -H * 0.64);
 
-            // 1. Paint Multi-Layered Dojo Interior
             drawIllustratedDojoBackground(ctx, W, H, t);
 
             const floorY = 396;
 
-            // 2. Floor Mirror Reflections
             ctx.save();
             ctx.translate(0, floorY * 2 + 6);
             ctx.scale(1, -0.42);
@@ -2071,11 +2221,9 @@
             drawDetailedVillain(ctx, dojoState.cpuX, floorY, dojoState.cpuPose, currentVillain, t);
             ctx.restore();
 
-            // 3. Paint Fighters
             drawDetailedSeagal(ctx, dojoState.p1X, floorY, dojoState.p1Pose, t);
             drawDetailedVillain(ctx, dojoState.cpuX, floorY, dojoState.cpuPose, currentVillain, t);
 
-            // 4. Render Impact Sparks
             for (let i = dojoState.sparks.length - 1; i >= 0; i--) {
                 const s = dojoState.sparks[i];
                 s.x += s.vx;
@@ -2097,7 +2245,6 @@
 
             ctx.restore();
 
-            // 5. Screen Impact Flash
             if (dojoState.flashAlpha > 0) {
                 ctx.save();
                 ctx.fillStyle = dojoState.flashColor;
@@ -2178,7 +2325,7 @@
             dojoState.camTargetZoom = 1.0;
             dojoState.camFocusX = 400;
             hideSpeechBubble();
-            document.getElementById('koBannerOverlay').style.display = 'none';
+            hideEndScreen();
             document.getElementById('dojoResetBtn').style.display = 'none';
             document.getElementById('dojoAnnouncerText').innerText = currentVillain.taunt;
             updateDojoHud();
@@ -2269,38 +2416,37 @@
                     dojoState.cpuTargetX = 530;
                     dojoState.camTargetZoom = 1.24;
                     dojoState.camFocusX = 360;
-                    document.getElementById('koBannerOverlay').style.display = 'block';
                     sfxDojoVictory();
-
-                    const winLine = getSeagalLine('WIN');
-                    showSpeechBubble(winLine, '#ffe600');
 
                     const randomChoiceIndex = Math.floor(Math.random() * activePool.length);
                     const chosenTape = activePool[randomChoiceIndex];
 
-                    announcer.innerHTML = `<span style="color:var(--neon-yellow)">SEAGAL: ${winLine} // UNLOCKING: ${chosenTape.title}</span>`;
+                    announcer.innerHTML = `<span style="color:var(--neon-yellow)">AIKIDO VICTORY! UNLOCKED: ${chosenTape.title}</span>`;
                     speakHostTerminal(`SEAGAL DEFEATED ${currentVillain.name}! UNLOCKING: ${chosenTape.title}.`);
 
                     setTimeout(() => {
-                        document.getElementById('dojoOverlay').style.display = 'none';
-                        if (dojoFrameId) {
-                            cancelAnimationFrame(dojoFrameId);
-                            dojoFrameId = null;
-                        }
+                        hideSpeechBubble();
+                        showEndScreen(true, chosenTape);
                         dojoAnimating = false;
-                        openModal(chosenTape);
-                    }, 1700);
+                    }, 750);
                 } else if (dojoP1Hp <= 0) {
                     dojoState.p1Pose = 'KO';
                     dojoState.cpuPose = 'IDLE';
                     dojoState.p1TargetX = 270;
                     dojoState.cpuTargetX = 470;
                     dojoState.camTargetZoom = 1.0;
-                    document.getElementById('koBannerOverlay').style.display = 'block';
-                    announcer.innerHTML = `<span style="color:var(--neon-pink)">${currentVillain.name} WINS! NO TAPE FOR YOU.</span>`;
-                    speakHostTerminal(`${currentVillain.name} TOOK THE MATCH. HIT FIGHT AGAIN FOR REMATCH.`);
-                    document.getElementById('dojoResetBtn').style.display = 'block';
-                    dojoAnimating = false;
+                    sfxDojoDefeat();
+
+                    const familyRec = pickFamilyRecommendation();
+
+                    announcer.innerHTML = `<span style="color:var(--neon-pink)">SENT TO COMA WARD! PRESCRIBED FAMILY FILM: ${familyRec.title}</span>`;
+                    speakHostTerminal(`${currentVillain.name} SENT SEAGAL TO THE COMA WARD. PRESCRIBING FAMILY MOVIE: ${familyRec.title}.`);
+
+                    setTimeout(() => {
+                        hideSpeechBubble();
+                        showEndScreen(false, familyRec);
+                        dojoAnimating = false;
+                    }, 750);
                 } else {
                     dojoRound++;
                     updateDojoHud();
@@ -2313,7 +2459,7 @@
                     dojoAnimating = false;
                     setDojoButtonsDisabled(false);
                 }
-            }, 1100);
+            }, 1050);
         }
 
         function generateReceiptManifest() {
