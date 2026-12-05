@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v8.4</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v8.5</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -224,6 +224,89 @@
         .host-cursor { animation: blink 0.8s infinite; color: var(--neon-cyan); font-weight: bold; }
         @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
+        /* =========================================================
+           VHS BUMPER TRANSITION GIF OVERLAY v8.5
+           ========================================================= */
+        #gifTransitionOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 35000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+            cursor: pointer;
+            animation: bumperFadeIn 0.18s ease-out;
+        }
+        @keyframes bumperFadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .gif-crt-bezel {
+            position: relative;
+            width: 92%;
+            max-width: 720px;
+            aspect-ratio: 16 / 9;
+            border: 4px solid var(--neon-cyan);
+            box-shadow: 0 0 35px var(--neon-cyan), 0 0 70px rgba(255, 0, 255, 0.35);
+            background: #000;
+            overflow: hidden;
+        }
+        .gif-crt-bezel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.12) saturate(1.1);
+        }
+        .gif-crt-scanlines {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%);
+            background-size: 100% 4px;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75);
+        }
+        .gif-osd-play {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            font-family: 'VT323', monospace;
+            font-size: 1.8rem;
+            color: #39ff14;
+            text-shadow: 0 0 8px #39ff14, 2px 2px 0 #000;
+            letter-spacing: 2px;
+            pointer-events: none;
+        }
+        .gif-osd-skip {
+            position: absolute;
+            bottom: 14px;
+            right: 18px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid var(--neon-pink);
+            padding: 4px 10px;
+            letter-spacing: 1px;
+            pointer-events: none;
+        }
+        .gif-bumper-caption {
+            margin-top: 14px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 10px var(--neon-yellow);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
         #rewindOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 40000; justify-content: center; align-items: center; flex-direction: column;
         }
@@ -302,7 +385,7 @@
         .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
 
         /* =========================================================
-           5-BAG DOJO ILLUSTRATED + CUSTOM END-SCREENS v8.4
+           5-BAG DOJO ILLUSTRATED + CUSTOM END-SCREENS v8.5
            ========================================================= */
         #dojoOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -604,6 +687,17 @@
         </div>
     </div>
 
+    <!-- VHS BUMPER TRANSITION GIF OVERLAY -->
+    <div id="gifTransitionOverlay" onclick="skipGifTransition()">
+        <div class="gif-crt-bezel">
+            <img id="gifTransitionImg" src="" alt="VHS Preview Bumper">
+            <div class="gif-crt-scanlines"></div>
+            <div class="gif-osd-play">PLAY &#9658;</div>
+            <div class="gif-osd-skip">[ CLICK TO SKIP ]</div>
+        </div>
+        <div class="gif-bumper-caption" id="gifBumperCaption">LOADING CASSETTE...</div>
+    </div>
+
     <div id="rewindOverlay">
         <div class="spools"><div class="spool"></div><div class="spool"></div></div>
         <div class="rewind-label">BE KIND, REWIND...</div>
@@ -614,7 +708,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.4</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.5</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -820,7 +914,9 @@
         let hostTypeTimeout = null;
         let audioCtx = null;
 
-        // Local override map in case user toggles Watched/Unseen in browser before CSV updates
+        let gifTransitionTimer = null;
+        let pendingGifItem = null;
+
         let localWatchOverrides = {};
         try {
             localWatchOverrides = JSON.parse(localStorage.getItem('5bag_watch_overrides') || '{}');
@@ -846,7 +942,7 @@
             } catch(e){}
             playTactileClick();
             renderGrid();
-            openModal(movieObj);
+            openModal(movieObj, true);
             speakHostTerminal(nextState
                 ? `LOGGED "${movieObj.title}" AS WATCHED. REMOVING NEW RELEASE STICKER.`
                 : `RETURNED "${movieObj.title}" TO THE NEW RELEASE / UNSEEN SHELF.`
@@ -1102,7 +1198,8 @@
                     return {
                         title: clean[0], genre: clean[1], year: clean[2], director: clean[3],
                         actors: clean[4], poster: clean[5], rating: clean[6], format: clean[7], 
-                        imdb: clean[8], journal: clean[9] || "", watchedRaw: clean[10] || "", type: "movie"
+                        imdb: clean[8], journal: clean[9] || "", watchedRaw: clean[10] || "",
+                        transitionGif: clean[11] || "", type: "movie"
                     };
                 }).filter(m => m && m.poster && m.poster.toLowerCase().startsWith('http'));
 
@@ -1308,7 +1405,43 @@
             }
         }
 
-        function openModal(item) {
+        function skipGifTransition() {
+            clearTimeout(gifTransitionTimer);
+            const overlay = document.getElementById('gifTransitionOverlay');
+            const img = document.getElementById('gifTransitionImg');
+            overlay.style.display = 'none';
+            img.src = '';
+            if (pendingGifItem) {
+                const targetItem = pendingGifItem;
+                pendingGifItem = null;
+                openModal(targetItem, true);
+            }
+        }
+
+        function openModal(item, skipBumper = false) {
+            // Check for Column L TransitionGif on movie items
+            if (!skipBumper && item && item.type === 'movie' && item.transitionGif && item.transitionGif.toLowerCase().startsWith('http')) {
+                const overlay = document.getElementById('gifTransitionOverlay');
+                const img = document.getElementById('gifTransitionImg');
+                const caption = document.getElementById('gifBumperCaption');
+
+                pendingGifItem = item;
+                caption.innerText = `INSERTING TAPE: ${item.title}...`;
+                playVcrThump();
+                speakHostTerminal(`PLAYING PREVIEW BUMPER FOR ${item.title}...`);
+
+                img.onerror = () => skipGifTransition();
+                img.src = item.transitionGif;
+                overlay.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+
+                clearTimeout(gifTransitionTimer);
+                gifTransitionTimer = setTimeout(() => {
+                    skipGifTransition();
+                }, 1650);
+                return;
+            }
+
             const posterImg = document.getElementById('modalPoster');
             const tvFrame = document.getElementById('modalTvFrame');
             const ytIframe = document.getElementById('modalYoutubeIframe');
@@ -1466,7 +1599,7 @@
         }
 
         /* =========================================================
-           5-BAG DOJO SINGLE-FILE ILLUSTRATED ENGINE + END-SCREENS v8.4
+           5-BAG DOJO SINGLE-FILE ILLUSTRATED ENGINE + END-SCREENS v8.5
            ========================================================= */
         const SEAGAL_ONE_LINERS = {
             "PUNCH": [
@@ -1559,10 +1692,10 @@
         ];
 
         const FALLBACK_FAMILY_MOVIES = [
-            { title: "THE BRAVE LITTLE TOASTER (1987)", format: "VHS", genre: "FAMILY / ANIMATION", year: "1987", director: "Jerry Rees", actors: "Deanna Oliver, Timothy E. Day", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=BRAVE+LITTLE+TOASTER", imdb: "tt0092695", journal: "PRESCRIBED BY THE COMA WARD AFTER LOSING TO A 90s ACTION VILLAIN.", watchedRaw: "YES", type: "movie" },
-            { title: "FERNGULLY: THE LAST RAINFOREST (1992)", format: "DVD", genre: "FAMILY / ANIMATION", year: "1992", director: "Bill Kroyer", actors: "Tim Curry, Robin Williams", poster: "https://via.placeholder.com/300x450/120826/ff00ff?text=FERNGULLY", imdb: "tt0104254", journal: "PRESCRIBED BY THE COMA WARD. NO BONE-BREAKING ALLOWED UNTIL YOU RECOVER.", watchedRaw: "YES", type: "movie" },
-            { title: "BABE: PIG IN THE CITY (1998)", format: "BLU-RAY", genre: "FAMILY / COMEDY", year: "1998", director: "George Miller", actors: "Magda Szubanski, James Cromwell", poster: "https://via.placeholder.com/300x450/120826/ffe600?text=BABE+PIG+IN+THE+CITY", imdb: "tt0120595", journal: "PRESCRIBED BY THE COMA WARD. DIRECTED BY MAD MAX'S GEORGE MILLER.", watchedRaw: "YES", type: "movie" },
-            { title: "FREE WILLY (1993)", format: "VHS", genre: "FAMILY / DRAMA", year: "1993", director: "Simon Wincer", actors: "Jason James Richter, Lori Petty", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=FREE+WILLY", imdb: "tt0106965", journal: "PRESCRIBED BY THE COMA WARD. TAKE IT EASY WITH THE KITTEN.", watchedRaw: "YES", type: "movie" }
+            { title: "THE BRAVE LITTLE TOASTER (1987)", format: "VHS", genre: "FAMILY / ANIMATION", year: "1987", director: "Jerry Rees", actors: "Deanna Oliver, Timothy E. Day", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=BRAVE+LITTLE+TOASTER", imdb: "tt0092695", journal: "PRESCRIBED BY THE COMA WARD AFTER LOSING TO A 90s ACTION VILLAIN.", watchedRaw: "YES", transitionGif: "", type: "movie" },
+            { title: "FERNGULLY: THE LAST RAINFOREST (1992)", format: "DVD", genre: "FAMILY / ANIMATION", year: "1992", director: "Bill Kroyer", actors: "Tim Curry, Robin Williams", poster: "https://via.placeholder.com/300x450/120826/ff00ff?text=FERNGULLY", imdb: "tt0104254", journal: "PRESCRIBED BY THE COMA WARD. NO BONE-BREAKING ALLOWED UNTIL YOU RECOVER.", watchedRaw: "YES", transitionGif: "", type: "movie" },
+            { title: "BABE: PIG IN THE CITY (1998)", format: "BLU-RAY", genre: "FAMILY / COMEDY", year: "1998", director: "George Miller", actors: "Magda Szubanski, James Cromwell", poster: "https://via.placeholder.com/300x450/120826/ffe600?text=BABE+PIG+IN+THE+CITY", imdb: "tt0120595", journal: "PRESCRIBED BY THE COMA WARD. DIRECTED BY MAD MAX'S GEORGE MILLER.", watchedRaw: "YES", transitionGif: "", type: "movie" },
+            { title: "FREE WILLY (1993)", format: "VHS", genre: "FAMILY / DRAMA", year: "1993", director: "Simon Wincer", actors: "Jason James Richter, Lori Petty", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=FREE+WILLY", imdb: "tt0106965", journal: "PRESCRIBED BY THE COMA WARD. TAKE IT EASY WITH THE KITTEN.", watchedRaw: "YES", transitionGif: "", type: "movie" }
         ];
 
         const DOJO_MOVES = ['PUNCH', 'KICK', 'BREAK ARM'];
@@ -2647,16 +2780,12 @@
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                if (document.getElementById('dojoOverlay').style.display === 'flex') closeDojoModal();
+                if (document.getElementById('gifTransitionOverlay').style.display === 'flex') skipGifTransition();
+                else if (document.getElementById('dojoOverlay').style.display === 'flex') closeDojoModal();
                 else if (document.getElementById('modalOverlay').style.display === 'flex') closeModal();
                 else if (document.getElementById('receiptOverlay').style.display === 'flex') closeReceiptManifest();
             }
         });
-        
-        initTerminalSystem();
-    </script>
-</body>
-</html>
         
         initTerminalSystem();
     </script>
