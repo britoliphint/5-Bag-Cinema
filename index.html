@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v8.6</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v8.8</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -225,7 +225,7 @@
         @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
         /* =========================================================
-           SEAMLESS CROSS-DISSOLVE VHS BUMPER OVERLAY v8.6
+           SEAMLESS CROSS-DISSOLVE VHS BUMPER OVERLAY
            ========================================================= */
         #gifTransitionOverlay {
             display: none;
@@ -405,7 +405,7 @@
         .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
 
         /* =========================================================
-           5-BAG DOJO ILLUSTRATED + CUSTOM END-SCREENS v8.6
+           5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS v8.8
            ========================================================= */
         #dojoOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -723,12 +723,12 @@
         <div class="rewind-label">BE KIND, REWIND...</div>
     </div>
 
-    <!-- 5-BAG DOJO ILLUSTRATED ARCADE OVERLAY -->
+    <!-- 5-BAG DOJO FULL DIGITIZED ARCADE OVERLAY -->
     <div id="dojoOverlay">
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.6</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.8</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -936,6 +936,28 @@
         let gifTransitionTimer = null;
         let gifCleanupTimer = null;
         let pendingGifItem = null;
+
+        /* Smart Fighter Head Loader (supports mixed .png / .jpg / .jpeg automatically) */
+        const FIGHTER_HEADS = {};
+        function loadFighterHead(key, baseName, preferredExts = ['jpg', 'png', 'jpeg']) {
+            const entry = { img: new Image(), loaded: false };
+            FIGHTER_HEADS[key] = entry;
+            let idx = 0;
+            function tryNext() {
+                if (idx >= preferredExts.length) return;
+                const ext = preferredExts[idx++];
+                entry.img.onload = () => { entry.loaded = true; };
+                entry.img.onerror = () => { tryNext(); };
+                entry.img.src = `${baseName}.${ext}`;
+            }
+            tryNext();
+        }
+
+        loadFighterHead('seagal', 'seagal-head', ['jpg', 'png', 'jpeg']);
+        loadFighterHead('madano', 'madano-head', ['png', 'jpg', 'jpeg']);
+        loadFighterHead('strannix', 'strannix-head', ['jpg', 'png', 'jpeg']);
+        loadFighterHead('screwface', 'screwface-head', ['jpg', 'png', 'jpeg']);
+        loadFighterHead('krill', 'krill-head', ['jpg', 'png', 'jpeg']);
 
         let localWatchOverrides = {};
         try {
@@ -1433,11 +1455,9 @@
             if (pendingGifItem) {
                 const targetItem = pendingGifItem;
                 pendingGifItem = null;
-                // Open the dossier modal underneath while the GIF is still at full opacity
                 openModal(targetItem, true, true);
             }
 
-            // Trigger smooth 0.45s cross-dissolve while the GIF keeps playing through the fade
             overlay.classList.add('dissolving');
             clearTimeout(gifCleanupTimer);
             gifCleanupTimer = setTimeout(() => {
@@ -1482,7 +1502,6 @@
                 overlay.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
 
-                // Full 1.65s playback before beginning the 0.45s cross-dissolve tail
                 gifTransitionTimer = setTimeout(() => {
                     dissolveGifTransition();
                 }, 1650);
@@ -1655,7 +1674,7 @@
         }
 
         /* =========================================================
-           5-BAG DOJO SINGLE-FILE ILLUSTRATED ENGINE + END-SCREENS v8.6
+           5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS v8.8
            ========================================================= */
         const SEAGAL_ONE_LINERS = {
             "PUNCH": [
@@ -1691,6 +1710,7 @@
 
         const SEAGAL_VILLAINS = [
             {
+                key: "madano",
                 name: "RICHIE MADANO",
                 movie: "OUT FOR JUSTICE (1991)",
                 style: "TRACKSUIT",
@@ -1702,48 +1722,40 @@
                 winQuote: "\"TELL YOUR CAT GOODNIGHT, GINO! YOU'RE TOO SOFT FOR ACTION MOVIES — GO WATCH SOMETHING PG!\""
             },
             {
+                key: "strannix",
                 name: "WILLIAM STRANNIX",
                 movie: "UNDER SIEGE (1992)",
-                style: "BERET",
-                primary: "#b81d38",
-                secondary: "#2b2d38",
+                style: "BANDANA",
+                primary: "#181a24",
+                secondary: "#090a10",
                 accent: "#00f3ff",
                 skin: "#dca270",
                 taunt: "\"WELCOME TO THE REVOLUTION!\" — BREAK STRANNIX TO UNLOCK A TAPE!",
                 winQuote: "\"LOOKS LIKE THE COOK JUST GOT BURNED! PUT HIM IN THE COMA WARD WITH A NICE FAMILY CARTOON.\""
             },
             {
+                key: "screwface",
                 name: "SCREWFACE",
                 movie: "MARKED FOR DEATH (1990)",
                 style: "DREADS",
-                primary: "#6a1b9a",
-                secondary: "#2a0845",
+                primary: "#6e1423",
+                secondary: "#2b060d",
                 accent: "#ffe600",
-                skin: "#7b4622",
+                skin: "#6d3b1e",
                 taunt: "\"EVERYBODY WANT TO GO TO HEAVEN...\" — DEFEAT SCREWFACE FOR A TAPE!",
                 winQuote: "\"NO ACTION VAULT FOR YOU TODAY, MON! REST UP WITH THE KITTEN AND ENJOY THIS WHOLESOME FAMILY FEATURE.\""
             },
             {
+                key: "krill",
                 name: "COMMANDER KRILL",
                 movie: "UNDER SIEGE (1992)",
-                style: "NAVAL",
-                primary: "#1e3a5f",
-                secondary: "#0f1e33",
-                accent: "#ffe600",
+                style: "POLKADOT",
+                primary: "#eceef4",
+                secondary: "#b8becd",
+                accent: "#d90429",
                 skin: "#e0a672",
                 taunt: "\"LOCK THE COOK IN THE FREEZER!\" — KICK KRILL TO UNLOCK A TAPE!",
                 winQuote: "\"PUT HIM ON SICK BAY WITH THE KITTEN! STRIP HIS R-RATED CLEARANCE — FAMILY MOVIE NIGHT ONLY!\""
-            },
-            {
-                name: "SENATOR TRENT",
-                movie: "HARD TO KILL (1990)",
-                style: "SUIT",
-                primary: "#232738",
-                secondary: "#121520",
-                accent: "#00f3ff",
-                skin: "#e2aa78",
-                taunt: "\"YOU'RE HARD TO KILL, MASON!\" — TAKE DOWN TRENT FOR A TAPE!",
-                winQuote: "\"SEVEN YEARS IN A COMA WASN'T ENOUGH, MASON?! KEEP YOUR BLOOD PRESSURE DOWN WITH A G-RATED TAPE.\""
             }
         ];
 
@@ -2246,6 +2258,7 @@
             drawShadedLimb(ctx, 8, -112, -2 + beltSway, -78, 5, 4, '#090a0f', '#2c3142');
             drawShadedLimb(ctx, 13, -112, 22 + beltSway, -80, 5, 4, '#090a0f', '#2c3142');
 
+            /* DIGITIZED REAL SEAGAL HEAD CUTOUT */
             ctx.save();
             ctx.translate(4, -196);
             if (pose === 'HURT') ctx.rotate(-0.22);
@@ -2264,73 +2277,60 @@
             ctx.fillStyle = skinBase;
             ctx.fillRect(-10, 12, 22, 16);
 
-            const headGrad = ctx.createRadialGradient(6, -4, 3, 2, 0, 24);
-            headGrad.addColorStop(0, skinHi);
-            headGrad.addColorStop(0.75, skinBase);
-            headGrad.addColorStop(1, '#a86f42');
-            ctx.fillStyle = headGrad;
-            ctx.beginPath();
-            ctx.moveTo(-16, -14);
-            ctx.quadraticCurveTo(4, -24, 19, -12);
-            ctx.lineTo(20, 8);
-            ctx.quadraticCurveTo(15, 21, 4, 21);
-            ctx.quadraticCurveTo(-12, 19, -16, 4);
-            ctx.closePath();
-            ctx.fill(); ctx.stroke();
+            const seagalEntry = FIGHTER_HEADS.seagal;
+            if (seagalEntry && seagalEntry.loaded && seagalEntry.img.naturalWidth > 0) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(-19, 10);
+                ctx.quadraticCurveTo(-26, -24, 2, -28);
+                ctx.quadraticCurveTo(21, -27, 23, -14);
+                ctx.lineTo(25, -3);
+                ctx.lineTo(28, 3);
+                ctx.lineTo(24, 8);
+                ctx.lineTo(24, 15);
+                ctx.quadraticCurveTo(18, 25, 4, 25);
+                ctx.quadraticCurveTo(-11, 24, -19, 10);
+                ctx.closePath();
 
-            ctx.fillStyle = '#0c0d12';
-            ctx.beginPath();
-            ctx.moveTo(-17, 2);
-            ctx.quadraticCurveTo(-20, -23, 3, -23);
-            ctx.quadraticCurveTo(18, -22, 19, -11);
-            ctx.lineTo(13, -13);
-            ctx.lineTo(9, -10);
-            ctx.lineTo(3, -14);
-            ctx.quadraticCurveTo(-8, -12, -11, 2);
-            ctx.closePath();
-            ctx.fill();
+                ctx.save();
+                ctx.clip();
+                ctx.filter = pose === 'HURT'
+                    ? 'contrast(1.25) saturate(1.4) sepia(0.35) hue-rotate(-35deg)'
+                    : 'contrast(1.16) saturate(1.12)';
+                ctx.drawImage(seagalEntry.img, -26, -34, 62, 82);
+                ctx.restore();
 
-            ctx.strokeStyle = '#09090d';
-            ctx.lineWidth = 2.6;
-            ctx.beginPath();
-            ctx.moveTo(4, -8); ctx.lineTo(13, -6);
-            ctx.moveTo(15, -6); ctx.lineTo(20, -8);
-            ctx.stroke();
+                ctx.strokeStyle = pose === 'HURT' ? '#ff00ff' : 'rgba(0, 243, 255, 0.75)';
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+                ctx.restore();
+            } else {
+                const headGrad = ctx.createRadialGradient(6, -4, 3, 2, 0, 24);
+                headGrad.addColorStop(0, skinHi);
+                headGrad.addColorStop(0.75, skinBase);
+                headGrad.addColorStop(1, '#a86f42');
+                ctx.fillStyle = headGrad;
+                ctx.beginPath();
+                ctx.moveTo(-16, -14);
+                ctx.quadraticCurveTo(4, -24, 19, -12);
+                ctx.lineTo(20, 8);
+                ctx.quadraticCurveTo(15, 21, 4, 21);
+                ctx.quadraticCurveTo(-12, 19, -16, 4);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
 
-            const lensGrad = ctx.createLinearGradient(4, -6, 21, 3);
-            lensGrad.addColorStop(0, '#ffcf40');
-            lensGrad.addColorStop(0.5, '#e67e00');
-            lensGrad.addColorStop(1, '#7a3500');
-            ctx.fillStyle = lensGrad;
-            ctx.strokeStyle = '#ffe600';
-            ctx.lineWidth = 1.4;
-
-            ctx.beginPath();
-            ctx.roundRect(3, -6, 10, 7, 2);
-            ctx.fill(); ctx.stroke();
-            ctx.beginPath();
-            ctx.roundRect(14, -6, 7, 7, 2);
-            ctx.fill(); ctx.stroke();
-
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(5, -4); ctx.lineTo(9, -1);
-            ctx.stroke();
-
-            ctx.fillStyle = '#0c0d12';
-            ctx.beginPath();
-            ctx.moveTo(7, 9);
-            ctx.quadraticCurveTo(14, 7, 19, 10);
-            ctx.lineTo(18, 19);
-            ctx.quadraticCurveTo(13, 22, 7, 19);
-            ctx.closePath();
-            ctx.fill();
-            ctx.strokeStyle = skinBase;
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(9, 13); ctx.lineTo(17, 13);
-            ctx.stroke();
+                ctx.fillStyle = '#0c0d12';
+                ctx.beginPath();
+                ctx.moveTo(-17, 2);
+                ctx.quadraticCurveTo(-20, -23, 3, -23);
+                ctx.quadraticCurveTo(18, -22, 19, -11);
+                ctx.lineTo(13, -13);
+                ctx.lineTo(9, -10);
+                ctx.lineTo(3, -14);
+                ctx.quadraticCurveTo(-8, -12, -11, 2);
+                ctx.closePath();
+                ctx.fill();
+            }
 
             ctx.restore();
 
@@ -2368,6 +2368,71 @@
             }
 
             ctx.restore();
+        }
+
+        function drawVillainDigitizedHead(ctx, villain, pose) {
+            const entry = FIGHTER_HEADS[villain.key];
+            if (!entry || !entry.loaded || entry.img.naturalWidth === 0) return false;
+
+            ctx.save();
+            ctx.beginPath();
+
+            if (villain.key === 'screwface') {
+                // Full dreadlock halo silhouette for Screwface
+                ctx.moveTo(-24, 18);
+                ctx.quadraticCurveTo(-36, -6, -24, -26);
+                ctx.quadraticCurveTo(0, -34, 24, -24);
+                ctx.quadraticCurveTo(38, -2, 26, 20);
+                ctx.quadraticCurveTo(4, 28, -24, 18);
+            } else if (villain.key === 'krill') {
+                // Nylon stocking cap + knotted top silhouette for Commander Krill
+                ctx.moveTo(-22, 6);
+                ctx.lineTo(-24, -6);
+                ctx.quadraticCurveTo(-20, -24, -4, -27);
+                ctx.quadraticCurveTo(2, -35, 10, -27);
+                ctx.quadraticCurveTo(24, -22, 24, -2);
+                ctx.quadraticCurveTo(24, 16, 12, 22);
+                ctx.quadraticCurveTo(-6, 26, -16, 18);
+                ctx.closePath();
+            } else if (villain.key === 'strannix') {
+                // Bandana + tousled hair silhouette for William Strannix
+                ctx.moveTo(-22, 6);
+                ctx.quadraticCurveTo(-28, -24, -2, -28);
+                ctx.quadraticCurveTo(22, -26, 26, -6);
+                ctx.quadraticCurveTo(26, 16, 12, 22);
+                ctx.quadraticCurveTo(-8, 26, -22, 6);
+            } else {
+                // Richie Madano clean 3/4 head silhouette
+                ctx.moveTo(-21, 8);
+                ctx.quadraticCurveTo(-24, -26, 2, -26);
+                ctx.quadraticCurveTo(24, -24, 23, -2);
+                ctx.quadraticCurveTo(22, 18, 8, 22);
+                ctx.quadraticCurveTo(-12, 24, -21, 8);
+            }
+            ctx.closePath();
+
+            ctx.save();
+            ctx.clip();
+            ctx.filter = pose === 'HURT'
+                ? 'contrast(1.28) saturate(1.45) sepia(0.35) hue-rotate(-35deg)'
+                : 'contrast(1.16) saturate(1.12)';
+
+            if (villain.key === 'screwface') {
+                ctx.drawImage(entry.img, -36, -34, 76, 76);
+            } else if (villain.key === 'krill') {
+                ctx.drawImage(entry.img, -36, -36, 76, 80);
+            } else if (villain.key === 'strannix') {
+                ctx.drawImage(entry.img, -34, -34, 74, 78);
+            } else {
+                ctx.drawImage(entry.img, -28, -28, 62, 66);
+            }
+            ctx.restore();
+
+            ctx.strokeStyle = pose === 'HURT' ? '#ffe600' : 'rgba(255, 0, 255, 0.8)';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.restore();
+            return true;
         }
 
         function drawDetailedVillain(ctx, x, floorY, pose, villain, t) {
@@ -2452,41 +2517,59 @@
                 ctx.beginPath();
                 ctx.arc(-4, -158, 12, 0.2, Math.PI - 0.2);
                 ctx.stroke();
+            } else if (villain.style === 'POLKADOT') {
+                // Commander Krill's polka-dot shirt + red collar from krill-head.jpg
+                ctx.fillStyle = '#181a24';
+                [
+                    [-16, -154], [0, -150], [16, -154],
+                    [-20, -136], [-4, -132], [12, -136],
+                    [-16, -116], [2, -114], [18, -118],
+                    [-12, -100], [8, -98]
+                ].forEach(([dx, dy]) => {
+                    ctx.beginPath();
+                    ctx.arc(dx, dy, 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                ctx.fillStyle = '#d90429';
+                ctx.beginPath();
+                ctx.moveTo(-18, -170);
+                ctx.lineTo(-2, -154);
+                ctx.lineTo(14, -170);
+                ctx.closePath();
+                ctx.fill();
+            } else if (villain.style === 'DREADS') {
+                // Screwface gold chain
+                ctx.strokeStyle = '#ffd166';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(-4, -156, 13, 0.15, Math.PI - 0.15);
+                ctx.stroke();
             }
 
             ctx.save();
-            ctx.translate(-4, -192);
+            ctx.translate(-4, -194);
             if (pose === 'HURT') ctx.rotate(0.24);
 
             ctx.fillStyle = skinBase;
             ctx.fillRect(-10, 12, 20, 15);
 
-            ctx.beginPath();
-            ctx.arc(0, 0, 19, 0, Math.PI * 2);
-            ctx.fill(); ctx.stroke();
-
-            if (villain.style === 'BERET') {
-                ctx.fillStyle = '#d90429';
+            const drewRealHead = drawVillainDigitizedHead(ctx, villain, pose);
+            if (!drewRealHead) {
                 ctx.beginPath();
-                ctx.ellipse(2, -15, 22, 8, 0.2, 0, Math.PI * 2);
+                ctx.arc(0, 0, 19, 0, Math.PI * 2);
                 ctx.fill(); ctx.stroke();
-            } else if (villain.style === 'DREADS') {
-                ctx.fillStyle = '#111';
-                for (let d = -12; d <= 18; d += 6) {
-                    ctx.fillRect(d, -16, 4, 28);
-                }
-            } else {
+
                 ctx.fillStyle = '#111';
                 ctx.beginPath();
                 ctx.arc(0, -4, 19.5, Math.PI * 0.95, Math.PI * 2.15);
                 ctx.fill();
-            }
 
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(-13, -4, 6, 4);
-            ctx.fillStyle = '#111';
-            ctx.fillRect(-13, -4, 3, 4);
-            ctx.fillRect(-14, 7, 11, 3);
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(-13, -4, 6, 4);
+                ctx.fillStyle = '#111';
+                ctx.fillRect(-13, -4, 3, 4);
+                ctx.fillRect(-14, 7, 11, 3);
+            }
             ctx.restore();
 
             if (pose === 'PUNCH' || pose === 'BREAK ARM') {
