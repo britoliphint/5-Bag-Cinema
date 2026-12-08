@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v8.8</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v8.9</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -258,7 +258,7 @@
             aspect-ratio: 16 / 9;
             border: 4px solid var(--neon-cyan);
             box-shadow: 0 0 35px var(--neon-cyan), 0 0 70px rgba(255, 0, 255, 0.35);
-            background: #000;
+            background: #05050a;
             overflow: hidden;
             transform: scale(1);
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
@@ -273,6 +273,11 @@
             object-fit: cover;
             display: block;
             filter: contrast(1.12) saturate(1.1);
+            opacity: 0;
+            transition: opacity 0.18s ease-in;
+        }
+        .gif-crt-bezel img.ready {
+            opacity: 1;
         }
         .gif-crt-scanlines {
             position: absolute;
@@ -405,7 +410,7 @@
         .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
 
         /* =========================================================
-           5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS v8.8
+           5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS
            ========================================================= */
         #dojoOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -712,7 +717,7 @@
         <div class="gif-crt-bezel">
             <img id="gifTransitionImg" src="" alt="VHS Preview Bumper">
             <div class="gif-crt-scanlines"></div>
-            <div class="gif-osd-play">PLAY &#9658;</div>
+            <div class="gif-osd-play" id="gifOsdStatus">TRACKING...</div>
             <div class="gif-osd-skip">[ CLICK TO SKIP ]</div>
         </div>
         <div class="gif-bumper-caption" id="gifBumperCaption">LOADING CASSETTE...</div>
@@ -728,7 +733,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.8</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v8.9</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -935,7 +940,16 @@
 
         let gifTransitionTimer = null;
         let gifCleanupTimer = null;
+        let gifLoadTimeout = null;
         let pendingGifItem = null;
+        const PRELOADED_GIFS = new Set();
+
+        function preloadTransitionGif(url) {
+            if (!url || !url.toLowerCase().startsWith('http') || PRELOADED_GIFS.has(url)) return;
+            PRELOADED_GIFS.add(url);
+            const pre = new Image();
+            pre.src = url;
+        }
 
         /* Smart Fighter Head Loader (supports mixed .png / .jpg / .jpeg automatically) */
         const FIGHTER_HEADS = {};
@@ -1410,9 +1424,10 @@
 
                 grid.innerHTML = activePool.map(m => {
                     const watched = isMovieWatched(m);
+                    const safeGifUrl = (m.transitionGif || '').replace(/'/g, "\\'");
                     return `
                         <div class="tape-case" 
-                             onmouseenter="applyGenreSpill('${m.genre}'); playTactileClick();" 
+                             onmouseenter="applyGenreSpill('${m.genre}'); playTactileClick(); preloadTransitionGif('${safeGifUrl}');" 
                              onmouseleave="resetSpillColor()"
                              onclick='openModal(${JSON.stringify(m).replace(/'/g, "&apos;")})'>
                             ${!watched ? '<div class="unseen-badge">NEW RELEASE</div>' : ''}
@@ -1449,6 +1464,7 @@
 
         function dissolveGifTransition() {
             clearTimeout(gifTransitionTimer);
+            clearTimeout(gifLoadTimeout);
             const overlay = document.getElementById('gifTransitionOverlay');
             const img = document.getElementById('gifTransitionImg');
 
@@ -1463,6 +1479,7 @@
             gifCleanupTimer = setTimeout(() => {
                 overlay.style.display = 'none';
                 overlay.classList.remove('dissolving');
+                img.classList.remove('ready');
                 img.src = '';
             }, 460);
         }
@@ -1470,10 +1487,12 @@
         function skipGifTransition() {
             clearTimeout(gifTransitionTimer);
             clearTimeout(gifCleanupTimer);
+            clearTimeout(gifLoadTimeout);
             const overlay = document.getElementById('gifTransitionOverlay');
             const img = document.getElementById('gifTransitionImg');
             overlay.style.display = 'none';
             overlay.classList.remove('dissolving');
+            img.classList.remove('ready');
             img.src = '';
             if (pendingGifItem) {
                 const targetItem = pendingGifItem;
@@ -1487,24 +1506,47 @@
                 const overlay = document.getElementById('gifTransitionOverlay');
                 const img = document.getElementById('gifTransitionImg');
                 const caption = document.getElementById('gifBumperCaption');
+                const osdStatus = document.getElementById('gifOsdStatus');
 
                 clearTimeout(gifTransitionTimer);
                 clearTimeout(gifCleanupTimer);
+                clearTimeout(gifLoadTimeout);
                 overlay.classList.remove('dissolving');
+                img.classList.remove('ready');
 
                 pendingGifItem = item;
+                osdStatus.innerHTML = 'TRACKING...';
                 caption.innerText = `INSERTING TAPE: ${item.title}...`;
                 playVcrThump();
                 speakHostTerminal(`PLAYING PREVIEW BUMPER FOR ${item.title}...`);
 
+                let playbackStarted = false;
+                const startPlaybackTimer = () => {
+                    if (playbackStarted) return;
+                    playbackStarted = true;
+                    clearTimeout(gifLoadTimeout);
+                    osdStatus.innerHTML = 'PLAY &#9658;';
+                    img.classList.add('ready');
+                    gifTransitionTimer = setTimeout(() => {
+                        dissolveGifTransition();
+                    }, 2200);
+                };
+
+                img.onload = startPlaybackTimer;
                 img.onerror = () => skipGifTransition();
+
+                // Safety fallback if network stalls past 4s
+                gifLoadTimeout = setTimeout(() => {
+                    if (!playbackStarted) startPlaybackTimer();
+                }, 4000);
+
                 img.src = item.transitionGif;
                 overlay.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
 
-                gifTransitionTimer = setTimeout(() => {
-                    dissolveGifTransition();
-                }, 1650);
+                if (img.complete && img.naturalWidth > 0) {
+                    startPlaybackTimer();
+                }
                 return;
             }
 
@@ -1674,7 +1716,7 @@
         }
 
         /* =========================================================
-           5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS v8.8
+           5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS
            ========================================================= */
         const SEAGAL_ONE_LINERS = {
             "PUNCH": [
@@ -2258,7 +2300,6 @@
             drawShadedLimb(ctx, 8, -112, -2 + beltSway, -78, 5, 4, '#090a0f', '#2c3142');
             drawShadedLimb(ctx, 13, -112, 22 + beltSway, -80, 5, 4, '#090a0f', '#2c3142');
 
-            /* DIGITIZED REAL SEAGAL HEAD CUTOUT */
             ctx.save();
             ctx.translate(4, -196);
             if (pose === 'HURT') ctx.rotate(-0.22);
@@ -2378,14 +2419,12 @@
             ctx.beginPath();
 
             if (villain.key === 'screwface') {
-                // Full dreadlock halo silhouette for Screwface
                 ctx.moveTo(-24, 18);
                 ctx.quadraticCurveTo(-36, -6, -24, -26);
                 ctx.quadraticCurveTo(0, -34, 24, -24);
                 ctx.quadraticCurveTo(38, -2, 26, 20);
                 ctx.quadraticCurveTo(4, 28, -24, 18);
             } else if (villain.key === 'krill') {
-                // Nylon stocking cap + knotted top silhouette for Commander Krill
                 ctx.moveTo(-22, 6);
                 ctx.lineTo(-24, -6);
                 ctx.quadraticCurveTo(-20, -24, -4, -27);
@@ -2395,14 +2434,12 @@
                 ctx.quadraticCurveTo(-6, 26, -16, 18);
                 ctx.closePath();
             } else if (villain.key === 'strannix') {
-                // Bandana + tousled hair silhouette for William Strannix
                 ctx.moveTo(-22, 6);
                 ctx.quadraticCurveTo(-28, -24, -2, -28);
                 ctx.quadraticCurveTo(22, -26, 26, -6);
                 ctx.quadraticCurveTo(26, 16, 12, 22);
                 ctx.quadraticCurveTo(-8, 26, -22, 6);
             } else {
-                // Richie Madano clean 3/4 head silhouette
                 ctx.moveTo(-21, 8);
                 ctx.quadraticCurveTo(-24, -26, 2, -26);
                 ctx.quadraticCurveTo(24, -24, 23, -2);
@@ -2518,7 +2555,6 @@
                 ctx.arc(-4, -158, 12, 0.2, Math.PI - 0.2);
                 ctx.stroke();
             } else if (villain.style === 'POLKADOT') {
-                // Commander Krill's polka-dot shirt + red collar from krill-head.jpg
                 ctx.fillStyle = '#181a24';
                 [
                     [-16, -154], [0, -150], [16, -154],
@@ -2538,7 +2574,6 @@
                 ctx.closePath();
                 ctx.fill();
             } else if (villain.style === 'DREADS') {
-                // Screwface gold chain
                 ctx.strokeStyle = '#ffd166';
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
