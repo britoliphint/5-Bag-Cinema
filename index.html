@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.2</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.3</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -353,26 +353,16 @@
             box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); display: flex; align-items: center; font-size: 1.15rem; letter-spacing: 0.5px; height: 38px; box-sizing: border-box;
         }
 
-        .watch-counter-panel {
-            border-color: var(--neon-yellow);
-            box-shadow: 0 0 10px rgba(255, 230, 0, 0.2);
-        }
-
         .stat-btn {
             background: transparent; border: 1px solid transparent; color: var(--neon-cyan); padding: 4px 8px;
             font-family: 'VT323', monospace; font-size: 1.15rem; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
         }
 
-        .watch-counter-panel .stat-btn { color: var(--neon-yellow); }
         .stat-btn span { color: #fff; font-weight: bold; margin-left: 3px; }
         .stat-btn:hover { border-color: var(--neon-pink); color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink); }
         .stat-btn.active {
             border-color: var(--neon-cyan); background: rgba(0, 243, 255, 0.1); color: #fff;
             text-shadow: 0 0 8px var(--neon-cyan); box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.3);
-        }
-        .watch-counter-panel .stat-btn.active {
-            border-color: var(--neon-yellow); background: rgba(255, 230, 0, 0.12); color: #fff;
-            text-shadow: 0 0 8px var(--neon-yellow); box-shadow: inset 0 0 10px rgba(255, 230, 0, 0.3);
         }
 
         .witching-banner {
@@ -409,12 +399,6 @@
         .format-badge {
             position: absolute; top: 15px; right: 15px; font-family: 'Orbitron', sans-serif; font-size: 0.6rem; padding: 4px 8px;
             background: var(--neon-pink); color: #fff; font-weight: 900; z-index: 10; box-shadow: 2px 2px 0px #000;
-        }
-
-        .unseen-badge {
-            position: absolute; top: 15px; left: 15px; font-family: 'Orbitron', sans-serif; font-size: 0.58rem; padding: 4px 7px;
-            background: var(--neon-yellow); color: #000; font-weight: 900; z-index: 10; box-shadow: 2px 2px 0px #000;
-            letter-spacing: 0.5px;
         }
 
         .bootleg-case {
@@ -609,14 +593,6 @@
         .modal-action-row { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
         .imdb-link { flex: 1 1 200px; padding: 14px; background: var(--neon-cyan); color: #000; text-decoration: none; text-align: center; font-weight: bold; font-family: 'Orbitron', sans-serif; transition: 0.2s; }
         .imdb-link:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px var(--neon-pink); }
-        .watch-toggle-btn {
-            flex: 1 1 180px; padding: 14px; background: transparent; border: 2px solid var(--neon-yellow);
-            color: var(--neon-yellow); font-weight: bold; font-family: 'Orbitron', sans-serif;
-            cursor: pointer; transition: 0.2s; font-size: 0.85rem;
-        }
-        .watch-toggle-btn:hover { background: var(--neon-yellow); color: #000; box-shadow: 0 0 15px var(--neon-yellow); }
-        .watch-toggle-btn.is-watched { border-color: var(--neon-pink); color: var(--neon-pink); }
-        .watch-toggle-btn.is-watched:hover { background: var(--neon-pink); color: #fff; }
         .close-btn { position: absolute; top: 10px; right: 16px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10020; text-shadow: 0 0 5px var(--neon-pink); touch-action: manipulation; }
 
         /* =========================================================
@@ -997,12 +973,6 @@
                 <button class="stat-btn" id="btnBlu" onclick="setFormatFilter('BLU')">BLU:<span id="statBlu">0</span></button>
                 <button class="stat-btn" id="btnDvd" onclick="setFormatFilter('DVD')">DVD:<span id="statDvd">0</span></button>
             </div>
-
-            <div class="status-counter-panel watch-counter-panel" id="watchPanel" style="display:none;">
-                <button class="stat-btn active" id="btnWatchAll" onclick="setWatchFilter('ALL')">ALL</button>
-                <button class="stat-btn" id="btnUnseen" onclick="setWatchFilter('UNSEEN')">NEW:<span id="statUnseen">0</span></button>
-                <button class="stat-btn" id="btnWatched" onclick="setWatchFilter('WATCHED')">SEEN:<span id="statWatched">0</span></button>
-            </div>
         </div>
 
         <div id="genreContainer" class="genre-console"></div>
@@ -1188,7 +1158,6 @@
 
                 <div class="modal-action-row">
                     <a href="#" id="modalImdb" target="_blank" class="imdb-link">VIEW_DATABASE_ENTRY</a>
-                    <button id="modalWatchToggleBtn" class="watch-toggle-btn" style="display:none;">[ MARK AS WATCHED ]</button>
                 </div>
             </div>
         </div>
@@ -1212,7 +1181,6 @@
         let podcasts = [];
         let currentGenre = 'ALL';
         let currentFormat = 'ALL';
-        let currentWatchFilter = 'ALL';
         let activePool = [];
         let audioCtx = null;
         let activeModalTitle = '';
@@ -1671,34 +1639,6 @@
         loadFighterHead('screwface', 'screwface-head', ['jpg', 'png', 'jpeg']);
         loadFighterHead('krill', 'krill-head', ['jpg', 'png', 'jpeg']);
 
-        let localWatchOverrides = {};
-        try {
-            localWatchOverrides = JSON.parse(localStorage.getItem('5bag_watch_overrides') || '{}');
-        } catch(e) { localWatchOverrides = {}; }
-
-        function isMovieWatched(m) {
-            const key = (m.title || '').toLowerCase();
-            if (Object.prototype.hasOwnProperty.call(localWatchOverrides, key)) {
-                return localWatchOverrides[key];
-            }
-            const raw = (m.watchedRaw || '').toUpperCase();
-            return raw === 'TRUE' || raw === 'YES' || raw === '1' || raw === 'Y';
-        }
-
-        function toggleMovieWatched(title) {
-            const key = (title || '').toLowerCase();
-            const movieObj = movies.find(m => (m.title || '').toLowerCase() === key);
-            if (!movieObj) return;
-            const nextState = !isMovieWatched(movieObj);
-            localWatchOverrides[key] = nextState;
-            try {
-                localStorage.setItem('5bag_watch_overrides', JSON.stringify(localWatchOverrides));
-            } catch(e){}
-            playTactileClick();
-            renderGrid();
-            openModal(movieObj, true);
-        }
-
         function toggleMobileFilters() {
             const headerEl = document.getElementById('mainHeader');
             const btn = document.getElementById('mobileFilterToggle');
@@ -1942,7 +1882,7 @@
                     return {
                         title: clean[0], genre: clean[1], year: clean[2], director: clean[3],
                         actors: clean[4], poster: clean[5], rating: clean[6], format: clean[7], 
-                        imdb: clean[8], journal: clean[9] || "", watchedRaw: clean[10] || "",
+                        imdb: clean[8], journal: clean[9] || "",
                         transitionGif: clean[11] || "", type: "movie"
                     };
                 }).filter(m => m && m.poster && m.poster.toLowerCase().startsWith('http'));
@@ -1986,7 +1926,6 @@
                     document.getElementById('searchBar').placeholder = "SCANNING VAULT DATABASE...";
                     document.getElementById('genreContainer').style.display = 'flex';
                     document.getElementById('counterPanel').style.display = 'flex';
-                    document.getElementById('watchPanel').style.display = 'flex';
                     document.getElementById('headerRandBtn').style.display = 'flex';
                     document.getElementById('headerDojoBtn').style.display = 'flex';
                     document.getElementById('headerPrintBtn').style.display = 'flex';
@@ -1997,7 +1936,6 @@
                     document.getElementById('searchBar').placeholder = "TUNING SATELLITE BROADCASTS...";
                     document.getElementById('genreContainer').style.display = 'none';
                     document.getElementById('counterPanel').style.display = 'none';
-                    document.getElementById('watchPanel').style.display = 'none';
                     document.getElementById('headerRandBtn').style.display = 'none';
                     document.getElementById('headerDojoBtn').style.display = 'none';
                     document.getElementById('headerPrintBtn').style.display = 'none';
@@ -2030,16 +1968,7 @@
             renderGrid();
         }
 
-        function setWatchFilter(mode) {
-            currentWatchFilter = mode;
-            playTactileClick();
-            document.getElementById('btnWatchAll').classList.toggle('active', mode === 'ALL');
-            document.getElementById('btnUnseen').classList.toggle('active', mode === 'UNSEEN');
-            document.getElementById('btnWatched').classList.toggle('active', mode === 'WATCHED');
-            renderGrid();
-        }
-
-        function updateCounters(baseFilteredMovies, formatFilteredMovies) {
+        function updateCounters(baseFilteredMovies) {
             document.getElementById('statTotal').innerText = baseFilteredMovies.length;
             const counts = { k4: 0, blu: 0, dvd: 0 };
             baseFilteredMovies.forEach(m => {
@@ -2051,15 +1980,6 @@
             document.getElementById('stat4k').innerText = counts.k4;
             document.getElementById('statBlu').innerText = counts.blu;
             document.getElementById('statDvd').innerText = counts.dvd;
-
-            let unseenCount = 0;
-            let watchedCount = 0;
-            formatFilteredMovies.forEach(m => {
-                if (isMovieWatched(m)) watchedCount++;
-                else unseenCount++;
-            });
-            document.getElementById('statUnseen').innerText = unseenCount;
-            document.getElementById('statWatched').innerText = watchedCount;
         }
 
         function getCursedSpookScore(movie) {
@@ -2081,22 +2001,14 @@
                     return matchesGenre && matchesSearch;
                 });
 
-                const formatFiltered = baseFiltered.filter(m => {
+                updateCounters(baseFiltered);
+
+                let pool = baseFiltered.filter(m => {
                     if (currentFormat === 'ALL') return true;
                     const fmt = (m.format || '').toLowerCase();
                     if (currentFormat === '4K') return fmt.includes('4k');
                     if (currentFormat === 'BLU') return fmt.includes('blu');
                     if (currentFormat === 'DVD') return fmt.includes('dvd');
-                    return true;
-                });
-
-                updateCounters(baseFiltered, formatFiltered);
-
-                let pool = formatFiltered.filter(m => {
-                    if (currentWatchFilter === 'ALL') return true;
-                    const watched = isMovieWatched(m);
-                    if (currentWatchFilter === 'UNSEEN') return !watched;
-                    if (currentWatchFilter === 'WATCHED') return watched;
                     return true;
                 });
 
@@ -2107,14 +2019,12 @@
                 activePool = pool;
 
                 grid.innerHTML = activePool.map(m => {
-                    const watched = isMovieWatched(m);
                     const safeGifUrl = (m.transitionGif || '').replace(/'/g, "\\'");
                     return `
                         <div class="tape-case" 
                              onmouseenter="applyGenreSpill('${m.genre}'); playTactileClick(); preloadTransitionGif('${safeGifUrl}');" 
                              onmouseleave="resetSpillColor()"
                              onclick='openModal(${JSON.stringify(m).replace(/'/g, "&apos;")})'>
-                            ${!watched ? '<div class="unseen-badge">NEW RELEASE</div>' : ''}
                             <img src="${m.poster}" class="poster" onerror="this.src='https://via.placeholder.com/200x300?text=DATA_ERROR'">
                             <div class="format-badge">${m.format}</div>
                         </div>
@@ -2237,7 +2147,6 @@
             const ytIframe = document.getElementById('modalYoutubeIframe');
             const metaDeck = document.getElementById('modalMetaDeck');
             const imdbBtn = document.getElementById('modalImdb');
-            const watchToggleBtn = document.getElementById('modalWatchToggleBtn');
             const journalLabel = document.getElementById('journalLabelBlock');
             const synopsisBox = document.getElementById('modalSynopsisBox');
             const synopsisTxt = document.getElementById('modalSynopsisText');
@@ -2256,14 +2165,9 @@
             }
 
             if (item.type === 'movie') {
-                const watched = isMovieWatched(item);
                 posterImg.src = item.poster;
                 posterImg.style.display = 'block';
                 imdbBtn.style.display = 'block';
-                watchToggleBtn.style.display = 'block';
-                watchToggleBtn.innerText = watched ? '[ MARK AS UNSEEN ]' : '[ MARK AS WATCHED ]';
-                watchToggleBtn.classList.toggle('is-watched', watched);
-                watchToggleBtn.onclick = () => toggleMovieWatched(item.title);
 
                 journalLabel.innerText = "[ LOGGED_CHRONICLE_ENTRY ]";
                 applyGenreSpill(item.genre);
@@ -2277,12 +2181,7 @@
                     tvFrame.style.display = 'none';
                 }
 
-                const statusBadgeText = watched
-                    ? `<span style="color:var(--neon-cyan)">WATCHED // ARCHIVED</span>`
-                    : `<span style="color:var(--neon-yellow)">UNSEEN // NEW RELEASE</span>`;
-
                 metaDeck.innerHTML = `
-                    <div class="data-point"><span class="label">STATUS:</span> ${statusBadgeText}</div>
                     <div class="data-point"><span class="label">EDITION:</span> ${item.format}</div>
                     <div class="data-point"><span class="label">GENRE:</span> ${item.genre}</div>
                     <div class="data-point"><span class="label">YEAR:</span> ${item.year}</div>
@@ -2312,7 +2211,6 @@
             } else {
                 posterImg.style.display = 'none';
                 imdbBtn.style.display = 'none';
-                watchToggleBtn.style.display = 'none';
                 synopsisBox.style.display = 'none';
                 journalLabel.innerText = "[ BROADCAST_SHOW_NOTES ]";
                 applyGenreSpill('LIVE');
@@ -2460,10 +2358,10 @@
         ];
 
         const FALLBACK_FAMILY_MOVIES = [
-            { title: "THE BRAVE LITTLE TOASTER (1987)", format: "VHS", genre: "FAMILY / ANIMATION", year: "1987", director: "Jerry Rees", actors: "Deanna Oliver, Timothy E. Day", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=BRAVE+LITTLE+TOASTER", imdb: "tt0092695", journal: "PRESCRIBED BY THE COMA WARD AFTER LOSING TO A 90s ACTION VILLAIN.", watchedRaw: "YES", transitionGif: "", type: "movie" },
-            { title: "FERNGULLY: THE LAST RAINFOREST (1992)", format: "DVD", genre: "FAMILY / ANIMATION", year: "1992", director: "Bill Kroyer", actors: "Tim Curry, Robin Williams", poster: "https://via.placeholder.com/300x450/120826/ff00ff?text=FERNGULLY", imdb: "tt0104254", journal: "PRESCRIBED BY THE COMA WARD. NO BONE-BREAKING ALLOWED UNTIL YOU RECOVER.", watchedRaw: "YES", transitionGif: "", type: "movie" },
-            { title: "BABE: PIG IN THE CITY (1998)", format: "BLU-RAY", genre: "FAMILY / COMEDY", year: "1998", director: "George Miller", actors: "Magda Szubanski, James Cromwell", poster: "https://via.placeholder.com/300x450/120826/ffe600?text=BABE+PIG+IN+THE+CITY", imdb: "tt0120595", journal: "PRESCRIBED BY THE COMA WARD. DIRECTED BY MAD MAX'S GEORGE MILLER.", watchedRaw: "YES", transitionGif: "", type: "movie" },
-            { title: "FREE WILLY (1993)", format: "VHS", genre: "FAMILY / DRAMA", year: "1993", director: "Simon Wincer", actors: "Jason James Richter, Lori Petty", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=FREE+WILLY", imdb: "tt0106965", journal: "PRESCRIBED BY THE COMA WARD. TAKE IT EASY WITH THE KITTEN.", watchedRaw: "YES", transitionGif: "", type: "movie" }
+            { title: "THE BRAVE LITTLE TOASTER (1987)", format: "VHS", genre: "FAMILY / ANIMATION", year: "1987", director: "Jerry Rees", actors: "Deanna Oliver, Timothy E. Day", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=BRAVE+LITTLE+TOASTER", imdb: "tt0092695", journal: "PRESCRIBED BY THE COMA WARD AFTER LOSING TO A 90s ACTION VILLAIN.", transitionGif: "", type: "movie" },
+            { title: "FERNGULLY: THE LAST RAINFOREST (1992)", format: "DVD", genre: "FAMILY / ANIMATION", year: "1992", director: "Bill Kroyer", actors: "Tim Curry, Robin Williams", poster: "https://via.placeholder.com/300x450/120826/ff00ff?text=FERNGULLY", imdb: "tt0104254", journal: "PRESCRIBED BY THE COMA WARD. NO BONE-BREAKING ALLOWED UNTIL YOU RECOVER.", transitionGif: "", type: "movie" },
+            { title: "BABE: PIG IN THE CITY (1998)", format: "BLU-RAY", genre: "FAMILY / COMEDY", year: "1998", director: "George Miller", actors: "Magda Szubanski, James Cromwell", poster: "https://via.placeholder.com/300x450/120826/ffe600?text=BABE+PIG+IN+THE+CITY", imdb: "tt0120595", journal: "PRESCRIBED BY THE COMA WARD. DIRECTED BY MAD MAX'S GEORGE MILLER.", transitionGif: "", type: "movie" },
+            { title: "FREE WILLY (1993)", format: "VHS", genre: "FAMILY / DRAMA", year: "1993", director: "Simon Wincer", actors: "Jason James Richter, Lori Petty", poster: "https://via.placeholder.com/300x450/120826/00f3ff?text=FREE+WILLY", imdb: "tt0106965", journal: "PRESCRIBED BY THE COMA WARD. TAKE IT EASY WITH THE KITTEN.", transitionGif: "", type: "movie" }
         ];
 
         const DOJO_MOVES = ['PUNCH', 'KICK', 'BREAK ARM'];
@@ -3555,7 +3453,7 @@
             const now = new Date();
             document.getElementById('receiptTimestamp').innerText = `DATE: ${now.toLocaleDateString()} TIME: ${now.toLocaleTimeString()}`;
             const activeSearchText = document.getElementById('searchBar').value.toUpperCase() || "NONE";
-            document.getElementById('receiptActiveFilters').innerText = `GENRE: ${currentGenre} | FMT: ${currentFormat} | STATUS: ${currentWatchFilter} | SEARCH: ${activeSearchText}`;
+            document.getElementById('receiptActiveFilters').innerText = `GENRE: ${currentGenre} | FMT: ${currentFormat} | SEARCH: ${activeSearchText}`;
             playVcrThump();
 
             const itemsContainer = document.getElementById('receiptItemsContainer');
