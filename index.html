@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.1</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.2</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -94,14 +94,14 @@
             box-shadow: 0 0 15px var(--neon-pink), inset 0 0 10px rgba(255, 0, 255, 0.2); text-shadow: 0 0 5px #fff;
         }
 
-        .search-container { display: flex; flex-grow: 1; max-width: 380px; gap: 8px; align-items: center; }
+        .search-container { display: flex; flex-grow: 1; max-width: 440px; gap: 8px; align-items: center; }
 
         #searchBar {
             width: 100%; background: #000; border: 2px solid var(--neon-cyan); color: var(--neon-cyan); padding: 8px 12px;
             font-size: 1.3rem; font-family: 'VT323', monospace; outline: none; box-shadow: 0 0 10px var(--neon-cyan); text-transform: uppercase; box-sizing: border-box;
         }
 
-        .random-btn, .dojo-btn, .print-btn {
+        .random-btn, .dojo-btn, .print-btn, .aisle-toggle-btn {
             background: transparent; border: 2px solid var(--neon-pink); color: var(--neon-pink); padding: 4px 10px;
             font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 0 10px rgba(255, 0, 255, 0.2); transition: all 0.2s ease;
             display: flex; align-items: center; justify-content: center; height: 38px; box-sizing: border-box; flex-shrink: 0;
@@ -110,9 +110,28 @@
         .dojo-btn { border-color: var(--neon-yellow); color: var(--neon-yellow); box-shadow: 0 0 10px rgba(255, 230, 0, 0.2); }
         .print-btn { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
 
+        .aisle-toggle-btn {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            padding: 0 11px;
+            white-space: nowrap;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .aisle-toggle-btn.active {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 18px var(--neon-cyan);
+        }
+
         .random-btn:hover { background: var(--neon-pink); box-shadow: 0 0 20px var(--neon-pink); filter: drop-shadow(0 0 4px #fff); }
         .dojo-btn:hover { background: var(--neon-yellow); color: #000; box-shadow: 0 0 20px var(--neon-yellow); }
         .print-btn:hover { background: var(--neon-cyan); box-shadow: 0 0 20px var(--neon-cyan); }
+        .aisle-toggle-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 18px var(--neon-cyan); }
 
         .genre-console { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 4px; }
 
@@ -170,6 +189,270 @@
             position: absolute; top: 15px; left: 15px; font-family: 'Orbitron', sans-serif; font-size: 0.58rem; padding: 4px 7px;
             background: var(--neon-yellow); color: #000; font-weight: 900; z-index: 10; box-shadow: 2px 2px 0px #000;
             letter-spacing: 0.5px;
+        }
+
+        /* =========================================================
+           SPATIAL / 3D VIDEO STORE AISLE STAGE
+           ========================================================= */
+        #aisleStage {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 1440px;
+            height: calc(100vh - 180px);
+            min-height: 540px;
+            max-height: 760px;
+            margin: 18px auto 0 auto;
+            overflow: hidden;
+            perspective: 1200px;
+            user-select: none;
+            touch-action: pan-y;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            border-bottom: 2px solid var(--neon-pink);
+            background:
+                radial-gradient(ellipse at 50% 42%, rgba(157, 0, 255, 0.16) 0%, transparent 62%),
+                linear-gradient(180deg, rgba(5, 5, 12, 0.9) 0%, rgba(10, 5, 22, 0.85) 68%, rgba(0, 243, 255, 0.08) 100%);
+        }
+
+        .aisle-neon-sign {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-pink);
+            border: 1px solid rgba(255, 230, 0, 0.45);
+            background: rgba(0, 0, 0, 0.78);
+            padding: 5px 18px;
+            z-index: 50;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .aisle-shelf-track {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .aisle-floor-beam {
+            position: absolute;
+            bottom: 86px;
+            left: 5%;
+            right: 5%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-pink), var(--neon-cyan), transparent);
+            box-shadow: 0 0 22px var(--neon-cyan), 0 0 36px var(--neon-pink);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .aisle-tape-3d {
+            position: absolute;
+            width: 225px;
+            height: 338px;
+            transform-style: preserve-3d;
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, filter 0.32s ease;
+            cursor: pointer;
+            will-change: transform, opacity;
+        }
+
+        .aisle-tape-front {
+            position: absolute;
+            inset: 0;
+            background: #07070c;
+            border: 2px solid #2c2c3a;
+            padding: 7px;
+            box-sizing: border-box;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.88);
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .aisle-tape-3d.is-center .aisle-tape-front {
+            border: 3px solid var(--neon-cyan);
+            box-shadow:
+                0 0 35px rgba(0, 243, 255, 0.65),
+                0 0 65px rgba(255, 0, 255, 0.35),
+                0 22px 45px rgba(0, 0, 0, 0.95);
+        }
+
+        .aisle-tape-3d:not(.is-center):hover .aisle-tape-front {
+            border-color: var(--neon-pink);
+        }
+
+        .aisle-tape-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* 3D Physical Tape Spine on Left Edge */
+        .aisle-tape-spine {
+            position: absolute;
+            top: 0;
+            left: -34px;
+            width: 34px;
+            height: 100%;
+            background: linear-gradient(180deg, #161622 0%, #090910 50%, #161622 100%);
+            border: 2px solid #2b2b3d;
+            border-right: none;
+            box-sizing: border-box;
+            transform-origin: right center;
+            transform: rotateY(-88deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 2px;
+            overflow: hidden;
+        }
+
+        .aisle-tape-3d.is-center .aisle-tape-spine {
+            border-color: var(--neon-pink);
+            box-shadow: inset 0 0 10px rgba(255, 0, 255, 0.35);
+        }
+
+        .spine-fmt-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.52rem;
+            font-weight: 900;
+            color: #fff;
+            background: var(--neon-pink);
+            padding: 2px 3px;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .spine-title-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            max-height: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .spine-vhs-stripes {
+            width: 100%;
+            height: 14px;
+            background: repeating-linear-gradient(
+                0deg,
+                var(--neon-pink),
+                var(--neon-pink) 2px,
+                var(--neon-yellow) 2px,
+                var(--neon-yellow) 4px,
+                var(--neon-cyan) 4px,
+                var(--neon-cyan) 6px
+            );
+        }
+
+        .aisle-nav-arrow {
+            position: absolute;
+            top: 46%;
+            transform: translateY(-50%);
+            z-index: 60;
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            width: 48px;
+            height: 68px;
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(0, 243, 255, 0.35);
+            transition: 0.15s;
+        }
+
+        .aisle-nav-arrow:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 24px var(--neon-cyan);
+        }
+
+        .aisle-nav-arrow.prev { left: 18px; }
+        .aisle-nav-arrow.next { right: 18px; }
+
+        .aisle-hud-dock {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            width: 92%;
+            max-width: 720px;
+            background: rgba(5, 5, 12, 0.94);
+            border: 2px solid var(--neon-pink);
+            box-shadow: 0 0 24px rgba(255, 0, 255, 0.4);
+            padding: 10px 18px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .aisle-hud-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .aisle-hud-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-pink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+        }
+
+        .aisle-hud-sub {
+            font-size: 1.05rem;
+            color: var(--neon-cyan);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .aisle-pull-btn {
+            background: var(--neon-cyan);
+            color: #000;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 900;
+            padding: 10px 16px;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 0 14px var(--neon-cyan);
+            transition: 0.15s;
+            flex-shrink: 0;
+        }
+
+        .aisle-pull-btn:hover {
+            background: var(--neon-pink);
+            color: #fff;
+            box-shadow: 0 0 18px var(--neon-pink);
         }
 
         .bootleg-case {
@@ -614,15 +897,20 @@
             .journal-block { font-size: 0.95rem; padding: 10px; }
             .status-counter-panel { font-size: 1.1rem; width: 95%; flex-wrap: wrap; justify-content: center; gap: 2px; height: auto; }
             .stat-btn { font-size: 1.1rem; padding: 4px 6px; }
-            .search-container { flex-direction: row; width: 95%; gap: 6px; }
-            #searchBar { flex: 1; }
-            .random-btn, .dojo-btn, .print-btn { flex: none; width: 44px; padding: 0; }
+            .search-container { flex-direction: row; flex-wrap: wrap; width: 95%; gap: 6px; }
+            #searchBar { flex: 1 1 100%; }
+            .random-btn, .dojo-btn, .print-btn { flex: 1; padding: 0; }
+            .aisle-toggle-btn { flex: 2; }
             h1 { font-size: 1.5rem; }
             .cabinet-header { flex-direction: column; align-items: flex-start; gap: 4px; }
             .move-btn { font-size: 0.78rem; padding: 12px 4px; }
             .stage-canvas-frame { aspect-ratio: auto; min-height: 360px; }
             .dojo-end-screen { flex-direction: column; overflow-y: auto; }
             .end-photo-frame { flex: 0 0 140px; width: 100%; }
+            #aisleStage { height: 500px; min-height: 460px; }
+            .aisle-tape-3d { width: 175px; height: 262px; }
+            .aisle-hud-dock { flex-direction: column; align-items: stretch; text-align: center; gap: 8px; padding: 10px; }
+            .aisle-nav-arrow { width: 38px; height: 54px; font-size: 1rem; }
         }
     </style>
 </head>
@@ -644,6 +932,7 @@
                 <button class="random-btn" id="headerRandBtn" onclick="triggerVhsRandomizer()" title="AUTO LOAD RANDOM FILM">📼</button>
                 <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT AS SEAGAL IN 5-BAG DOJO">🥋</button>
                 <button class="print-btn" id="headerPrintBtn" onclick="generateReceiptManifest()" title="PRINT CURRENT INVENTORY TICKET">🎟️</button>
+                <button class="aisle-toggle-btn" id="headerAisleBtn" onclick="toggleVaultViewMode()" title="SWITCH BETWEEN FLAT GRID & 3D VIDEO STORE AISLE">[ 3D AISLE ]</button>
             </div>
             
             <div class="status-counter-panel" id="counterPanel" style="display:none;">
@@ -684,7 +973,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.1</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.2</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -811,6 +1100,22 @@
     <div id="debugMessage">INITIATING BOOT SEQUENCE...</div>
     <div class="movie-grid" id="movieGrid"></div>
 
+    <!-- SPATIAL / 3D VIDEO STORE AISLE VIEW -->
+    <div id="aisleStage">
+        <div class="aisle-neon-sign" id="aisleShelfSign">AISLE 01 // SCROLL OR USE ← → ARROWS TO FLIP RACK</div>
+        <button class="aisle-nav-arrow prev" onclick="stepAisle(-1)" title="PREVIOUS TAPE">&#9664;</button>
+        <button class="aisle-nav-arrow next" onclick="stepAisle(1)" title="NEXT TAPE">&#9654;</button>
+        <div class="aisle-shelf-track" id="aisleShelfTrack"></div>
+        <div class="aisle-floor-beam"></div>
+        <div class="aisle-hud-dock" id="aisleHudDock">
+            <div class="aisle-hud-meta">
+                <div class="aisle-hud-title" id="aisleHudTitle">NO CASSETTES IN AISLE</div>
+                <div class="aisle-hud-sub" id="aisleHudSub">ADJUST FILTERS TO STOCK SHELF</div>
+            </div>
+            <button class="aisle-pull-btn" id="aislePullBtn" onclick="openCenteredAisleTape()">[ PULL TAPE &amp; INSPECT ]</button>
+        </div>
+    </div>
+
     <div id="modalOverlay">
         <div class="dossier-window" id="dossierWindow">
             <span class="close-btn" onclick="closeModal()">[X]</span>
@@ -859,6 +1164,11 @@
         };
 
         let currentSourceMode = 'VAULT';
+        let vaultViewMode = 'GRID'; // 'GRID' or 'AISLE'
+        let aisleIndex = 0;
+        let aisleWheelLock = 0;
+        let aisleTouchStartX = null;
+
         let movies = [];
         let podcasts = [];
         let currentGenre = 'ALL';
@@ -978,7 +1288,6 @@
 
             let rawPlot = await fetchWikiPlotSection(pageTitle);
 
-            // Fallback to lead summary only if the article has no Plot section
             if (!rawPlot) {
                 try {
                     const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(pageTitle.replace(/\s+/g, '_'))}`);
@@ -1306,6 +1615,16 @@
             }
         }
 
+        function toggleVaultViewMode() {
+            if (currentSourceMode !== 'VAULT') return;
+            vaultViewMode = vaultViewMode === 'GRID' ? 'AISLE' : 'GRID';
+            const btn = document.getElementById('headerAisleBtn');
+            btn.innerText = vaultViewMode === 'AISLE' ? '[ GRID VIEW ]' : '[ 3D AISLE ]';
+            btn.classList.toggle('active', vaultViewMode === 'AISLE');
+            playVcrThump();
+            renderGrid();
+        }
+
         function switchSource(source) {
             currentSourceMode = source;
             const glitchOverlay = document.getElementById('vhsGlitchOverlay');
@@ -1330,6 +1649,7 @@
                     document.getElementById('headerRandBtn').style.display = 'flex';
                     document.getElementById('headerDojoBtn').style.display = 'flex';
                     document.getElementById('headerPrintBtn').style.display = 'flex';
+                    document.getElementById('headerAisleBtn').style.display = 'flex';
                     const genres = ['ALL', ...new Set(movies.map(m => m.genre.split(',')[0].trim().toUpperCase()))];
                     renderGenres(genres.sort());
                 } else {
@@ -1340,6 +1660,9 @@
                     document.getElementById('headerRandBtn').style.display = 'none';
                     document.getElementById('headerDojoBtn').style.display = 'none';
                     document.getElementById('headerPrintBtn').style.display = 'none';
+                    document.getElementById('headerAisleBtn').style.display = 'none';
+                    document.getElementById('aisleStage').style.display = 'none';
+                    document.getElementById('movieGrid').style.display = 'grid';
                 }
                 
                 document.getElementById('searchBar').value = "";
@@ -1400,9 +1723,139 @@
             document.getElementById('statWatched').innerText = watchedCount;
         }
 
+        /* =========================================================
+           SPATIAL / 3D VIDEO STORE AISLE RENDER & NAVIGATION
+           ========================================================= */
+        function render3DAisle() {
+            const track = document.getElementById('aisleShelfTrack');
+            const hudTitle = document.getElementById('aisleHudTitle');
+            const hudSub = document.getElementById('aisleHudSub');
+            const shelfSign = document.getElementById('aisleShelfSign');
+            const pullBtn = document.getElementById('aislePullBtn');
+
+            if (!activePool || activePool.length === 0) {
+                track.innerHTML = '';
+                hudTitle.innerText = 'NO CASSETTES IN THIS AISLE';
+                hudSub.innerText = 'CLEAR SEARCH OR SWITCH GENRE / FORMAT FILTER';
+                shelfSign.innerText = 'AISLE EMPTY // 000 TAPES';
+                pullBtn.style.display = 'none';
+                resetSpillColor();
+                return;
+            }
+
+            pullBtn.style.display = 'block';
+            if (aisleIndex >= activePool.length) aisleIndex = activePool.length - 1;
+            if (aisleIndex < 0) aisleIndex = 0;
+
+            const centerMovie = activePool[aisleIndex];
+            applyGenreSpill(centerMovie.genre);
+            preloadTransitionGif(centerMovie.transitionGif);
+
+            shelfSign.innerText = `AISLE ${currentGenre} // TAPE ${String(aisleIndex + 1).padStart(2, '0')} OF ${String(activePool.length).padStart(2, '0')}`;
+            hudTitle.innerText = `${centerMovie.title} (${centerMovie.year || 'VAULT'})`;
+            hudSub.innerText = `${centerMovie.format} // ${centerMovie.genre} // DIR: ${centerMovie.director}`;
+
+            const visibleRange = 6;
+            const startIdx = Math.max(0, aisleIndex - visibleRange);
+            const endIdx = Math.min(activePool.length - 1, aisleIndex + visibleRange);
+            const isMobile = window.innerWidth <= 768;
+            const spacingX = isMobile ? 115 : 165;
+
+            let html = '';
+            for (let i = startIdx; i <= endIdx; i++) {
+                const m = activePool[i];
+                const offset = i - aisleIndex;
+                const absOff = Math.abs(offset);
+                const isCenter = offset === 0;
+
+                const translateX = offset * spacingX;
+                const translateZ = isCenter ? 130 : -absOff * 85;
+                const rotateY = isCenter ? 0 : (offset < 0 ? 48 : -48);
+                const translateY = isCenter ? -28 : -10 + absOff * 4;
+                const zIndex = 40 - absOff;
+                const opacity = Math.max(0.22, 1 - absOff * 0.13);
+                const brightness = isCenter ? 1.05 : Math.max(0.45, 0.85 - absOff * 0.08);
+                const watched = isMovieWatched(m);
+
+                html += `
+                    <div class="aisle-tape-3d ${isCenter ? 'is-center' : ''}"
+                         style="transform: translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg); z-index: ${zIndex}; opacity: ${opacity}; filter: brightness(${brightness});"
+                         onclick="handleAisleTapeClick(${i})">
+                        <div class="aisle-tape-spine">
+                            <div class="spine-fmt-tag">${m.format}</div>
+                            <div class="spine-title-vertical">${m.title}</div>
+                            <div class="spine-vhs-stripes"></div>
+                        </div>
+                        <div class="aisle-tape-front">
+                            ${!watched ? '<div class="unseen-badge">NEW RELEASE</div>' : ''}
+                            <img src="${m.poster}" alt="${m.title}" onerror="this.src='https://via.placeholder.com/200x300?text=DATA_ERROR'">
+                            <div class="format-badge">${m.format}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            track.innerHTML = html;
+        }
+
+        function handleAisleTapeClick(idx) {
+            if (idx === aisleIndex) {
+                openCenteredAisleTape();
+            } else {
+                aisleIndex = idx;
+                playTactileClick();
+                render3DAisle();
+            }
+        }
+
+        function stepAisle(delta) {
+            if (!activePool || activePool.length === 0) return;
+            const next = Math.max(0, Math.min(activePool.length - 1, aisleIndex + delta));
+            if (next !== aisleIndex) {
+                aisleIndex = next;
+                playTactileClick();
+                render3DAisle();
+            }
+        }
+
+        function openCenteredAisleTape() {
+            if (!activePool || activePool.length === 0) return;
+            const movie = activePool[aisleIndex];
+            if (movie) openModal(movie);
+        }
+
+        // Wheel & Touch Gestures for 3D Aisle
+        const aisleStageEl = document.getElementById('aisleStage');
+        aisleStageEl.addEventListener('wheel', (e) => {
+            if (vaultViewMode !== 'AISLE' || currentSourceMode !== 'VAULT') return;
+            e.preventDefault();
+            const now = Date.now();
+            if (now - aisleWheelLock < 85) return;
+            aisleWheelLock = now;
+            const dominantDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+            if (dominantDelta > 8) stepAisle(1);
+            else if (dominantDelta < -8) stepAisle(-1);
+        }, { passive: false });
+
+        aisleStageEl.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length > 0) {
+                aisleTouchStartX = e.touches[0].clientX;
+            }
+        }, { passive: true });
+
+        aisleStageEl.addEventListener('touchend', (e) => {
+            if (aisleTouchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+            const diffX = e.changedTouches[0].clientX - aisleTouchStartX;
+            aisleTouchStartX = null;
+            if (Math.abs(diffX) > 35) {
+                stepAisle(diffX < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
         function renderGrid() {
             const search = document.getElementById('searchBar').value.toLowerCase();
             const grid = document.getElementById('movieGrid');
+            const aisleStage = document.getElementById('aisleStage');
             
             if (currentSourceMode === 'VAULT') {
                 const baseFiltered = movies.filter(m => {
@@ -1430,6 +1883,16 @@
                     return true;
                 });
 
+                if (vaultViewMode === 'AISLE') {
+                    grid.style.display = 'none';
+                    aisleStage.style.display = 'block';
+                    render3DAisle();
+                    return;
+                } else {
+                    aisleStage.style.display = 'none';
+                    grid.style.display = 'grid';
+                }
+
                 grid.innerHTML = activePool.map(m => {
                     const watched = isMovieWatched(m);
                     const safeGifUrl = (m.transitionGif || '').replace(/'/g, "\\'");
@@ -1445,6 +1908,8 @@
                     `;
                 }).join('');
             } else {
+                aisleStage.style.display = 'none';
+                grid.style.display = 'grid';
                 activePool = podcasts.filter(p => p.title.toLowerCase().includes(search) || p.description.toLowerCase().includes(search));
                 
                 grid.innerHTML = activePool.map(p => {
@@ -1691,6 +2156,10 @@
             setTimeout(() => {
                 const randomChoiceIndex = Math.floor(Math.random() * activePool.length);
                 const chosenTape = activePool[randomChoiceIndex];
+                if (vaultViewMode === 'AISLE') {
+                    aisleIndex = randomChoiceIndex;
+                    render3DAisle();
+                }
                 glitchOverlay.style.display = 'none';
                 document.body.classList.remove('vcr-shake');
                 openModal(chosenTape);
@@ -2913,6 +3382,7 @@
         }
 
         document.getElementById('searchBar').oninput = () => {
+            aisleIndex = 0;
             renderGrid();
         };
 
@@ -2923,11 +3393,31 @@
         }
 
         window.addEventListener('keydown', (e) => {
+            const anyOverlayOpen =
+                document.getElementById('gifTransitionOverlay').style.display === 'flex' ||
+                document.getElementById('dojoOverlay').style.display === 'flex' ||
+                document.getElementById('modalOverlay').style.display === 'flex' ||
+                document.getElementById('receiptOverlay').style.display === 'flex';
+
             if (e.key === 'Escape') {
                 if (document.getElementById('gifTransitionOverlay').style.display === 'flex') skipGifTransition();
                 else if (document.getElementById('dojoOverlay').style.display === 'flex') closeDojoModal();
                 else if (document.getElementById('modalOverlay').style.display === 'flex') closeModal();
                 else if (document.getElementById('receiptOverlay').style.display === 'flex') closeReceiptManifest();
+                return;
+            }
+
+            if (!anyOverlayOpen && vaultViewMode === 'AISLE' && currentSourceMode === 'VAULT' && document.activeElement !== document.getElementById('searchBar')) {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    stepAisle(1);
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    stepAisle(-1);
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    openCenteredAisleTape();
+                }
             }
         });
         
