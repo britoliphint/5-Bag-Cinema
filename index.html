@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.5</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.1</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,11 +29,11 @@
            WITCHING HOUR / CURSED TAPE MODE (12:00 AM - 3:00 AM)
            ========================================================= */
         body.witching-hour {
-            --neon-pink: #ff1e42;
-            --neon-cyan: #ff3b3b;
-            --neon-purple: #7a0019;
-            --neon-yellow: #ffae00;
-            --grid-line: rgba(255, 30, 66, 0.14);
+            --neon-pink: #ff2a4b;
+            --neon-cyan: #ff5c77;
+            --neon-purple: #b81d3a;
+            --neon-yellow: #ffbe0b;
+            --grid-line: rgba(255, 42, 75, 0.14);
             --spill-color: rgba(255, 0, 40, 0.24);
             animation: cursedAmbientFlicker 7s infinite;
         }
@@ -156,8 +156,8 @@
         }
 
         body.witching-hour .vcr-clock-bezel {
-            border-color: #ff1e42;
-            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 30, 66, 0.45);
+            border-color: #ff2a4b;
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 42, 75, 0.45);
         }
 
         .vcr-led-digits {
@@ -311,6 +311,27 @@
         .dojo-btn { border-color: var(--neon-yellow); color: var(--neon-yellow); box-shadow: 0 0 10px rgba(255, 230, 0, 0.2); }
         .print-btn { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
 
+        .filter-drawer-btn {
+            display: none;
+            background: transparent;
+            border: 2px solid var(--neon-purple);
+            color: var(--neon-purple);
+            padding: 4px 10px;
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            height: 38px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+        }
+        .filter-drawer-btn.active {
+            background: var(--neon-purple);
+            color: #fff;
+            box-shadow: 0 0 14px var(--neon-purple);
+        }
+
         .random-btn:hover { background: var(--neon-pink); box-shadow: 0 0 20px var(--neon-pink); filter: drop-shadow(0 0 4px #fff); }
         .dojo-btn:hover { background: var(--neon-yellow); color: #000; box-shadow: 0 0 20px var(--neon-yellow); }
         .print-btn:hover { background: var(--neon-cyan); box-shadow: 0 0 20px var(--neon-cyan); }
@@ -354,10 +375,10 @@
         .witching-banner {
             display: none;
             max-width: 1320px;
-            margin: 22px auto -16px auto;
+            margin: 14px auto -12px auto;
             padding: 8px 16px;
-            border: 1px solid #ff1e42;
-            border-left: 5px solid #ff1e42;
+            border: 1px solid #ff2a4b;
+            border-left: 5px solid #ff2a4b;
             background: rgba(255, 18, 48, 0.1);
             color: #ff99a8;
             font-family: 'Orbitron', sans-serif;
@@ -824,8 +845,57 @@
 
         @media (max-width: 768px) {
             body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
-            header { padding: calc(15px + env(safe-area-inset-top)) 10px 15px 10px; }
-            .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 15px; }
+            header {
+                position: relative;
+                padding: calc(10px + env(safe-area-inset-top)) 10px 10px 10px;
+                gap: 6px;
+            }
+            h1 { font-size: 1.3rem; letter-spacing: 2px; }
+            .header-left-block { gap: 6px; width: 100%; justify-content: center; }
+            .vcr-clock-bezel { padding: 2px 6px; gap: 5px; }
+            .vcr-led-digits { font-size: 1.2rem; min-width: 58px; }
+            .vcr-tracking-deck { padding: 3px 6px; gap: 4px; }
+            #vhsTrackingSlider { width: 48px; }
+
+            .tuner-deck { width: 96%; justify-content: center; }
+            .tune-channel { flex: 1; padding: 5px 6px; font-size: 0.7rem; }
+
+            /* Single compact row: Search input + 4 icon buttons */
+            .search-container { flex-direction: row; flex-wrap: nowrap; width: 96%; gap: 5px; }
+            #searchBar { flex: 1 1 auto; min-width: 0; padding: 5px 8px; font-size: 1.15rem; height: 34px; }
+            .random-btn, .dojo-btn, .print-btn, .filter-drawer-btn {
+                flex: 0 0 34px;
+                height: 34px;
+                padding: 0;
+                font-size: 1.05rem;
+            }
+            .filter-drawer-btn { display: flex; }
+
+            /* Collapsed by default on mobile; expands cleanly when tapping ⚙️ */
+            .status-counter-panel,
+            .genre-console {
+                display: none !important;
+            }
+            header.filters-open .status-counter-panel {
+                display: flex !important;
+                font-size: 1rem;
+                width: 96%;
+                justify-content: space-around;
+                height: 32px;
+                padding: 1px;
+            }
+            header.filters-open .genre-console {
+                display: flex !important;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 96%;
+                gap: 5px;
+                margin-top: 2px;
+            }
+            .stat-btn { font-size: 1rem; padding: 2px 5px; }
+            .genre-btn { font-size: 0.95rem; padding: 2px 9px; }
+
+            .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 12px; }
             .dossier-window { flex-direction: column; max-height: 85vh; width: 100%; overflow-y: hidden; flex-wrap: nowrap; }
             .dossier-poster { display: none !important; }
             .video-tv-frame { border-right: none; border-bottom: 3px solid var(--neon-cyan); flex: 0 0 auto; width: 100%; padding: 10px; }
@@ -834,12 +904,6 @@
             .dossier-title { font-size: 1.4rem; padding-right: 40px; }
             .data-point { font-size: 1.05rem; margin-bottom: 6px; }
             .journal-block { font-size: 0.95rem; padding: 10px; }
-            .status-counter-panel { font-size: 1.1rem; width: 95%; flex-wrap: wrap; justify-content: center; gap: 2px; height: auto; }
-            .stat-btn { font-size: 1.1rem; padding: 4px 6px; }
-            .search-container { flex-direction: row; flex-wrap: wrap; width: 95%; gap: 6px; }
-            #searchBar { flex: 1 1 100%; }
-            .random-btn, .dojo-btn, .print-btn { flex: 1; padding: 0; }
-            h1 { font-size: 1.5rem; }
             .cabinet-header { flex-direction: column; align-items: flex-start; gap: 4px; }
             .move-btn { font-size: 0.78rem; padding: 12px 4px; }
             .stage-canvas-frame { aspect-ratio: auto; min-height: 360px; }
@@ -878,6 +942,7 @@
                 <button class="random-btn" id="headerRandBtn" onclick="triggerVhsRandomizer()" title="AUTO LOAD RANDOM FILM">📼</button>
                 <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT AS SEAGAL IN 5-BAG DOJO">🥋</button>
                 <button class="print-btn" id="headerPrintBtn" onclick="generateReceiptManifest()" title="PRINT CURRENT INVENTORY TICKET">🎟️</button>
+                <button class="filter-drawer-btn" id="mobileFilterToggle" onclick="toggleMobileFilters()" title="TOGGLE FILTERS">⚙️</button>
             </div>
             
             <div class="status-counter-panel" id="counterPanel" style="display:none;">
@@ -1110,7 +1175,7 @@
         /* =========================================================
            WEBGL2 CRT PHOSPHOR & INTERACTIVE VHS TRACKING SHADER
            ========================================================= */
-        let trackingValue = 0.12; // 0.0 to 1.0 (default 12/100)
+        let trackingValue = 0.12;
         let tapeHissNode = null;
         let tapeHissGain = null;
 
@@ -1211,13 +1276,11 @@
                 void main() {
                     vec2 uv = v_uv;
 
-                    // Subtle CRT barrel curvature vignette
                     vec2 centered = uv * 2.0 - 1.0;
                     vec2 offset = centered.yx / vec2(5.5, 4.2);
                     vec2 curved = centered + centered * offset * offset;
                     vec2 crtUv = curved * 0.5 + 0.5;
 
-                    // Outer bezel shadow mask
                     float borderMask = 1.0;
                     if (crtUv.x < 0.0 || crtUv.x > 1.0 || crtUv.y < 0.0 || crtUv.y > 1.0) {
                         fragColor = vec4(0.0, 0.0, 0.0, 0.88);
@@ -1228,12 +1291,10 @@
 
                     float effectiveTracking = max(u_tracking, u_haunted * 0.24);
 
-                    // Horizontal scanline grille
                     float scanY = crtUv.y * u_res.y * 0.65;
                     float scanline = 0.5 + 0.5 * sin(scanY * 3.14159);
                     float scanAlpha = (1.0 - scanline) * (0.14 + effectiveTracking * 0.14);
 
-                    // RGB Aperture Grille phosphor triads
                     float px = gl_FragCoord.x;
                     float sub = mod(floor(px), 3.0);
                     vec3 phosphor = vec3(
@@ -1242,11 +1303,9 @@
                         sub == 2.0 ? 1.0 : 0.15
                     );
 
-                    // Rolling analog hum bar
                     float rollY = fract(crtUv.y + u_time * (0.07 + effectiveTracking * 0.35));
                     float humBar = smoothstep(0.0, 0.08, rollY) * smoothstep(0.22, 0.08, rollY);
 
-                    // VHS tracking tear band + snow static
                     float bandPos = fract(u_time * (0.18 + effectiveTracking * 0.85));
                     float bandDist = abs(crtUv.y - bandPos);
                     float tearBand = smoothstep(0.045 + effectiveTracking * 0.09, 0.0, bandDist) * effectiveTracking;
@@ -1254,16 +1313,12 @@
                     float grain = hash(vec2(floor(gl_FragCoord.x * 0.5), floor(gl_FragCoord.y * 0.5)) + u_time * 60.0);
                     float snow = step(0.92 - effectiveTracking * 0.25, grain) * (tearBand * 0.65 + effectiveTracking * 0.14);
 
-                    // Chroma edge tint along tear band
                     vec3 chromaCol = mix(vec3(0.0, 0.95, 1.0), vec3(1.0, 0.0, 0.65), sin(crtUv.x * 18.0 + u_time * 9.0) * 0.5 + 0.5);
                     if (u_haunted > 0.5) {
                         chromaCol = mix(chromaCol, vec3(1.0, 0.12, 0.25), 0.7);
                     }
 
-                    // Subtle glass reflection from cursor
                     float glassGlow = smoothstep(0.45, 0.0, distance(crtUv, u_mouse)) * 0.045;
-
-                    // Radial CRT glass corner falloff
                     float vig = smoothstep(1.38, 0.45, length(centered));
 
                     vec3 finalRgb = phosphor * (humBar * 0.08 + glassGlow) + chromaCol * (tearBand * 0.32) + vec3(snow);
@@ -1364,7 +1419,7 @@
 
         function isRealWitchingHour() {
             const hr = new Date().getHours();
-            return hr >= 0 && hr < 3; // 12:00 AM - 2:59 AM
+            return hr >= 0 && hr < 3;
         }
 
         function updateVcrClock() {
@@ -1598,6 +1653,14 @@
             openModal(movieObj, true);
         }
 
+        function toggleMobileFilters() {
+            const headerEl = document.getElementById('mainHeader');
+            const btn = document.getElementById('mobileFilterToggle');
+            const isOpen = headerEl.classList.toggle('filters-open');
+            btn.classList.toggle('active', isOpen);
+            playTactileClick();
+        }
+
         window.addEventListener('mousemove', (e) => {
             mouseNorm.x = e.clientX / window.innerWidth;
             mouseNorm.y = e.clientY / window.innerHeight;
@@ -1609,13 +1672,7 @@
         const mainHeaderElement = document.getElementById('mainHeader');
         
         window.addEventListener('scroll', () => {
-            if (window.innerWidth <= 768) {
-                if (window.scrollY > lastScrollY && window.scrollY > 100) {
-                    mainHeaderElement.classList.add('header-hidden');
-                } else {
-                    mainHeaderElement.classList.remove('header-hidden');
-                }
-            } else {
+            if (window.innerWidth > 768) {
                 mainHeaderElement.classList.remove('header-hidden');
             }
             lastScrollY = window.scrollY;
@@ -1887,6 +1944,7 @@
                     document.getElementById('headerRandBtn').style.display = 'flex';
                     document.getElementById('headerDojoBtn').style.display = 'flex';
                     document.getElementById('headerPrintBtn').style.display = 'flex';
+                    document.getElementById('mobileFilterToggle').style.display = '';
                     const genres = ['ALL', ...new Set(movies.map(m => m.genre.split(',')[0].trim().toUpperCase()))];
                     renderGenres(genres.sort());
                 } else {
@@ -1897,6 +1955,7 @@
                     document.getElementById('headerRandBtn').style.display = 'none';
                     document.getElementById('headerDojoBtn').style.display = 'none';
                     document.getElementById('headerPrintBtn').style.display = 'none';
+                    document.getElementById('mobileFilterToggle').style.display = 'none';
                 }
                 
                 document.getElementById('searchBar').value = "";
