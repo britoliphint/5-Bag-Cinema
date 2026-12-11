@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.3</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.4</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -16,6 +16,7 @@
             --bg-black: #050505;
             --grid-line: rgba(0, 243, 255, 0.1);
             --spill-color: rgba(157, 0, 255, 0.15); 
+            --chroma-shift: 0px;
         }
 
         /* =========================================================
@@ -63,7 +64,8 @@
             transition: background 0.5s cubic-bezier(0.1, 0.8, 0.2, 1);
         }
 
-        body::before {
+        /* Fallback CSS CRT Overlay (hidden automatically once WebGL2 boots) */
+        body.css-crt-fallback::before {
             content: " ";
             display: block;
             position: fixed;
@@ -75,7 +77,32 @@
             z-index: 99999;
             background-size: 100% 4px, 3px 100%, 100% 100%, 100% 100%;
             pointer-events: none;
-            transition: background 0.05s ease;
+        }
+
+        /* =========================================================
+           WEBGL2 CRT PHOSPHOR & VHS TRACKING OVERLAY
+           ========================================================= */
+        #crtShaderCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 99999;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* Chroma aberration boost when tracking dial is cranked */
+        body.high-tracking h1,
+        body.high-tracking .dossier-title {
+            text-shadow: calc(var(--chroma-shift) * -1) 0 0 rgba(255, 0, 80, 0.85),
+                         var(--chroma-shift) 0 0 rgba(0, 243, 255, 0.85),
+                         0 0 12px var(--neon-pink);
+        }
+
+        body.high-tracking .tape-case img,
+        body.high-tracking .bootleg-img {
+            filter: contrast(1.2) saturate(1.25) drop-shadow(calc(var(--chroma-shift) * -0.7) 0 0 rgba(255, 0, 90, 0.55)) drop-shadow(calc(var(--chroma-shift) * 0.7) 0 0 rgba(0, 243, 255, 0.55));
         }
 
         header {
@@ -93,7 +120,7 @@
         }
 
         header.header-hidden { transform: translateY(-100%); }
-        .header-left-block { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .header-left-block { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
         h1 {
             font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 2rem; letter-spacing: 4px; margin: 0;
@@ -170,7 +197,85 @@
             border-left-color: #5c1622;
         }
 
-        .header-right-block { display: flex; align-items: center; gap: 14px; flex-grow: 1; justify-content: flex-end; max-width: 75%; flex-wrap: wrap; }
+        /* =========================================================
+           INTERACTIVE VHS TRACKING DECK
+           ========================================================= */
+        .vcr-tracking-deck {
+            background: #07070c;
+            border: 2px solid #262238;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 243, 255, 0.14);
+            padding: 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 2px;
+            user-select: none;
+        }
+
+        .vcr-tracking-deck:hover {
+            border-color: var(--neon-cyan);
+        }
+
+        .trk-label-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--neon-cyan);
+            cursor: pointer;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .trk-label-btn:hover {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 6px var(--neon-yellow);
+        }
+
+        #vhsTrackingSlider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 74px;
+            height: 5px;
+            background: #1a1829;
+            border: 1px solid var(--neon-purple);
+            outline: none;
+            cursor: pointer;
+        }
+
+        #vhsTrackingSlider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 11px;
+            height: 16px;
+            background: var(--neon-pink);
+            border: 1px solid #fff;
+            box-shadow: 0 0 8px var(--neon-pink);
+            cursor: pointer;
+        }
+
+        #vhsTrackingSlider::-moz-range-thumb {
+            width: 11px;
+            height: 16px;
+            background: var(--neon-pink);
+            border: 1px solid #fff;
+            box-shadow: 0 0 8px var(--neon-pink);
+            cursor: pointer;
+            border-radius: 0;
+        }
+
+        .trk-readout {
+            font-family: 'VT323', monospace;
+            font-size: 1.15rem;
+            color: var(--neon-yellow);
+            min-width: 24px;
+            text-align: right;
+        }
+
+        .header-right-block { display: flex; align-items: center; gap: 14px; flex-grow: 1; justify-content: flex-end; max-width: 72%; flex-wrap: wrap; }
         .tuner-deck { display: flex; gap: 8px; flex-shrink: 0; }
 
         .tune-channel {
@@ -739,12 +844,20 @@
 </head>
 <body>
 
+    <!-- HARDWARE-ACCELERATED WEBGL2 CRT & VHS TRACKING OVERLAY -->
+    <canvas id="crtShaderCanvas"></canvas>
+
     <header id="mainHeader">
         <div class="header-left-block">
             <h1>5_BAG_VAULT</h1>
             <div class="vcr-clock-bezel" id="vcrClockBezel" onclick="cycleVcrClockMode()" title="CLICK TO SET VCR CLOCK OR TEST WITCHING HOUR">
                 <div class="vcr-led-digits vcr-blink" id="vcrLedDigits">12:00</div>
                 <div class="vcr-clock-tag" id="vcrClockTag">AM<br>SET CLK</div>
+            </div>
+            <div class="vcr-tracking-deck" title="DRAG TO ADJUST ANALOG VHS TRACKING // CLICK TRK TO AUTO-CALIBRATE">
+                <button class="trk-label-btn" onclick="resetVhsTracking()" title="AUTO-FIX TRACKING">TRK</button>
+                <input type="range" id="vhsTrackingSlider" min="0" max="100" value="12" aria-label="VHS Tracking">
+                <span class="trk-readout" id="trkReadout">12</span>
             </div>
         </div>
         
@@ -803,7 +916,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.3</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.4</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -986,6 +1099,255 @@
         let activePool = [];
         let audioCtx = null;
         let activeModalTitle = '';
+        let mouseNorm = { x: 0.5, y: 0.5 };
+
+        /* =========================================================
+           WEBGL2 CRT PHOSPHOR & INTERACTIVE VHS TRACKING SHADER
+           ========================================================= */
+        let trackingValue = 0.12; // 0.0 to 1.0 (default 12/100)
+        let tapeHissNode = null;
+        let tapeHissGain = null;
+
+        function updateTapeHissAudio(level) {
+            try {
+                if (level <= 0.18) {
+                    if (tapeHissGain && audioCtx) {
+                        tapeHissGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+                    }
+                    return;
+                }
+                initAudioChassis();
+                if (!tapeHissNode) {
+                    const bufferSize = audioCtx.sampleRate * 2;
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = Math.random() * 2 - 1;
+                    }
+                    tapeHissNode = audioCtx.createBufferSource();
+                    tapeHissNode.buffer = buffer;
+                    tapeHissNode.loop = true;
+
+                    const bandpass = audioCtx.createBiquadFilter();
+                    bandpass.type = 'bandpass';
+                    bandpass.frequency.value = 1900;
+                    bandpass.Q.value = 0.9;
+
+                    tapeHissGain = audioCtx.createGain();
+                    tapeHissGain.gain.value = 0.0001;
+
+                    tapeHissNode.connect(bandpass);
+                    bandpass.connect(tapeHissGain);
+                    tapeHissGain.connect(audioCtx.destination);
+                    tapeHissNode.start();
+                }
+                const targetGain = Math.min(0.045, Math.pow(level - 0.15, 1.5) * 0.055);
+                tapeHissGain.gain.setTargetAtTime(targetGain, audioCtx.currentTime, 0.06);
+            } catch(e) {}
+        }
+
+        function applyTrackingVisuals(rawVal) {
+            const num = Math.max(0, Math.min(100, Number(rawVal) || 0));
+            trackingValue = num / 100;
+            document.getElementById('trkReadout').innerText = String(num).padStart(2, '0');
+            const shiftPx = (trackingValue * 4.5).toFixed(2) + 'px';
+            document.documentElement.style.setProperty('--chroma-shift', shiftPx);
+            document.body.classList.toggle('high-tracking', num > 25);
+            updateTapeHissAudio(trackingValue);
+        }
+
+        function resetVhsTracking() {
+            const slider = document.getElementById('vhsTrackingSlider');
+            slider.value = 12;
+            applyTrackingVisuals(12);
+            playTactileClick();
+        }
+
+        document.getElementById('vhsTrackingSlider').addEventListener('input', (e) => {
+            applyTrackingVisuals(e.target.value);
+        });
+
+        function initWebGLCrtShader() {
+            const canvas = document.getElementById('crtShaderCanvas');
+            const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: false });
+            if (!gl) {
+                document.body.classList.add('css-crt-fallback');
+                canvas.style.display = 'none';
+                return;
+            }
+
+            const vsSource = `#version 300 es
+                in vec2 a_pos;
+                out vec2 v_uv;
+                void main() {
+                    v_uv = a_pos * 0.5 + 0.5;
+                    gl_Position = vec4(a_pos, 0.0, 1.0);
+                }
+            `;
+
+            const fsSource = `#version 300 es
+                precision highp float;
+                in vec2 v_uv;
+                out vec4 fragColor;
+
+                uniform vec2 u_res;
+                uniform float u_time;
+                uniform float u_tracking;
+                uniform float u_haunted;
+                uniform vec2 u_mouse;
+
+                float hash(vec2 p) {
+                    p = fract(p * vec2(123.34, 456.21));
+                    p += dot(p, p + 45.32);
+                    return fract(p.x * p.y);
+                }
+
+                void main() {
+                    vec2 uv = v_uv;
+
+                    // Subtle CRT barrel curvature vignette
+                    vec2 centered = uv * 2.0 - 1.0;
+                    vec2 offset = centered.yx / vec2(5.5, 4.2);
+                    vec2 curved = centered + centered * offset * offset;
+                    vec2 crtUv = curved * 0.5 + 0.5;
+
+                    // Outer bezel shadow mask
+                    float borderMask = 1.0;
+                    if (crtUv.x < 0.0 || crtUv.x > 1.0 || crtUv.y < 0.0 || crtUv.y > 1.0) {
+                        fragColor = vec4(0.0, 0.0, 0.0, 0.88);
+                        return;
+                    }
+                    vec2 edgeDist = smoothstep(0.0, 0.025, crtUv) * smoothstep(1.0, 0.975, crtUv);
+                    borderMask = edgeDist.x * edgeDist.y;
+
+                    float effectiveTracking = max(u_tracking, u_haunted * 0.24);
+
+                    // Horizontal scanline grille
+                    float scanY = crtUv.y * u_res.y * 0.65;
+                    float scanline = 0.5 + 0.5 * sin(scanY * 3.14159);
+                    float scanAlpha = (1.0 - scanline) * (0.14 + effectiveTracking * 0.14);
+
+                    // RGB Aperture Grille phosphor triads
+                    float px = gl_FragCoord.x;
+                    float sub = mod(floor(px), 3.0);
+                    vec3 phosphor = vec3(
+                        sub == 0.0 ? 1.0 : 0.15,
+                        sub == 1.0 ? 1.0 : 0.15,
+                        sub == 2.0 ? 1.0 : 0.15
+                    );
+
+                    // Rolling analog hum bar
+                    float rollY = fract(crtUv.y + u_time * (0.07 + effectiveTracking * 0.35));
+                    float humBar = smoothstep(0.0, 0.08, rollY) * smoothstep(0.22, 0.08, rollY);
+
+                    // VHS tracking tear band + snow static
+                    float bandPos = fract(u_time * (0.18 + effectiveTracking * 0.85));
+                    float bandDist = abs(crtUv.y - bandPos);
+                    float tearBand = smoothstep(0.045 + effectiveTracking * 0.09, 0.0, bandDist) * effectiveTracking;
+
+                    float grain = hash(vec2(floor(gl_FragCoord.x * 0.5), floor(gl_FragCoord.y * 0.5)) + u_time * 60.0);
+                    float snow = step(0.92 - effectiveTracking * 0.25, grain) * (tearBand * 0.65 + effectiveTracking * 0.14);
+
+                    // Chroma edge tint along tear band
+                    vec3 chromaCol = mix(vec3(0.0, 0.95, 1.0), vec3(1.0, 0.0, 0.65), sin(crtUv.x * 18.0 + u_time * 9.0) * 0.5 + 0.5);
+                    if (u_haunted > 0.5) {
+                        chromaCol = mix(chromaCol, vec3(1.0, 0.12, 0.25), 0.7);
+                    }
+
+                    // Subtle glass reflection from cursor
+                    float glassGlow = smoothstep(0.45, 0.0, distance(crtUv, u_mouse)) * 0.045;
+
+                    // Radial CRT glass corner falloff
+                    float vig = smoothstep(1.38, 0.45, length(centered));
+
+                    vec3 finalRgb = phosphor * (humBar * 0.08 + glassGlow) + chromaCol * (tearBand * 0.32) + vec3(snow);
+                    float finalAlpha = clamp(
+                        scanAlpha +
+                        (1.0 - vig) * 0.34 +
+                        (1.0 - borderMask) * 0.78 +
+                        tearBand * 0.24 +
+                        snow * 0.55 +
+                        humBar * 0.06,
+                        0.0, 0.82
+                    );
+
+                    fragColor = vec4(finalRgb, finalAlpha);
+                }
+            `;
+
+            function compileShader(type, src) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+                    gl.deleteShader(s);
+                    return null;
+                }
+                return s;
+            }
+
+            const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+            const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+            if (!vs || !fs) {
+                document.body.classList.add('css-crt-fallback');
+                canvas.style.display = 'none';
+                return;
+            }
+
+            const prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+                document.body.classList.add('css-crt-fallback');
+                canvas.style.display = 'none';
+                return;
+            }
+
+            const quad = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
+            const vbo = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+            gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(prog, 'a_pos');
+            const uRes = gl.getUniformLocation(prog, 'u_res');
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+            const uTracking = gl.getUniformLocation(prog, 'u_tracking');
+            const uHaunted = gl.getUniformLocation(prog, 'u_haunted');
+            const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+            function resizeCrt() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(window.innerWidth * dpr);
+                canvas.height = Math.floor(window.innerHeight * dpr);
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resizeCrt);
+            resizeCrt();
+
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+            function renderCrtLoop(nowMs) {
+                gl.clearColor(0, 0, 0, 0);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+                gl.useProgram(prog);
+
+                gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+                gl.enableVertexAttribArray(posLoc);
+                gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+                gl.uniform2f(uRes, canvas.width, canvas.height);
+                gl.uniform1f(uTime, nowMs * 0.001);
+                gl.uniform1f(uTracking, trackingValue);
+                gl.uniform1f(uHaunted, isWitchingHourActive ? 1.0 : 0.0);
+                gl.uniform2f(uMouse, mouseNorm.x, 1.0 - mouseNorm.y);
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(renderCrtLoop);
+            }
+            requestAnimationFrame(renderCrtLoop);
+        }
 
         /* =========================================================
            VCR CLOCK & WITCHING HOUR ENGINE
@@ -1048,6 +1410,7 @@
 
         setInterval(updateVcrClock, 1000);
         updateVcrClock();
+        initWebGLCrtShader();
 
         let gifTransitionTimer = null;
         let gifCleanupTimer = null;
@@ -1230,10 +1593,10 @@
         }
 
         window.addEventListener('mousemove', (e) => {
-            const xPercent = (e.clientX / window.innerWidth) * 100;
-            const yPercent = (e.clientY / window.innerHeight) * 100;
-            document.documentElement.style.setProperty('--mouse-x', `${xPercent}%`);
-            document.documentElement.style.setProperty('--mouse-y', `${yPercent}%`);
+            mouseNorm.x = e.clientX / window.innerWidth;
+            mouseNorm.y = e.clientY / window.innerHeight;
+            document.documentElement.style.setProperty('--mouse-x', `${(mouseNorm.x * 100).toFixed(1)}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${(mouseNorm.y * 100).toFixed(1)}%`);
         });
 
         let lastScrollY = window.scrollY;
