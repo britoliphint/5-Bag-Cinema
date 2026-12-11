@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.0</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.1</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -684,7 +684,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.0</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.1</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -826,7 +826,7 @@
                 <div class="dossier-title" id="modalTitle"></div>
                 
                 <div class="synopsis-block" id="modalSynopsisBox" style="display:none;">
-                    <div class="synopsis-header">[ WIKIPEDIA_SYNOPSIS ]</div>
+                    <div class="synopsis-header">[ WIKIPEDIA_PLOT_SYNOPSIS ]</div>
                     <div id="modalSynopsisText">QUERYING ARCHIVE...</div>
                 </div>
 
@@ -882,27 +882,86 @@
         }
 
         /* =========================================================
-           WIKIPEDIA SYNOPSIS FETCHER + LOCALSTORAGE CACHE
+           WIKIPEDIA PLOT SECTION FETCHER + LOCALSTORAGE CACHE
            ========================================================= */
         let wikiSynopsisCache = {};
         try {
-            wikiSynopsisCache = JSON.parse(localStorage.getItem('5bag_wiki_synopses_v1') || '{}');
+            wikiSynopsisCache = JSON.parse(localStorage.getItem('5bag_wiki_plot_v2') || '{}');
         } catch(e) { wikiSynopsisCache = {}; }
 
-        function trimToBriefSynopsis(text) {
+        function trimToBriefSynopsis(text, maxSentences = 4) {
             if (!text) return "";
-            const cleaned = text.replace(/\s+/g, ' ').trim();
+            const cleaned = text.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
             const sentences = cleaned.match(/[^.!?]+[.!?]+(?:\s|$)/g);
             if (!sentences) return cleaned;
-            return sentences.slice(0, 3).join('').trim();
+            return sentences.slice(0, maxSentences).join('').trim();
         }
 
-        async function fetchWikiSummaryBySlug(slug) {
-            const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`);
-            if (!res.ok) return null;
-            const data = await res.json();
-            if (!data || data.type === 'disambiguation' || !data.extract) return null;
-            return data.extract;
+        async function resolveWikipediaPageTitle(title, year) {
+            const baseSlug = title.replace(/\s+/g, '_');
+            const candidates = [];
+            if (year) candidates.push(`${baseSlug}_(${year}_film)`);
+            candidates.push(`${baseSlug}_(film)`);
+            candidates.push(baseSlug);
+
+            let fallbackPageTitle = "";
+            for (const slug of candidates) {
+                try {
+                    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    if (!data || data.type === 'disambiguation' || !data.title) continue;
+
+                    const lower = (data.extract || '').toLowerCase();
+                    const looksLikeFilm = lower.includes('film') || lower.includes('directed by') || lower.includes('stars') || (year && lower.includes(year));
+                    if (looksLikeFilm) return data.title;
+                    if (!fallbackPageTitle) fallbackPageTitle = data.title;
+                } catch(e) {}
+            }
+
+            if (fallbackPageTitle) return fallbackPageTitle;
+
+            try {
+                const query = encodeURIComponent(`${title} ${year} film`.trim());
+                const searchRes = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${query}&format=json&origin=*&srlimit=1`);
+                if (searchRes.ok) {
+                    const searchData = await searchRes.json();
+                    const topHit = searchData?.query?.search?.[0]?.title;
+                    if (topHit) return topHit;
+                }
+            } catch(e) {}
+
+            return null;
+        }
+
+        async function fetchWikiPlotSection(pageTitle) {
+            try {
+                const secRes = await fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(pageTitle)}&prop=sections&format=json&origin=*`);
+                if (!secRes.ok) return "";
+                const secData = await secRes.json();
+                const sections = secData?.parse?.sections || [];
+
+                const plotSection = sections.find(s => /^(plot|plot summary|premise|synopsis|story)$/i.test((s.line || '').replace(/<[^>]+>/g, '').trim()));
+                if (!plotSection) return "";
+
+                const textRes = await fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(pageTitle)}&section=${plotSection.index}&prop=text&disableeditsection=1&format=json&origin=*`);
+                if (!textRes.ok) return "";
+                const textData = await textRes.json();
+                const rawHtml = textData?.parse?.text?.['*'] || '';
+                if (!rawHtml) return "";
+
+                const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+                doc.querySelectorAll('sup, .mw-editsection, table, .hatnote, .thumb, style').forEach(el => el.remove());
+
+                const paragraphs = Array.from(doc.querySelectorAll('p'))
+                    .map(p => p.textContent.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim())
+                    .filter(t => t.length > 40);
+
+                if (paragraphs.length === 0) return "";
+                return paragraphs.slice(0, 2).join(' ');
+            } catch(e) {
+                return "";
+            }
         }
 
         async function getWikipediaSynopsis(movie) {
@@ -914,47 +973,27 @@
                 return wikiSynopsisCache[cacheKey];
             }
 
-            const baseSlug = title.replace(/\s+/g, '_');
-            const candidates = [];
-            if (year) candidates.push(`${baseSlug}_(${year}_film)`);
-            candidates.push(`${baseSlug}_(film)`);
-            candidates.push(baseSlug);
+            const pageTitle = await resolveWikipediaPageTitle(title, year);
+            if (!pageTitle) return "";
 
-            let bestExtract = "";
-            for (const slug of candidates) {
+            let rawPlot = await fetchWikiPlotSection(pageTitle);
+
+            // Fallback to lead summary only if the article has no Plot section
+            if (!rawPlot) {
                 try {
-                    const extract = await fetchWikiSummaryBySlug(slug);
-                    if (extract) {
-                        const lower = extract.toLowerCase();
-                        const looksLikeFilm = lower.includes('film') || lower.includes('directed by') || lower.includes('stars') || (year && lower.includes(year));
-                        if (looksLikeFilm || !bestExtract) {
-                            bestExtract = extract;
-                            if (looksLikeFilm) break;
-                        }
+                    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(pageTitle.replace(/\s+/g, '_'))}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        rawPlot = data?.extract || "";
                     }
                 } catch(e) {}
             }
 
-            if (!bestExtract) {
-                try {
-                    const query = encodeURIComponent(`${title} ${year} film`.trim());
-                    const searchRes = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${query}&format=json&origin=*&srlimit=1`);
-                    if (searchRes.ok) {
-                        const searchData = await searchRes.json();
-                        const topHit = searchData?.query?.search?.[0]?.title;
-                        if (topHit) {
-                            const extract = await fetchWikiSummaryBySlug(topHit.replace(/\s+/g, '_'));
-                            if (extract) bestExtract = extract;
-                        }
-                    }
-                } catch(e) {}
-            }
-
-            const brief = trimToBriefSynopsis(bestExtract);
+            const brief = trimToBriefSynopsis(rawPlot, 4);
             if (brief) {
                 wikiSynopsisCache[cacheKey] = brief;
                 try {
-                    localStorage.setItem('5bag_wiki_synopses_v1', JSON.stringify(wikiSynopsisCache));
+                    localStorage.setItem('5bag_wiki_plot_v2', JSON.stringify(wikiSynopsisCache));
                 } catch(e) {}
             }
             return brief;
@@ -1584,7 +1623,7 @@
                 }
 
                 synopsisBox.style.display = 'block';
-                synopsisTxt.innerText = 'PULLING WIKIPEDIA SYNOPSIS...';
+                synopsisTxt.innerText = 'PULLING WIKIPEDIA PLOT...';
                 const requestedTitle = item.title;
                 getWikipediaSynopsis(item).then(summary => {
                     if (activeModalTitle !== requestedTitle) return;
