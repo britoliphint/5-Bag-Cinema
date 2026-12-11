@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.4</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.5</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050505">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="5_BAG_VAULT">
+    <link rel="apple-touch-icon" id="dynamicAppleIcon" href="icon-192.png">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -48,7 +54,7 @@
                 linear-gradient(transparent 0%, var(--grid-line) 1px, transparent 1px),
                 linear-gradient(90deg, transparent 0%, var(--grid-line) 1px, transparent 1px);
             background-size: 30px 30px;
-            padding-bottom: 60px;
+            padding-bottom: calc(60px + env(safe-area-inset-bottom));
         }
 
         body::after {
@@ -108,7 +114,7 @@
         header {
             background: rgba(0, 0, 0, 0.95);
             border-bottom: 3px solid var(--neon-pink);
-            padding: 15px 40px;
+            padding: calc(15px + env(safe-area-inset-top)) 40px 15px 40px;
             position: sticky; top: 0; z-index: 100;
             box-shadow: 0 0 20px var(--neon-pink);
             transition: transform 0.3s ease-in-out;
@@ -807,7 +813,7 @@
         .reset-btn:hover { background: #fff; }
 
         @media (max-width: 992px) {
-            header { padding: 20px; flex-direction: column; align-items: center; text-align: center; }
+            header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; flex-direction: column; align-items: center; text-align: center; }
             .header-left-block { justify-content: center; }
             .header-right-block { max-width: 100%; width: 100%; justify-content: center; flex-wrap: wrap; }
             .search-container { max-width: 100%; width: 100%; }
@@ -817,8 +823,8 @@
         }
 
         @media (max-width: 768px) {
-            body { padding-bottom: 40px; }
-            header { padding: 15px 10px; }
+            body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+            header { padding: calc(15px + env(safe-area-inset-top)) 10px 15px 10px; }
             .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 15px; }
             .dossier-window { flex-direction: column; max-height: 85vh; width: 100%; overflow-y: hidden; flex-wrap: nowrap; }
             .dossier-poster { display: none !important; }
@@ -916,7 +922,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.4</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.5</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -3493,6 +3499,47 @@
                 else if (document.getElementById('receiptOverlay').style.display === 'flex') closeReceiptManifest();
             }
         });
+
+        // Auto-generate neon 5-BAG Home Screen icon if icon-192.png isn't in repo yet
+        (function generatePwaAppleIcon() {
+            const c = document.createElement('canvas');
+            c.width = 180;
+            c.height = 180;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#050505';
+            ctx.fillRect(0, 0, 180, 180);
+
+            ctx.strokeStyle = '#ff00ff';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(10, 10, 160, 160);
+
+            ctx.strokeStyle = '#00f3ff';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(20, 20, 140, 140);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'italic 900 38px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('5-BAG', 90, 84);
+
+            ctx.fillStyle = '#00f3ff';
+            ctx.font = '900 22px Orbitron, sans-serif';
+            ctx.fillText('VAULT', 90, 118);
+
+            ctx.fillStyle = '#39ff14';
+            ctx.font = 'bold 16px monospace';
+            ctx.fillText('12:00 AM', 90, 145);
+
+            const link = document.getElementById('dynamicAppleIcon');
+            if (link) link.href = c.toDataURL('image/png');
+        })();
+
+        // Register Service Worker for Offline Vault & Dojo
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
         
         initTerminalSystem();
     </script>
