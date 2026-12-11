@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.1</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.2</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,13 +35,16 @@
             --neon-yellow: #ffbe0b;
             --grid-line: rgba(255, 42, 75, 0.14);
             --spill-color: rgba(255, 0, 40, 0.24);
-            animation: cursedAmbientFlicker 7s infinite;
         }
 
-        @keyframes cursedAmbientFlicker {
-            0%, 93%, 95%, 98%, 100% { filter: contrast(1.06) brightness(0.96); }
-            94% { filter: contrast(1.35) brightness(0.72) hue-rotate(-12deg); }
-            97% { filter: contrast(1.2) brightness(1.08); }
+        body.witching-hour header {
+            animation: cursedHeaderFlicker 6s infinite;
+        }
+
+        @keyframes cursedHeaderFlicker {
+            0%, 93%, 95%, 98%, 100% { box-shadow: 0 0 20px var(--neon-pink); opacity: 1; }
+            94% { box-shadow: 0 0 38px #ff002b; opacity: 0.82; }
+            97% { box-shadow: 0 0 10px #7a0019; opacity: 0.92; }
         }
 
         body {
@@ -445,6 +448,7 @@
             padding: 20px;
             box-sizing: border-box;
             cursor: pointer;
+            touch-action: manipulation;
             opacity: 1;
             transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             animation: bumperFadeIn 0.22s ease-out;
@@ -591,7 +595,7 @@
         .video-tv-inner { width: 100%; aspect-ratio: 16/9; border: 4px solid #222; box-shadow: 0 0 20px var(--neon-pink); background: #000; position: relative; overflow: hidden; }
         .video-tv-inner iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:none; }
         .dossier-content { flex: 1 1 auto; padding: 30px; display: flex; flex-direction: column; color: #fff; max-height: 85vh; overflow-y: auto; box-sizing: border-box; min-width: 0; }
-        .dossier-title { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--neon-pink); margin-bottom: 16px; text-transform: uppercase; line-height: 1.2; }
+        .dossier-title { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--neon-pink); margin-bottom: 16px; text-transform: uppercase; line-height: 1.2; padding-right: 45px; }
         .data-point { margin-bottom: 10px; font-size: 1.3rem; border-left: 4px solid var(--neon-purple); padding-left: 15px; }
         .label { color: var(--neon-cyan); text-transform: uppercase; margin-right: 10px; font-size: 0.9rem; }
         .synopsis-block {
@@ -613,7 +617,7 @@
         .watch-toggle-btn:hover { background: var(--neon-yellow); color: #000; box-shadow: 0 0 15px var(--neon-yellow); }
         .watch-toggle-btn.is-watched { border-color: var(--neon-pink); color: var(--neon-pink); }
         .watch-toggle-btn.is-watched:hover { background: var(--neon-pink); color: #fff; }
-        .close-btn { position: absolute; top: 10px; right: 20px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10005; text-shadow: 0 0 5px var(--neon-pink); }
+        .close-btn { position: absolute; top: 10px; right: 16px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10020; text-shadow: 0 0 5px var(--neon-pink); touch-action: manipulation; }
 
         /* =========================================================
            5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS
@@ -656,6 +660,7 @@
             position: absolute; top: 12px; right: 14px; color: var(--neon-pink); font-size: 1.7rem;
             cursor: pointer; z-index: 30; text-shadow: 0 0 5px var(--neon-pink); background: #07070b;
             border: 1px solid var(--neon-pink); padding: 0 8px; font-family: 'VT323', monospace;
+            touch-action: manipulation;
         }
         .dojo-close-btn:hover { background: var(--neon-pink); color: #fff; }
 
@@ -896,14 +901,55 @@
             .genre-btn { font-size: 0.95rem; padding: 2px 9px; }
 
             .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 12px; }
-            .dossier-window { flex-direction: column; max-height: 85vh; width: 100%; overflow-y: hidden; flex-wrap: nowrap; }
+
+            /* Safe-area padded modal + pinned inside-box [X] close button for iPhone */
+            #modalOverlay {
+                padding: calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)) 12px;
+                align-items: center;
+            }
+            .dossier-window {
+                position: relative;
+                flex-direction: column;
+                max-height: 82vh;
+                width: 100%;
+                overflow: hidden;
+                flex-wrap: nowrap;
+            }
             .dossier-poster { display: none !important; }
             .video-tv-frame { border-right: none; border-bottom: 3px solid var(--neon-cyan); flex: 0 0 auto; width: 100%; padding: 10px; }
-            .dossier-content { padding: 20px; max-height: 48vh; overflow-y: auto; flex: 1 1 auto; }
-            .close-btn { position: fixed; top: 15px; right: 20px; background: rgba(0,0,0,0.85); border: 1px solid var(--neon-pink); padding: 2px 10px; font-size: 1.5rem; box-shadow: 0 0 10px var(--neon-pink); }
-            .dossier-title { font-size: 1.4rem; padding-right: 40px; }
+            .dossier-content { padding: 18px; max-height: 48vh; overflow-y: auto; flex: 1 1 auto; }
+            .close-btn {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                z-index: 10020;
+                background: rgba(5, 5, 10, 0.92);
+                border: 2px solid var(--neon-pink);
+                color: var(--neon-pink);
+                padding: 4px 12px;
+                min-width: 44px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.45rem;
+                box-shadow: 0 0 12px var(--neon-pink);
+                touch-action: manipulation;
+            }
+            .dossier-title { font-size: 1.4rem; padding-right: 54px; }
             .data-point { font-size: 1.05rem; margin-bottom: 6px; }
             .journal-block { font-size: 0.95rem; padding: 10px; }
+
+            #dojoOverlay {
+                padding: calc(12px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom)) 10px;
+            }
+            .dojo-close-btn {
+                min-width: 42px;
+                min-height: 38px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
             .cabinet-header { flex-direction: column; align-items: flex-start; gap: 4px; }
             .move-btn { font-size: 0.78rem; padding: 12px 4px; }
             .stage-canvas-frame { aspect-ratio: auto; min-height: 360px; }
