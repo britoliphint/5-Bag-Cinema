@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.3</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.5</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,6 +19,7 @@
             --neon-purple: #9d00ff;
             --neon-yellow: #ffe600;
             --vcr-green: #39ff14;
+            --on-air-red: #ff2a4b;
             --bg-black: #050505;
             --grid-line: rgba(0, 243, 255, 0.1);
             --spill-color: rgba(157, 0, 255, 0.15); 
@@ -57,7 +58,7 @@
                 linear-gradient(transparent 0%, var(--grid-line) 1px, transparent 1px),
                 linear-gradient(90deg, transparent 0%, var(--grid-line) 1px, transparent 1px);
             background-size: 30px 30px;
-            padding-bottom: calc(60px + env(safe-area-inset-bottom));
+            padding-bottom: calc(80px + env(safe-area-inset-bottom));
         }
 
         body::after {
@@ -101,7 +102,6 @@
             display: block;
         }
 
-        /* Chroma aberration boost when tracking dial is cranked */
         body.high-tracking h1,
         body.high-tracking .dossier-title {
             text-shadow: calc(var(--chroma-shift) * -1) 0 0 rgba(255, 0, 80, 0.85),
@@ -110,7 +110,8 @@
         }
 
         body.high-tracking .tape-case img,
-        body.high-tracking .bootleg-img {
+        body.high-tracking .crt-tv-screen img,
+        body.high-tracking .short-tv-screen img {
             filter: contrast(1.2) saturate(1.25) drop-shadow(calc(var(--chroma-shift) * -0.7) 0 0 rgba(255, 0, 90, 0.55)) drop-shadow(calc(var(--chroma-shift) * 0.7) 0 0 rgba(0, 243, 255, 0.55));
         }
 
@@ -305,7 +306,7 @@
             font-size: 1.3rem; font-family: 'VT323', monospace; outline: none; box-shadow: 0 0 10px var(--neon-cyan); text-transform: uppercase; box-sizing: border-box;
         }
 
-        .random-btn, .dojo-btn, .print-btn {
+        .random-btn, .dojo-btn, .print-btn, .live-rand-btn, .remote-toggle-btn {
             background: transparent; border: 2px solid var(--neon-pink); color: var(--neon-pink); padding: 4px 10px;
             font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 0 10px rgba(255, 0, 255, 0.2); transition: all 0.2s ease;
             display: flex; align-items: center; justify-content: center; height: 38px; box-sizing: border-box; flex-shrink: 0;
@@ -313,6 +314,9 @@
 
         .dojo-btn { border-color: var(--neon-yellow); color: var(--neon-yellow); box-shadow: 0 0 10px rgba(255, 230, 0, 0.2); }
         .print-btn { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
+        .live-rand-btn { border-color: var(--on-air-red); color: var(--on-air-red); box-shadow: 0 0 10px rgba(255, 42, 75, 0.25); display: none; }
+        .remote-toggle-btn { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.25); display: none; }
+        .remote-toggle-btn.active { background: var(--neon-cyan); color: #000; }
 
         .filter-drawer-btn {
             display: none;
@@ -335,9 +339,11 @@
             box-shadow: 0 0 14px var(--neon-purple);
         }
 
-        .random-btn:hover { background: var(--neon-pink); box-shadow: 0 0 20px var(--neon-pink); filter: drop-shadow(0 0 4px #fff); }
+        .random-btn:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 20px var(--neon-pink); filter: drop-shadow(0 0 4px #fff); }
         .dojo-btn:hover { background: var(--neon-yellow); color: #000; box-shadow: 0 0 20px var(--neon-yellow); }
-        .print-btn:hover { background: var(--neon-cyan); box-shadow: 0 0 20px var(--neon-cyan); }
+        .print-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); }
+        .live-rand-btn:hover { background: var(--on-air-red); color: #fff; box-shadow: 0 0 20px var(--on-air-red); }
+        .remote-toggle-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); }
 
         .genre-console { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 4px; }
 
@@ -365,6 +371,82 @@
             text-shadow: 0 0 8px var(--neon-cyan); box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.3);
         }
 
+        /* =========================================================
+           CHANNEL 03: ON AIR BROADCAST STATUS DECK
+           ========================================================= */
+        .on-air-deck {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(15, 4, 8, 0.92);
+            border: 1px solid var(--on-air-red);
+            box-shadow: 0 0 14px rgba(255, 42, 75, 0.28), inset 0 0 12px rgba(255, 42, 75, 0.12);
+            padding: 0 10px;
+            height: 38px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .on-air-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-shadow: 0 0 8px var(--on-air-red);
+            white-space: nowrap;
+        }
+
+        .on-air-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--on-air-red);
+            box-shadow: 0 0 10px var(--on-air-red), 0 0 18px var(--on-air-red);
+            animation: onAirPulse 1.15s infinite ease-in-out;
+        }
+
+        @keyframes onAirPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.25; transform: scale(0.82); }
+        }
+
+        .live-ep-count {
+            font-family: 'VT323', monospace;
+            font-size: 1.15rem;
+            color: var(--neon-cyan);
+            border-left: 1px solid rgba(255, 42, 75, 0.4);
+            padding-left: 8px;
+            white-space: nowrap;
+        }
+
+        .live-ep-count span {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .latest-ep-btn {
+            background: rgba(255, 42, 75, 0.16);
+            border: 1px solid var(--on-air-red);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            padding: 4px 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .latest-ep-btn:hover {
+            background: var(--on-air-red);
+            box-shadow: 0 0 12px var(--on-air-red);
+        }
+
         .witching-banner {
             display: none;
             max-width: 1320px;
@@ -385,7 +467,168 @@
             display: block;
         }
 
+        /* =========================================================
+           CHANNEL 03: VERTICAL 9:16 SHORTS BROADCAST SHELF
+           ========================================================= */
+        #shortsBroadcastSection {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 28px 40px 6px 40px;
+            box-sizing: border-box;
+        }
+
+        .broadcast-section-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--neon-pink);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .broadcast-section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-pink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .broadcast-section-sub {
+            font-family: 'VT323', monospace;
+            font-size: 1.15rem;
+            color: var(--neon-yellow);
+            letter-spacing: 1px;
+        }
+
+        .shorts-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 22px;
+        }
+
+        .short-tv-case {
+            background: linear-gradient(155deg, #171522 0%, #09080f 100%);
+            border: 2px solid #2e2a42;
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+            box-shadow: 5px 5px 0px var(--neon-pink), inset 0 0 16px rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .short-tv-case:hover {
+            border-color: var(--neon-yellow);
+            transform: translateY(-7px);
+            box-shadow: 0 0 22px rgba(255, 230, 0, 0.45), 0 0 36px rgba(255, 0, 255, 0.25);
+        }
+
+        .short-tv-screen {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: #040408;
+            border: 3px solid #000;
+            border-radius: 12px / 14px;
+            overflow: hidden;
+            box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.95), 0 0 0 1px #3c3754;
+        }
+
+        .short-tv-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.15) saturate(1.15) brightness(0.9);
+            transition: transform 0.35s ease, filter 0.35s ease;
+        }
+
+        .short-tv-case:hover .short-tv-screen img {
+            transform: scale(1.05);
+            filter: contrast(1.22) saturate(1.25) brightness(1.0);
+        }
+
+        .short-ep-pill {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0, 0, 0, 0.82);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 900;
+            padding: 2px 6px;
+            letter-spacing: 1px;
+            z-index: 5;
+        }
+
+        .short-tag-pill {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--neon-pink);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.54rem;
+            font-weight: 900;
+            padding: 2px 6px;
+            letter-spacing: 1px;
+            box-shadow: 0 0 8px var(--neon-pink);
+            z-index: 5;
+        }
+
+        .short-hook-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.94) 45%);
+            padding: 22px 8px 8px 8px;
+            font-family: 'VT323', monospace;
+            font-size: 1.05rem;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 6px rgba(255, 230, 0, 0.6), 1px 1px 0 #000;
+            text-transform: uppercase;
+            z-index: 5;
+            line-height: 1.1;
+        }
+
+        .short-card-title {
+            font-family: 'VT323', monospace;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            line-height: 1.1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            padding: 0 2px;
+        }
+
+        #fullEpisodesDivider {
+            display: none;
+            max-width: 1400px;
+            margin: 22px auto -18px auto;
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
         .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px; padding: 40px; max-width: 1400px; margin: 0 auto; }
+        .movie-grid.live-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
         #debugMessage { text-align: center; margin-top: 50px; font-size: 1.5rem; color: var(--neon-pink); }
 
         .tape-case {
@@ -401,21 +644,413 @@
             background: var(--neon-pink); color: #fff; font-weight: 900; z-index: 10; box-shadow: 2px 2px 0px #000;
         }
 
-        .bootleg-case {
-            background: #000; border: 2px solid #222; padding: 8px;
-            cursor: pointer; position: relative; transition: 0.3s; aspect-ratio: 2/3;
-            box-shadow: 5px 5px 0px var(--neon-purple); box-sizing: border-box; overflow: hidden;
+        /* =========================================================
+           CHANNEL 03: CRT TELEVISION BROADCAST CARDS
+           ========================================================= */
+        .crt-tv-case {
+            background: linear-gradient(145deg, #16151f 0%, #09090e 100%);
+            border: 3px solid #2c293d;
+            border-radius: 12px;
+            padding: 12px 12px 10px 12px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 6px 6px 0px var(--neon-purple), inset 0 0 18px rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
-        .bootleg-case:hover { border-color: var(--neon-pink); transform: translateY(-10px) rotate(-1deg); box-shadow: 0 0 20px var(--neon-pink); }
-        .bootleg-thumb-wrapper { width: 100%; height: 100%; position: relative; overflow: hidden; background: #111; }
-        .bootleg-img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.15) brightness(0.85); }
-        .bootleg-overlay-card {
-            position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.95) 40%);
-            padding: 30px 10px 10px 10px; display: flex; flex-direction: column; justify-content: flex-end;
+
+        .crt-tv-case:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-8px);
+            box-shadow: 0 0 24px rgba(0, 243, 255, 0.45), 0 0 40px rgba(255, 0, 255, 0.2);
         }
-        .bootleg-num { font-family: 'Orbitron', sans-serif; font-weight: 900; color: var(--neon-pink); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
-        .bootleg-title { font-size: 1.3rem; line-height: 1.1; color: #fff; font-weight: bold; text-transform: uppercase; margin: 2px 0 5px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .bootleg-date { font-family: 'Courier New', monospace; font-size: 0.75rem; color: var(--neon-cyan); }
+
+        .crt-tv-screen {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #030306;
+            border: 3px solid #000;
+            border-radius: 14px / 10px;
+            overflow: hidden;
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95), 0 0 0 1px #39354f;
+        }
+
+        .crt-tv-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.16) saturate(1.12) brightness(0.88);
+            transition: transform 0.35s ease, filter 0.35s ease;
+        }
+
+        .crt-tv-case:hover .crt-tv-screen img {
+            transform: scale(1.04);
+            filter: contrast(1.22) saturate(1.2) brightness(0.98);
+        }
+
+        .crt-tv-scanlines {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.32) 50%),
+                radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.72) 100%);
+            background-size: 100% 3px, 100% 100%;
+        }
+
+        .crt-tv-sweep {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 18%;
+            top: -25%;
+            background: linear-gradient(transparent, rgba(0, 243, 255, 0.16), transparent);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .crt-tv-case:hover .crt-tv-sweep {
+            opacity: 1;
+            animation: tvScanSweep 1.6s linear infinite;
+        }
+
+        @keyframes tvScanSweep {
+            0% { top: -25%; }
+            100% { top: 115%; }
+        }
+
+        .crt-osd-top-left {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-family: 'VT323', monospace;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            color: var(--vcr-green);
+            text-shadow: 0 0 6px rgba(57, 255, 20, 0.9), 1px 1px 0 #000;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .crt-osd-top-right {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.72);
+            border: 1px solid rgba(255, 42, 75, 0.7);
+            padding: 1px 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.56rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 1px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .crt-osd-top-right::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--on-air-red);
+            box-shadow: 0 0 6px var(--on-air-red);
+        }
+
+        .crt-play-reticle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.72);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 16px rgba(0, 243, 255, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.1rem;
+            padding-left: 3px;
+            box-sizing: border-box;
+            opacity: 0.85;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .crt-tv-case:hover .crt-play-reticle {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.06);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 22px var(--neon-pink);
+        }
+
+        .crt-tv-deck {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 2px 4px 0 4px;
+        }
+
+        .crt-deck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bootleg-num {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: var(--neon-pink);
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .bootleg-date {
+            font-family: 'Courier New', monospace;
+            font-size: 0.72rem;
+            color: var(--neon-cyan);
+            white-space: nowrap;
+        }
+
+        .bootleg-title {
+            font-size: 1.25rem;
+            line-height: 1.15;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 2px 0 0 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .crt-tv-footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #242133;
+            padding-top: 6px;
+            margin-top: 2px;
+        }
+
+        .crt-brand-plate {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.56rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #77728f;
+        }
+
+        .crt-dials {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .crt-dial-knob {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #232030;
+            border: 1px solid #4e4969;
+        }
+
+        .crt-power-led {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--vcr-green);
+            box-shadow: 0 0 6px var(--vcr-green);
+        }
+
+        /* =========================================================
+           ON-SCREEN RETRO TELEVISION REMOTE (CHANNEL SURFING)
+           ========================================================= */
+        .retro-remote-unit {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: calc(18px + env(safe-area-inset-bottom));
+            width: 152px;
+            background: linear-gradient(165deg, #24222e 0%, #111017 100%);
+            border: 3px solid #3c384f;
+            border-radius: 16px;
+            padding: 10px 10px 12px 10px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92), 0 0 18px rgba(0, 243, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            z-index: 12000;
+            user-select: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .retro-remote-unit.collapsed {
+            width: auto;
+            padding: 6px 10px;
+            border-radius: 10px;
+        }
+
+        .retro-remote-unit.collapsed .remote-body {
+            display: none;
+        }
+
+        .remote-top-cap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .remote-ir-blaster {
+            width: 14px;
+            height: 7px;
+            border-radius: 4px;
+            background: #2b060d;
+            border: 1px solid #591120;
+            transition: background 0.12s, box-shadow 0.12s;
+        }
+
+        .retro-remote-unit.ir-flash .remote-ir-blaster {
+            background: #ff2a4b;
+            box-shadow: 0 0 12px #ff2a4b, 0 0 22px #ff2a4b;
+        }
+
+        .remote-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.52rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #9690b0;
+        }
+
+        .remote-min-btn {
+            background: #0c0b12;
+            border: 1px solid #494461;
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 900;
+            padding: 2px 5px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .remote-body {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .remote-lcd-readout {
+            background: #040a06;
+            border: 2px solid #1e3324;
+            padding: 4px 6px;
+            text-align: center;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .remote-lcd-ch {
+            font-family: 'VT323', monospace;
+            font-size: 1.25rem;
+            line-height: 1;
+            color: var(--vcr-green);
+            text-shadow: 0 0 6px rgba(57, 255, 20, 0.8);
+            letter-spacing: 1px;
+        }
+
+        .remote-lcd-sub {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.48rem;
+            color: #7ea887;
+            letter-spacing: 0.8px;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .remote-btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .rm-key {
+            background: linear-gradient(180deg, #2d2a3b 0%, #191722 100%);
+            border: 1px solid #4f4a66;
+            border-bottom: 3px solid #0c0b12;
+            border-radius: 5px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 7px 4px;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.08s ease, box-shadow 0.15s ease;
+            touch-action: manipulation;
+        }
+
+        .rm-key:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .rm-key.ch-key {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 8px rgba(0, 243, 255, 0.18);
+        }
+
+        .rm-key.ch-key:hover {
+            background: var(--neon-cyan);
+            color: #000;
+        }
+
+        .rm-key.surf-key {
+            grid-column: span 2;
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.22);
+        }
+
+        .rm-key.surf-key:hover {
+            background: var(--neon-pink);
+            color: #fff;
+        }
+
+        .rm-key.shorts-key {
+            border-color: var(--neon-yellow);
+            color: var(--neon-yellow);
+        }
+
+        .rm-key.shorts-key:hover {
+            background: var(--neon-yellow);
+            color: #000;
+        }
+
+        .rm-key.vault-key {
+            border-color: var(--neon-purple);
+            color: #d49bff;
+        }
+
+        .rm-key.vault-key:hover {
+            background: var(--neon-purple);
+            color: #fff;
+        }
 
         /* =========================================================
            SEAMLESS CROSS-DISSOLVE VHS BUMPER OVERLAY
@@ -576,7 +1211,9 @@
         }
         .dossier-poster { flex: 0 0 240px; max-height: 85vh; object-fit: cover; border-right: 3px solid var(--neon-cyan); background: #000; }
         .video-tv-frame { flex: 0 0 440px; background: #050505; border-right: 3px solid var(--neon-cyan); display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; position: relative; }
+        .video-tv-frame.vertical-short-frame { flex: 0 0 320px; }
         .video-tv-inner { width: 100%; aspect-ratio: 16/9; border: 4px solid #222; box-shadow: 0 0 20px var(--neon-pink); background: #000; position: relative; overflow: hidden; }
+        .video-tv-frame.vertical-short-frame .video-tv-inner { aspect-ratio: 9/16; max-height: 76vh; width: auto; height: 100%; margin: 0 auto; }
         .video-tv-inner iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:none; }
         .dossier-content { flex: 1 1 auto; padding: 30px; display: flex; flex-direction: column; color: #fff; max-height: 85vh; overflow-y: auto; box-sizing: border-box; min-width: 0; }
         .dossier-title { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--neon-pink); margin-bottom: 16px; text-transform: uppercase; line-height: 1.2; padding-right: 45px; }
@@ -593,6 +1230,11 @@
         .modal-action-row { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
         .imdb-link { flex: 1 1 200px; padding: 14px; background: var(--neon-cyan); color: #000; text-decoration: none; text-align: center; font-weight: bold; font-family: 'Orbitron', sans-serif; transition: 0.2s; }
         .imdb-link:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px var(--neon-pink); }
+        .surf-modal-btn {
+            flex: 1 1 140px; padding: 12px; background: transparent; border: 2px solid var(--neon-pink); color: var(--neon-pink);
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.85rem; cursor: pointer; transition: 0.2s;
+        }
+        .surf-modal-btn:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px var(--neon-pink); }
         .close-btn { position: absolute; top: 10px; right: 16px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10020; text-shadow: 0 0 5px var(--neon-pink); touch-action: manipulation; }
 
         /* =========================================================
@@ -825,7 +1467,7 @@
         }
 
         @media (max-width: 768px) {
-            body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+            body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
             header {
                 position: relative;
                 padding: calc(10px + env(safe-area-inset-top)) 10px 10px 10px;
@@ -841,16 +1483,28 @@
             .tuner-deck { width: 96%; justify-content: center; }
             .tune-channel { flex: 1; padding: 5px 6px; font-size: 0.7rem; }
 
-            /* Single compact row: Search input + 4 icon buttons */
+            /* Single compact row: Search input + icon buttons */
             .search-container { flex-direction: row; flex-wrap: nowrap; width: 96%; gap: 5px; }
             #searchBar { flex: 1 1 auto; min-width: 0; padding: 5px 8px; font-size: 1.15rem; height: 34px; }
-            .random-btn, .dojo-btn, .print-btn, .filter-drawer-btn {
+            .random-btn, .dojo-btn, .print-btn, .filter-drawer-btn, .live-rand-btn, .remote-toggle-btn {
                 flex: 0 0 34px;
                 height: 34px;
                 padding: 0;
                 font-size: 1.05rem;
             }
             .filter-drawer-btn { display: flex; }
+
+            /* ON AIR Deck compact on mobile */
+            .on-air-deck {
+                width: 96%;
+                justify-content: space-between;
+                height: 32px;
+                padding: 0 8px;
+                gap: 6px;
+            }
+            .on-air-badge { font-size: 0.65rem; }
+            .live-ep-count { font-size: 1rem; padding-left: 6px; }
+            .latest-ep-btn { font-size: 0.58rem; padding: 3px 6px; }
 
             /* Collapsed by default on mobile; expands cleanly when tapping ⚙️ */
             .status-counter-panel,
@@ -876,7 +1530,19 @@
             .stat-btn { font-size: 1rem; padding: 2px 5px; }
             .genre-btn { font-size: 0.95rem; padding: 2px 9px; }
 
+            #shortsBroadcastSection { padding: 16px 14px 4px 14px; }
+            #fullEpisodesDivider { padding: 0 14px; margin: 14px auto -10px auto; }
+            .shorts-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
             .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 12px; }
+            .movie-grid.live-grid { grid-template-columns: 1fr; gap: 16px; padding: 14px; }
+
+            .retro-remote-unit {
+                right: 10px;
+                bottom: calc(10px + env(safe-area-inset-bottom));
+                width: 136px;
+                padding: 8px;
+            }
 
             /* Safe-area padded modal + pinned inside-box [X] close button for iPhone */
             #modalOverlay {
@@ -892,7 +1558,8 @@
                 flex-wrap: nowrap;
             }
             .dossier-poster { display: none !important; }
-            .video-tv-frame { border-right: none; border-bottom: 3px solid var(--neon-cyan); flex: 0 0 auto; width: 100%; padding: 10px; }
+            .video-tv-frame, .video-tv-frame.vertical-short-frame { border-right: none; border-bottom: 3px solid var(--neon-cyan); flex: 0 0 auto; width: 100%; padding: 10px; }
+            .video-tv-frame.vertical-short-frame .video-tv-inner { aspect-ratio: 16/9; width: 100%; height: auto; }
             .dossier-content { padding: 18px; max-height: 48vh; overflow-y: auto; flex: 1 1 auto; }
             .close-btn {
                 position: absolute;
@@ -964,6 +1631,8 @@
                 <button class="random-btn" id="headerRandBtn" onclick="triggerVhsRandomizer()" title="AUTO LOAD RANDOM FILM">📼</button>
                 <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT AS SEAGAL IN 5-BAG DOJO">🥋</button>
                 <button class="print-btn" id="headerPrintBtn" onclick="generateReceiptManifest()" title="PRINT CURRENT INVENTORY TICKET">🎟️</button>
+                <button class="live-rand-btn" id="headerLiveRandBtn" onclick="triggerLiveRandomizer()" title="TUNE RANDOM BROADCAST OR SHORT">🎲</button>
+                <button class="remote-toggle-btn active" id="headerRemoteToggleBtn" onclick="toggleRetroRemote()" title="TOGGLE ON-SCREEN RETRO REMOTE">📺</button>
                 <button class="filter-drawer-btn" id="mobileFilterToggle" onclick="toggleMobileFilters()" title="TOGGLE FILTERS">⚙️</button>
             </div>
             
@@ -973,6 +1642,16 @@
                 <button class="stat-btn" id="btnBlu" onclick="setFormatFilter('BLU')">BLU:<span id="statBlu">0</span></button>
                 <button class="stat-btn" id="btnDvd" onclick="setFormatFilter('DVD')">DVD:<span id="statDvd">0</span></button>
             </div>
+
+            <!-- CHANNEL 03 ON AIR BROADCAST DECK -->
+            <div class="on-air-deck" id="onAirDeck">
+                <div class="on-air-badge">
+                    <span class="on-air-dot"></span>
+                    <span>ON AIR</span>
+                </div>
+                <div class="live-ep-count">FEEDS:<span id="liveEpTotal">0</span></div>
+                <button class="latest-ep-btn" onclick="openLatestBroadcast()" title="WATCH LATEST BROADCAST">[ LATEST EP ]</button>
+            </div>
         </div>
 
         <div id="genreContainer" class="genre-console"></div>
@@ -981,6 +1660,48 @@
     <div class="witching-banner" id="witchingBanner">
         &#9760; WITCHING HOUR DETECTED (12:00 AM &ndash; 3:00 AM) // CURSED HORROR &amp; MIDNIGHT TAPES PRIORITIZED &#9760;
     </div>
+
+    <!-- CHANNEL 03: VERTICAL 9:16 SHORTS BROADCAST SHELF (ABOVE FULL EPISODES) -->
+    <section id="shortsBroadcastSection">
+        <div class="broadcast-section-bar">
+            <div class="broadcast-section-title">
+                <span>&#9889; 9:16 VERTICAL CLIPS // YOUTUBE SHORTS</span>
+            </div>
+            <div class="broadcast-section-sub" id="shortsCountLabel">CLIPS LOADED: 0</div>
+        </div>
+        <div class="shorts-strip" id="shortsStripGrid"></div>
+    </section>
+
+    <div id="fullEpisodesDivider">
+        <div class="broadcast-section-bar" style="margin-bottom:0; border-bottom-color: var(--neon-cyan);">
+            <div class="broadcast-section-title" style="text-shadow: 0 0 8px var(--neon-cyan);">
+                <span>&#128225; FULL BROADCAST ARCHIVE // EPISODES</span>
+            </div>
+            <div class="broadcast-section-sub" style="color: var(--neon-cyan);">USE RETRO REMOTE TO CHANNEL SURF</div>
+        </div>
+    </div>
+
+    <!-- ON-SCREEN RETRO TV REMOTE FOR CHANNEL 03 -->
+    <aside class="retro-remote-unit" id="retroRemoteUnit" aria-label="Retro TV Remote">
+        <div class="remote-top-cap">
+            <div class="remote-ir-blaster" id="remoteIrBlaster"></div>
+            <span class="remote-brand">5-BAG CMD</span>
+            <button class="remote-min-btn" id="remoteCollapseBtn" onclick="toggleRemoteCollapse()" title="MINIMIZE REMOTE">_</button>
+        </div>
+        <div class="remote-body">
+            <div class="remote-lcd-readout">
+                <div class="remote-lcd-ch" id="remoteLcdChannel">CH 03-01</div>
+                <div class="remote-lcd-sub" id="remoteLcdTitle">READY TO SURF</div>
+            </div>
+            <div class="remote-btn-grid">
+                <button class="rm-key ch-key" onclick="surfChannel(-1)" title="PREVIOUS BROADCAST / SHORT">CH &#9650;</button>
+                <button class="rm-key ch-key" onclick="surfChannel(1)" title="NEXT BROADCAST / SHORT">CH &#9660;</button>
+                <button class="rm-key surf-key" onclick="triggerLiveRandomizer()" title="RANDOM CHANNEL SURF">&#127922; SURF</button>
+                <button class="rm-key shorts-key" onclick="jumpToSection('shortsBroadcastSection')" title="SCROLL TO SHORTS">SHORTS</button>
+                <button class="rm-key vault-key" onclick="switchSource('VAULT')" title="RETURN TO CH_01 VAULT">CH_01</button>
+            </div>
+        </div>
+    </aside>
 
     <!-- SEAMLESS CROSS-DISSOLVE VHS BUMPER OVERLAY -->
     <div id="gifTransitionOverlay" onclick="skipGifTransition()">
@@ -1156,8 +1877,10 @@
                     <div id="modalJournal">// INITIALIZING NODE...</div>
                 </div>
 
-                <div class="modal-action-row">
+                <div class="modal-action-row" id="modalActionRow">
                     <a href="#" id="modalImdb" target="_blank" class="imdb-link">VIEW_DATABASE_ENTRY</a>
+                    <button class="surf-modal-btn" id="modalPrevSurfBtn" onclick="surfChannel(-1)" style="display:none;">&#9664; PREV CH</button>
+                    <button class="surf-modal-btn" id="modalNextSurfBtn" onclick="surfChannel(1)" style="display:none;">NEXT CH &#9654;</button>
                 </div>
             </div>
         </div>
@@ -1166,6 +1889,7 @@
     <script>
         const MOVIES_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0lCS-r1idsXlI-r1hzwww4jLVWuCiKlSYCrua2uMKCN_L8xipIXaMhpWYOw8PpeW8M6gHcHd3bA7V/pub?gid=0&single=true&output=csv';
         const PODCAST_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0lCS-r1idsXlI-r1hzwww4jLVWuCiKlSYCrua2uMKCN_L8xipIXaMhpWYOw8PpeW8M6gHcHd3bA7V/pub?gid=943065993&single=true&output=csv';
+        const SHORTS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0lCS-r1idsXlI-r1hzwww4jLVWuCiKlSYCrua2uMKCN_L8xipIXaMhpWYOw8PpeW8M6gHcHd3bA7V/pub?gid=197311482&single=true&output=csv';
 
         const COLOR_MATRIX = {
             "ACTION": "rgba(255, 90, 0, 0.22)",     
@@ -1179,9 +1903,13 @@
         let currentSourceMode = 'VAULT';
         let movies = [];
         let podcasts = [];
+        let shorts = [];
         let currentGenre = 'ALL';
         let currentFormat = 'ALL';
         let activePool = [];
+        let liveSurfDeck = [];
+        let currentSurfIndex = 0;
+        let remoteVisible = true;
         let audioCtx = null;
         let activeModalTitle = '';
         let mouseNorm = { x: 0.5, y: 0.5 };
@@ -1426,7 +2154,6 @@
 
         /* =========================================================
            VCR CLOCK & WITCHING HOUR ENGINE
-           Modes: 'BLINK_12' (default), 'LIVE_CLOCK', 'FORCE_HAUNTED'
            ========================================================= */
         let vcrClockMode = 'BLINK_12';
         let isWitchingHourActive = false;
@@ -1872,7 +2599,12 @@
         async function initTerminalSystem() {
             const debug = document.getElementById('debugMessage');
             try {
-                const movieRes = await fetch(MOVIES_URL);
+                const [movieRes, podRes, shortRes] = await Promise.all([
+                    fetch(MOVIES_URL),
+                    fetch(PODCAST_URL),
+                    fetch(SHORTS_URL).catch(() => null)
+                ]);
+
                 const movieText = await movieRes.text();
                 const movieRows = movieText.split(/\r?\n/).filter(r => r.trim() !== "").slice(1);
                 movies = movieRows.map(row => {
@@ -1887,7 +2619,6 @@
                     };
                 }).filter(m => m && m.poster && m.poster.toLowerCase().startsWith('http'));
 
-                const podRes = await fetch(PODCAST_URL);
                 const podText = await podRes.text();
                 const podRows = podText.split(/\r?\n/).filter(r => r.trim() !== "").slice(1);
                 podcasts = podRows.map(row => {
@@ -1899,6 +2630,23 @@
                     };
                 }).filter(p => p && p.title);
 
+                if (shortRes && shortRes.ok) {
+                    const shortText = await shortRes.text();
+                    const shortRows = shortText.split(/\r?\n/).filter(r => r.trim() !== "").slice(1);
+                    shorts = shortRows.map(row => {
+                        const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                        if (cols.length < 2) return null;
+                        const clean = cols.map(c => c.replace(/^"|"$/g, '').trim());
+                        return {
+                            title: clean[0],
+                            url: clean[1],
+                            episode: clean[2] ? `EP ${String(clean[2]).padStart(2, '0')}` : 'SHORT',
+                            hookNote: clean[3] || "",
+                            type: "short"
+                        };
+                    }).filter(s => s && s.title && s.url);
+                }
+
                 debug.style.display = 'none';
                 switchSource('VAULT');
             } catch (e) {
@@ -1909,7 +2657,7 @@
         function switchSource(source) {
             currentSourceMode = source;
             const glitchOverlay = document.getElementById('vhsGlitchOverlay');
-            document.getElementById('glitchLabelText').innerText = "TUNING FEED...";
+            document.getElementById('glitchLabelText').innerText = source === 'LIVE' ? "TUNING CH_03 SATELLITE..." : "TUNING CH_01 VAULT...";
             glitchOverlay.style.display = 'block';
             document.body.classList.add('vcr-shake');
             playVcrThump();
@@ -1922,24 +2670,41 @@
                 document.body.classList.remove('vcr-shake');
                 resetSpillColor();
                 
+                const gridEl = document.getElementById('movieGrid');
+                const remoteEl = document.getElementById('retroRemoteUnit');
                 if (source === 'VAULT') {
+                    gridEl.classList.remove('live-grid');
+                    document.getElementById('shortsBroadcastSection').style.display = 'none';
+                    document.getElementById('fullEpisodesDivider').style.display = 'none';
+                    remoteEl.style.display = 'none';
+
                     document.getElementById('searchBar').placeholder = "SCANNING VAULT DATABASE...";
                     document.getElementById('genreContainer').style.display = 'flex';
                     document.getElementById('counterPanel').style.display = 'flex';
+                    document.getElementById('onAirDeck').style.display = 'none';
                     document.getElementById('headerRandBtn').style.display = 'flex';
                     document.getElementById('headerDojoBtn').style.display = 'flex';
                     document.getElementById('headerPrintBtn').style.display = 'flex';
+                    document.getElementById('headerLiveRandBtn').style.display = 'none';
+                    document.getElementById('headerRemoteToggleBtn').style.display = 'none';
                     document.getElementById('mobileFilterToggle').style.display = '';
                     const genres = ['ALL', ...new Set(movies.map(m => m.genre.split(',')[0].trim().toUpperCase()))];
                     renderGenres(genres.sort());
                 } else {
-                    document.getElementById('searchBar').placeholder = "TUNING SATELLITE BROADCASTS...";
+                    gridEl.classList.add('live-grid');
+                    remoteEl.style.display = remoteVisible ? 'flex' : 'none';
+
+                    document.getElementById('searchBar').placeholder = "SEARCH SHORTS & BROADCASTS...";
                     document.getElementById('genreContainer').style.display = 'none';
                     document.getElementById('counterPanel').style.display = 'none';
+                    document.getElementById('onAirDeck').style.display = 'flex';
                     document.getElementById('headerRandBtn').style.display = 'none';
                     document.getElementById('headerDojoBtn').style.display = 'none';
                     document.getElementById('headerPrintBtn').style.display = 'none';
+                    document.getElementById('headerLiveRandBtn').style.display = 'flex';
+                    document.getElementById('headerRemoteToggleBtn').style.display = 'flex';
                     document.getElementById('mobileFilterToggle').style.display = 'none';
+                    document.getElementById('mainHeader').classList.remove('filters-open');
                 }
                 
                 document.getElementById('searchBar').value = "";
@@ -2031,29 +2796,207 @@
                     `;
                 }).join('');
             } else {
-                activePool = podcasts.filter(p => p.title.toLowerCase().includes(search) || p.description.toLowerCase().includes(search));
+                const filteredShorts = shorts.filter(s =>
+                    s.title.toLowerCase().includes(search) ||
+                    s.hookNote.toLowerCase().includes(search) ||
+                    s.episode.toLowerCase().includes(search)
+                );
+
+                const filteredPodcasts = podcasts.filter(p =>
+                    p.title.toLowerCase().includes(search) ||
+                    p.description.toLowerCase().includes(search) ||
+                    p.episode.toLowerCase().includes(search)
+                );
+
+                liveSurfDeck = [...filteredShorts, ...filteredPodcasts];
+                activePool = liveSurfDeck;
+
+                document.getElementById('liveEpTotal').innerText = liveSurfDeck.length;
+
+                const shortsSection = document.getElementById('shortsBroadcastSection');
+                const shortsGrid = document.getElementById('shortsStripGrid');
+                const epDivider = document.getElementById('fullEpisodesDivider');
+
+                if (filteredShorts.length > 0) {
+                    shortsSection.style.display = 'block';
+                    epDivider.style.display = 'block';
+                    document.getElementById('shortsCountLabel').innerText = `CLIPS LOADED: ${filteredShorts.length}`;
+
+                    shortsGrid.innerHTML = filteredShorts.map((s, idx) => {
+                        const videoId = extractYoutubeId(s.url);
+                        const thumbUrl = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : `https://via.placeholder.com/270x480?text=SHORT`;
+                        const surfIdx = idx;
+                        return `
+                            <div class="short-tv-case"
+                                 onmouseenter="applyGenreSpill('LIVE'); playTactileClick();"
+                                 onmouseleave="resetSpillColor()"
+                                 onclick='openSurfItem(${surfIdx})'>
+                                <div class="short-tv-screen">
+                                    <img src="${thumbUrl}" onerror="this.src='https://img.youtube.com/vi/${videoId}/mqdefault.jpg'">
+                                    <div class="crt-tv-scanlines"></div>
+                                    <div class="crt-tv-sweep"></div>
+                                    <div class="short-ep-pill">${s.episode}</div>
+                                    <div class="short-tag-pill">SHORT</div>
+                                    <div class="crt-play-reticle">&#9654;</div>
+                                    ${s.hookNote ? `<div class="short-hook-caption">&ldquo;${s.hookNote}&rdquo;</div>` : ''}
+                                </div>
+                                <div class="short-card-title">${s.title}</div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    shortsSection.style.display = 'none';
+                    epDivider.style.display = 'none';
+                }
                 
-                grid.innerHTML = activePool.map(p => {
+                grid.innerHTML = filteredPodcasts.map((p, idx) => {
                     const videoId = extractYoutubeId(p.url);
                     const thumbUrl = videoId ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg` : `https://via.placeholder.com/400x225?text=NO_SIGNAL`;
+                    const surfIdx = filteredShorts.length + idx;
                     
                     return `
-                        <div class="bootleg-case" 
+                        <div class="crt-tv-case" 
                              onmouseenter="applyGenreSpill('LIVE'); playTactileClick();" 
                              onmouseleave="resetSpillColor()"
-                             onclick='openModal(${JSON.stringify(p).replace(/'/g, "&apos;")})'>
-                            <div class="bootleg-thumb-wrapper">
-                                <img src="${thumbUrl}" class="bootleg-img" onerror="this.src='https://img.youtube.com/vi/${videoId}/mqdefault.jpg'">
-                                <div class="bootleg-overlay-card">
-                                    <div class="bootleg-num">${p.episode}</div>
-                                    <div class="bootleg-title">${p.title}</div>
-                                    <div class="bootleg-date">${p.date}</div>
+                             onclick='openSurfItem(${surfIdx})'>
+                            <div class="crt-tv-screen">
+                                <img src="${thumbUrl}" onerror="this.src='https://img.youtube.com/vi/${videoId}/mqdefault.jpg'">
+                                <div class="crt-tv-scanlines"></div>
+                                <div class="crt-tv-sweep"></div>
+                                <div class="crt-osd-top-left">CH-03 // SAT</div>
+                                <div class="crt-osd-top-right">LIVE</div>
+                                <div class="crt-play-reticle">&#9654;</div>
+                            </div>
+                            <div class="crt-tv-deck">
+                                <div class="crt-deck-header">
+                                    <span class="bootleg-num">${p.episode}</span>
+                                    <span class="bootleg-date">${p.date}</span>
+                                </div>
+                                <div class="bootleg-title">${p.title}</div>
+                                <div class="crt-tv-footer-bar">
+                                    <span class="crt-brand-plate">5-BAG TRINITRON</span>
+                                    <div class="crt-dials">
+                                        <span class="crt-dial-knob"></span>
+                                        <span class="crt-dial-knob"></span>
+                                        <span class="crt-power-led"></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     `;
                 }).join('');
+
+                updateRemoteLcd();
             }
+        }
+
+        /* =========================================================
+           RETRO REMOTE & CHANNEL SURFING ENGINE
+           ========================================================= */
+        function flashRemoteIr() {
+            const unit = document.getElementById('retroRemoteUnit');
+            if (!unit) return;
+            unit.classList.remove('ir-flash');
+            void unit.offsetWidth;
+            unit.classList.add('ir-flash');
+            setTimeout(() => unit.classList.remove('ir-flash'), 180);
+        }
+
+        function updateRemoteLcd() {
+            const chEl = document.getElementById('remoteLcdChannel');
+            const titleEl = document.getElementById('remoteLcdTitle');
+            if (!chEl || !titleEl) return;
+
+            if (liveSurfDeck.length === 0) {
+                chEl.innerText = 'CH 03-00';
+                titleEl.innerText = 'NO SIGNAL';
+                return;
+            }
+            const safeIdx = ((currentSurfIndex % liveSurfDeck.length) + liveSurfDeck.length) % liveSurfDeck.length;
+            const item = liveSurfDeck[safeIdx];
+            const tag = item.type === 'short' ? 'SH' : 'EP';
+            chEl.innerText = `CH 03-${String(safeIdx + 1).padStart(2, '0')} [${tag}]`;
+            titleEl.innerText = item.title.toUpperCase();
+        }
+
+        function toggleRetroRemote() {
+            remoteVisible = !remoteVisible;
+            const remoteEl = document.getElementById('retroRemoteUnit');
+            const btn = document.getElementById('headerRemoteToggleBtn');
+            remoteEl.style.display = remoteVisible ? 'flex' : 'none';
+            btn.classList.toggle('active', remoteVisible);
+            playTactileClick();
+        }
+
+        function toggleRemoteCollapse() {
+            const remoteEl = document.getElementById('retroRemoteUnit');
+            const btn = document.getElementById('remoteCollapseBtn');
+            const isCollapsed = remoteEl.classList.toggle('collapsed');
+            btn.innerText = isCollapsed ? '+' : '_';
+            playTactileClick();
+        }
+
+        function jumpToSection(elId) {
+            flashRemoteIr();
+            playTactileClick();
+            const target = document.getElementById(elId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openSurfItem(index) {
+            if (liveSurfDeck.length === 0) return;
+            currentSurfIndex = ((index % liveSurfDeck.length) + liveSurfDeck.length) % liveSurfDeck.length;
+            updateRemoteLcd();
+            openModal(liveSurfDeck[currentSurfIndex]);
+        }
+
+        function surfChannel(delta) {
+            if (currentSourceMode !== 'LIVE' || liveSurfDeck.length === 0) return;
+            flashRemoteIr();
+            currentSurfIndex = (currentSurfIndex + delta + liveSurfDeck.length) % liveSurfDeck.length;
+            updateRemoteLcd();
+
+            const glitchOverlay = document.getElementById('vhsGlitchOverlay');
+            const nextItem = liveSurfDeck[currentSurfIndex];
+            document.getElementById('glitchLabelText').innerText = `CH 03-${String(currentSurfIndex + 1).padStart(2, '0')} // ${nextItem.type === 'short' ? 'SHORT' : 'LIVE'}`;
+            glitchOverlay.style.display = 'block';
+            playVcrThump();
+
+            setTimeout(() => {
+                glitchOverlay.style.display = 'none';
+                openModal(nextItem, true, true);
+            }, 240);
+        }
+
+        function openLatestBroadcast() {
+            if (podcasts.length === 0) return;
+            const latestIdx = liveSurfDeck.findIndex(item => item.type === 'podcast');
+            if (latestIdx !== -1) {
+                openSurfItem(latestIdx);
+            } else {
+                playVcrThump();
+                openModal(podcasts[0]);
+            }
+        }
+
+        function triggerLiveRandomizer() {
+            if (liveSurfDeck.length === 0 || currentSourceMode !== 'LIVE') return;
+            flashRemoteIr();
+            const glitchOverlay = document.getElementById('vhsGlitchOverlay');
+            document.getElementById('glitchLabelText').innerText = "CHANNEL SURFING...";
+            glitchOverlay.style.display = 'block';
+            document.body.classList.add('vcr-shake');
+            playVcrThump();
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * liveSurfDeck.length);
+                currentSurfIndex = randomIndex;
+                updateRemoteLcd();
+                const chosenBroadcast = liveSurfDeck[randomIndex];
+                glitchOverlay.style.display = 'none';
+                document.body.classList.remove('vcr-shake');
+                openModal(chosenBroadcast);
+            }, 650);
         }
 
         function dissolveGifTransition() {
@@ -2147,6 +3090,8 @@
             const ytIframe = document.getElementById('modalYoutubeIframe');
             const metaDeck = document.getElementById('modalMetaDeck');
             const imdbBtn = document.getElementById('modalImdb');
+            const prevSurfBtn = document.getElementById('modalPrevSurfBtn');
+            const nextSurfBtn = document.getElementById('modalNextSurfBtn');
             const journalLabel = document.getElementById('journalLabelBlock');
             const synopsisBox = document.getElementById('modalSynopsisBox');
             const synopsisTxt = document.getElementById('modalSynopsisText');
@@ -2164,10 +3109,14 @@
                 dossierWin.classList.add('modal-dissolve-in');
             }
 
+            tvFrame.classList.remove('vertical-short-frame');
+
             if (item.type === 'movie') {
                 posterImg.src = item.poster;
                 posterImg.style.display = 'block';
                 imdbBtn.style.display = 'block';
+                prevSurfBtn.style.display = 'none';
+                nextSurfBtn.style.display = 'none';
 
                 journalLabel.innerText = "[ LOGGED_CHRONICLE_ENTRY ]";
                 applyGenreSpill(item.genre);
@@ -2208,10 +3157,39 @@
                         synopsisBox.style.display = 'none';
                     }
                 });
+            } else if (item.type === 'short') {
+                posterImg.style.display = 'none';
+                imdbBtn.style.display = 'none';
+                synopsisBox.style.display = 'none';
+                prevSurfBtn.style.display = 'block';
+                nextSurfBtn.style.display = 'block';
+                tvFrame.classList.add('vertical-short-frame');
+
+                journalLabel.innerText = "[ SHORT_HOOK_NOTE ]";
+                applyGenreSpill('LIVE');
+
+                const videoId = extractYoutubeId(item.url);
+                if (videoId) {
+                    ytIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&modestbranding=1&rel=0`;
+                    tvFrame.style.display = 'flex';
+                } else {
+                    tvFrame.style.display = 'none';
+                }
+
+                metaDeck.innerHTML = `
+                    <div class="data-point"><span class="label">FORMAT:</span> 9:16 VERTICAL SHORT</div>
+                    <div class="data-point"><span class="label">SOURCE EPISODE:</span> ${item.episode}</div>
+                `;
+
+                document.getElementById('modalJournal').innerText = item.hookNote
+                    ? `"${item.hookNote}" — CLIPPED FROM ${item.episode}`
+                    : `// VERTICAL BROADCAST CLIP FROM ${item.episode} //`;
             } else {
                 posterImg.style.display = 'none';
                 imdbBtn.style.display = 'none';
                 synopsisBox.style.display = 'none';
+                prevSurfBtn.style.display = 'block';
+                nextSurfBtn.style.display = 'block';
                 journalLabel.innerText = "[ BROADCAST_SHOW_NOTES ]";
                 applyGenreSpill('LIVE');
 
@@ -3481,7 +4459,7 @@
 
         function extractYoutubeId(url) {
             if (!url) return null;
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|\&v=)([^#\&\?]*).*/;
             const match = url.match(regExp);
             return (match && match[2].length === 11) ? match[2] : null;
         }
@@ -3500,6 +4478,14 @@
                 else if (document.getElementById('dojoOverlay').style.display === 'flex') closeDojoModal();
                 else if (document.getElementById('modalOverlay').style.display === 'flex') closeModal();
                 else if (document.getElementById('receiptOverlay').style.display === 'flex') closeReceiptManifest();
+            } else if (currentSourceMode === 'LIVE' && document.activeElement !== document.getElementById('searchBar')) {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    surfChannel(1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    surfChannel(-1);
+                }
             }
         });
 
