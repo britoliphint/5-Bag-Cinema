@@ -1,4 +1,4 @@
-const CACHE_NAME = '5bag-vault-v9.9';
+const CACHE_NAME = '5bag-vault-v10.0';
 const CORE_ASSETS = [
   './',
   './index.html',
