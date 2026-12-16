@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.6.0</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.6.1</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1805,6 +1805,10 @@
         </div>
     </div>
 
+    <!-- PRIMARY VAULT / EPISODE GRID -->
+    <div id="movieGrid" class="movie-grid"></div>
+    <div id="debugMessage">SCANNING ARCHIVE...</div>
+
     <!-- ON-SCREEN RETRO TELEVISION REMOTE FOR CHANNEL 03 -->
     <aside class="retro-remote-unit" id="retroRemoteUnit" aria-label="Retro TV Remote">
         <div class="remote-top-cap">
@@ -2770,10 +2774,10 @@
                     }).filter(s => s && s.title && s.url);
                 }
 
-                debug.style.display = 'none';
+                if (debug) debug.style.display = 'none';
                 switchSource('VAULT');
             } catch (e) {
-                debug.innerText = "SYSTEM_FAILURE: " + e.message;
+                if (debug) debug.innerText = "SYSTEM_FAILURE: " + e.message;
             }
         }
 
@@ -2800,7 +2804,7 @@
 
                 if (source === 'VAULT') {
                     mastheadEl.innerText = '5_BAG_VAULT';
-                    gridEl.classList.remove('live-grid');
+                    if (gridEl) gridEl.classList.remove('live-grid');
                     document.getElementById('shortsBroadcastSection').style.display = 'none';
                     document.getElementById('fullEpisodesDivider').style.display = 'none';
                     remoteEl.style.display = 'none';
@@ -2819,7 +2823,7 @@
                     renderGenres(genres.sort());
                 } else {
                     mastheadEl.innerText = 'K-BAY CH.03';
-                    gridEl.classList.add('live-grid');
+                    if (gridEl) gridEl.classList.add('live-grid');
                     remoteEl.style.display = remoteVisible ? 'flex' : 'none';
 
                     document.getElementById('searchBar').placeholder = "SEARCH SHORTS & BROADCASTS...";
@@ -2886,6 +2890,7 @@
         function renderGrid() {
             const search = document.getElementById('searchBar').value.toLowerCase();
             const grid = document.getElementById('movieGrid');
+            if (!grid) return;
             
             if (currentSourceMode === 'VAULT') {
                 const baseFiltered = movies.filter(m => {
