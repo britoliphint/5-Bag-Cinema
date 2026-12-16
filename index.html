@@ -19,7 +19,7 @@
             --neon-green: #39ff14;
             --text-main: #e6e8f0;
             --text-muted: #8b92a8;
-            --spill-color: rgba(0, 243, 255, 0.25);
+            --spill-color: rgba(0, 243, 255, 0.22);
         }
 
         * {
@@ -57,7 +57,7 @@
             content: "";
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.68) 100%);
+            background: radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.72) 100%);
             pointer-events: none;
             z-index: 9997;
         }
@@ -70,7 +70,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
         }
 
         .header-top {
@@ -196,7 +196,7 @@
         main {
             max-width: 1440px;
             margin: 0 auto;
-            padding: 24px 24px 120px;
+            padding: 24px 24px 140px;
             position: relative;
         }
 
@@ -319,10 +319,10 @@
             flex-direction: column;
         }
 
-        .movie-card:hover {
+        .movie-card:hover, .movie-card.remote-focus {
             transform: translateY(-4px);
             border-color: var(--neon-cyan);
-            box-shadow: 0 8px 24px rgba(0, 243, 255, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 243, 255, 0.24);
         }
 
         .poster-wrap {
@@ -332,34 +332,63 @@
             overflow: hidden;
         }
 
-        .poster-wrap img {
+        .poster-wrap img.poster-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: opacity 0.25s ease;
+        }
+
+        .poster-wrap img.gif-preview {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .movie-card:hover .poster-wrap.has-gif img.gif-preview {
+            opacity: 1;
         }
 
         .format-tag {
             position: absolute;
             top: 8px;
             right: 8px;
-            background: rgba(7, 7, 11, 0.88);
+            background: rgba(7, 7, 11, 0.9);
             border: 1px solid var(--neon-cyan);
             color: var(--neon-cyan);
             font-size: 0.68rem;
             font-weight: bold;
             padding: 3px 7px;
+            z-index: 2;
         }
 
         .bag-badge {
             position: absolute;
             bottom: 8px;
             left: 8px;
-            background: rgba(7, 7, 11, 0.9);
+            background: rgba(7, 7, 11, 0.92);
             border: 1px solid var(--neon-amber);
             color: var(--neon-amber);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             padding: 3px 7px;
+            z-index: 2;
+        }
+
+        .journal-dot {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: var(--neon-pink);
+            color: #fff;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.45rem;
+            padding: 4px 6px;
+            z-index: 2;
         }
 
         .card-body {
@@ -412,11 +441,11 @@
             padding: 2px 10px;
         }
 
-        /* Vertical 9:16 Shorts Shelf */
+        /* Compact Vertical 9:16 Shorts Shelf */
         .shorts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 16px;
             margin-bottom: 42px;
         }
 
@@ -439,7 +468,7 @@
 
         .short-screen {
             position: relative;
-            aspect-ratio: 9 / 16;
+            aspect-ratio: 9 / 14;
             background: #090a10;
             overflow: hidden;
         }
@@ -467,20 +496,20 @@
         }
 
         .short-ep-tag {
-            background: rgba(7, 7, 11, 0.85);
+            background: rgba(7, 7, 11, 0.88);
             border: 1px solid var(--neon-cyan);
             color: var(--neon-cyan);
             font-family: 'VT323', monospace;
-            font-size: 1rem;
-            padding: 1px 7px;
+            font-size: 0.95rem;
+            padding: 1px 6px;
         }
 
         .short-916-tag {
             background: var(--neon-pink);
             color: #fff;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.48rem;
-            padding: 4px 6px;
+            font-size: 0.44rem;
+            padding: 4px 5px;
         }
 
         .play-reticle {
@@ -498,8 +527,8 @@
         }
 
         .play-circle {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: rgba(7, 7, 11, 0.88);
             border: 2px solid var(--neon-amber);
@@ -507,36 +536,36 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            font-size: 1rem;
             box-shadow: 0 0 14px rgba(255, 176, 0, 0.5);
         }
 
         .short-info {
-            padding: 12px;
+            padding: 10px;
             background: #131522;
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
         }
 
         .short-title {
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 700;
             color: var(--text-main);
             line-height: 1.3;
         }
 
         .short-hook {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
-            line-height: 1.35;
+            line-height: 1.3;
         }
 
         /* Full Episode Retro TV Monitors */
         .episodes-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 24px;
         }
 
@@ -682,7 +711,7 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            width: 156px;
+            width: 164px;
             background: linear-gradient(180deg, #252838 0%, #141622 100%);
             border: 2px solid #3c425e;
             border-radius: 14px;
@@ -742,7 +771,7 @@
             border-radius: 6px;
             color: var(--text-main);
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.46rem;
+            font-size: 0.45rem;
             padding: 8px 4px;
             cursor: pointer;
             text-align: center;
@@ -756,6 +785,11 @@
         }
 
         .rem-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .rem-btn.accent-cyan {
             border-color: var(--neon-cyan);
             color: var(--neon-cyan);
         }
@@ -862,7 +896,7 @@
                 grid-template-columns: 1fr;
             }
             .retro-remote {
-                width: 136px;
+                width: 144px;
                 bottom: 12px;
                 right: 12px;
             }
@@ -872,6 +906,15 @@
             width: 100%;
             border-radius: 4px;
             border: 1px solid var(--border-dim);
+        }
+
+        .detail-gif {
+            width: 100%;
+            max-height: 190px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--neon-pink);
+            margin-top: 10px;
         }
 
         .detail-info p {
@@ -959,7 +1002,7 @@
                     <option value="actors">ACTOR</option>
                     <option value="genre">GENRE</option>
                 </select>
-                <input type="text" id="searchInput" class="search-input" placeholder="Search archive (e.g. Carpenter, 4K, Sci-Fi)..." oninput="renderVault()">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search archive (e.g. Seagal, Carpenter, 4K)..." oninput="renderVault()">
             </div>
 
             <div class="format-pills" id="formatPills">
@@ -1013,6 +1056,7 @@
             <button class="rem-btn" onclick="remoteChannelCycle(1)">CH +</button>
             <button class="rem-btn" onclick="remoteStepCard(-1)">PREV</button>
             <button class="rem-btn" onclick="remoteStepCard(1)">NEXT</button>
+            <button class="rem-btn accent-cyan wide" onclick="remotePlayFocused()">OK / PLAY</button>
             <button class="rem-btn accent-pink wide" onclick="remoteSurfRandom()">SURF RANDOM</button>
         </div>
     </aside>
@@ -1030,7 +1074,7 @@
 
     <script>
         const SHEET_ID = '1iMWEGHuDiopTZfWMNzasF8T29JIiYW_Tkm3nDxUkKTM';
-        const MOVIES_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0lCS-r1idsXlI-r1hzwww4jLVWuCiKlSYCrua2uMKCN_L8xipIXaMhpW8PpeW8M6gHcHd3bA7V/pub?gid=0&single=true&output=csv';
+        const MOVIES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Movies`;
         const PODCAST_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Podcast`;
         const SHORTS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Shorts`;
 
@@ -1057,6 +1101,15 @@
         function getYouTubeThumbnail(url, quality = 'hqdefault') {
             const id = extractYouTubeId(url);
             return id ? `https://i.ytimg.com/vi/${id}/${quality}.jpg` : '';
+        }
+
+        function formatBagRating(raw) {
+            if (!raw) return '';
+            const num = parseInt(raw, 10);
+            if (!isNaN(num) && num >= 1 && num <= 6) {
+                return `${num} BAG${num === 1 ? '' : 'S'}`;
+            }
+            return raw;
         }
 
         function parseCsvRows(rawText) {
@@ -1161,19 +1214,25 @@
 
             document.getElementById('countReadout').textContent = `${filtered.length} OF ${movies.length} TITLES DISPLAYED`;
 
-            grid.innerHTML = filtered.map((m, idx) => `
-                <article class="movie-card" data-surf-idx="${idx}" onclick="openMovieModal(${movies.indexOf(m)})">
-                    <div class="poster-wrap">
-                        <img src="${m.poster}" alt="${m.title}" loading="lazy">
-                        <span class="format-tag">${m.format || 'DISC'}</span>
-                        ${m.rating ? `<span class="bag-badge">${m.rating}</span>` : ''}
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">${m.title} (${m.year})</div>
-                        <div class="card-meta">${m.director} • ${m.genre}</div>
-                    </div>
-                </article>
-            `).join('');
+            grid.innerHTML = filtered.map((m, idx) => {
+                const hasGif = m.transitionGif && m.transitionGif.toLowerCase().startsWith('http');
+                const bagLabel = formatBagRating(m.rating);
+                return `
+                    <article class="movie-card" data-surf-idx="${idx}" onclick="openMovieModal(${movies.indexOf(m)})">
+                        <div class="poster-wrap ${hasGif ? 'has-gif' : ''}">
+                            <img class="poster-img" src="${m.poster}" alt="${m.title}" loading="lazy">
+                            ${hasGif ? `<img class="gif-preview" src="${m.transitionGif}" alt="" loading="lazy">` : ''}
+                            <span class="format-tag">${m.format || 'DISC'}</span>
+                            ${bagLabel ? `<span class="bag-badge">${bagLabel}</span>` : ''}
+                            ${m.journal ? `<span class="journal-dot">NOTES</span>` : ''}
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title">${m.title} (${m.year})</div>
+                            <div class="card-meta">${m.director} • ${m.genre}</div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
         }
 
         function renderKbay() {
@@ -1257,17 +1316,25 @@
             const box = document.getElementById('modalBox');
             box.classList.remove('vertical-mode');
 
+            const imdbUrl = m.imdb
+                ? (m.imdb.startsWith('http') ? m.imdb : `https://www.imdb.com/title/${m.imdb}/`)
+                : '';
+            const hasGif = m.transitionGif && m.transitionGif.toLowerCase().startsWith('http');
+
             document.getElementById('modalTitle').textContent = `${m.title} (${m.year})`;
             document.getElementById('modalContent').innerHTML = `
                 <div class="movie-detail-layout">
-                    <img class="detail-poster" src="${m.poster}" alt="${m.title}">
+                    <div>
+                        <img class="detail-poster" src="${m.poster}" alt="${m.title}">
+                        ${hasGif ? `<img class="detail-gif" src="${m.transitionGif}" alt="VHS Preview">` : ''}
+                    </div>
                     <div class="detail-info">
                         <p><strong>FORMAT:</strong> ${m.format || 'N/A'}</p>
-                        <p><strong>RATING:</strong> ${m.rating || '5 Bags of Popcorn'}</p>
+                        <p><strong>RATING:</strong> ${formatBagRating(m.rating) || '5 BAGS'}</p>
                         <p><strong>DIRECTOR:</strong> ${m.director || 'Unknown'}</p>
                         <p><strong>CAST:</strong> ${m.actors || 'Unknown'}</p>
                         <p><strong>GENRE:</strong> ${m.genre || 'Unclassified'}</p>
-                        ${m.imdb ? `<p><a href="${m.imdb}" target="_blank" rel="noopener" style="color: var(--neon-cyan);">VIEW EXTERNAL ARCHIVE RECORD &rarr;</a></p>` : ''}
+                        ${imdbUrl ? `<p><a href="${imdbUrl}" target="_blank" rel="noopener" style="color: var(--neon-cyan);">VIEW IMDB ARCHIVE RECORD &rarr;</a></p>` : ''}
                         ${m.journal ? `<div class="journal-box"><strong>WATCH JOURNAL:</strong><br>${m.journal}</div>` : ''}
                     </div>
                 </div>
@@ -1349,6 +1416,15 @@
             flashRemoteIr(`ITEM ${String(remoteFocusIndex + 1).padStart(2, '0')}`);
         }
 
+        function remotePlayFocused() {
+            const activeSection = currentSource === 'KBAY' ? '#kbayView' : '#vaultView';
+            const cards = Array.from(document.querySelectorAll(`${activeSection} [data-surf-idx]`));
+            if (!cards.length) return;
+            const idx = remoteFocusIndex >= 0 && remoteFocusIndex < cards.length ? remoteFocusIndex : 0;
+            flashRemoteIr('PLAY');
+            cards[idx].click();
+        }
+
         function remoteSurfRandom() {
             flashStatic();
             if (currentSource === 'KBAY') {
@@ -1381,19 +1457,20 @@
 
                 const movieText = await movieRes.text();
                 movies = parseCsvRows(movieText).map(clean => {
-                    if (clean.length < 9) return null;
+                    if (clean.length < 6) return null;
                     return {
                         title: clean[0],
-                        genre: clean[1],
-                        year: clean[2],
-                        director: clean[3],
-                        actors: clean[4],
-                        poster: clean[5],
-                        rating: clean[6],
-                        format: clean[7],
-                        imdb: clean[8],
-                        journal: clean[9] || "",
-                        transitionGif: clean[11] || "",
+                        genre: clean[1] || '',
+                        year: clean[2] || '',
+                        director: clean[3] || '',
+                        actors: clean[4] || '',
+                        poster: clean[5] || '',
+                        rating: clean[6] || '',
+                        format: clean[7] || '',
+                        imdb: clean[8] || '',
+                        journal: clean[9] || '',
+                        watched: clean[10] || '',
+                        transitionGif: clean[11] || '',
                         type: "movie"
                     };
                 }).filter(m => m && m.poster && m.poster.toLowerCase().startsWith('http'));
