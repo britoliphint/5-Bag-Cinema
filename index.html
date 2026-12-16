@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.5</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.6.0</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,9 +27,61 @@
         }
 
         /* =========================================================
+           CHANNEL 03 THEME: 90s MALIBU SUNSET / K-BAY LIFEGUARD TV
+           ========================================================= */
+        body.ch03-theme {
+            --neon-pink: #ff2a2a;
+            --neon-cyan: #00d4ff;
+            --neon-purple: #ff6b35;
+            --neon-yellow: #ffd60a;
+            --on-air-red: #ff2a2a;
+            --bg-black: #13091f;
+            --grid-line: rgba(255, 107, 53, 0.12);
+            --spill-color: rgba(255, 94, 58, 0.24);
+            background-color: #13091f;
+            background-image:
+                linear-gradient(180deg, #11081c 0%, #261033 42%, #591c34 78%, #152238 100%),
+                linear-gradient(transparent 0%, rgba(255, 214, 10, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+            background-attachment: fixed;
+        }
+
+        body.ch03-theme header {
+            background: linear-gradient(90deg, rgba(22, 8, 28, 0.96) 0%, rgba(64, 16, 32, 0.96) 50%, rgba(12, 28, 46, 0.96) 100%);
+            border-bottom: 3px solid #ffd60a;
+            box-shadow: 0 4px 24px rgba(255, 42, 42, 0.45);
+        }
+
+        body.ch03-theme h1 {
+            text-shadow: 0 0 6px #fff, 0 0 12px #ff2a2a, 0 0 22px #ff6b35;
+        }
+
+        body.ch03-theme .tune-channel.active {
+            border-color: #ffd60a;
+            color: #11081c;
+            background: #ffd60a;
+            box-shadow: 0 0 16px rgba(255, 214, 10, 0.75);
+            text-shadow: none;
+        }
+
+        body.ch03-theme #searchBar {
+            border-color: #ffd60a;
+            color: #ffd60a;
+            box-shadow: 0 0 10px rgba(255, 214, 10, 0.35);
+            background: rgba(15, 7, 22, 0.9);
+        }
+
+        body.ch03-theme .on-air-deck {
+            background: rgba(45, 8, 16, 0.94);
+            border-color: #ffd60a;
+            box-shadow: 0 0 14px rgba(255, 214, 10, 0.3);
+        }
+
+        /* =========================================================
            WITCHING HOUR / CURSED TAPE MODE (12:00 AM - 3:00 AM)
            ========================================================= */
-        body.witching-hour {
+        body.witching-hour:not(.ch03-theme) {
             --neon-pink: #ff2a4b;
             --neon-cyan: #ff5c77;
             --neon-purple: #b81d3a;
@@ -38,7 +90,7 @@
             --spill-color: rgba(255, 0, 40, 0.24);
         }
 
-        body.witching-hour header {
+        body.witching-hour:not(.ch03-theme) header {
             animation: cursedHeaderFlicker 6s infinite;
         }
 
@@ -59,6 +111,7 @@
                 linear-gradient(90deg, transparent 0%, var(--grid-line) 1px, transparent 1px);
             background-size: 30px 30px;
             padding-bottom: calc(80px + env(safe-area-inset-bottom));
+            transition: background-color 0.35s ease;
         }
 
         body::after {
@@ -89,9 +142,6 @@
             pointer-events: none;
         }
 
-        /* =========================================================
-           WEBGL2 CRT PHOSPHOR & VHS TRACKING OVERLAY
-           ========================================================= */
         #crtShaderCanvas {
             position: fixed;
             inset: 0;
@@ -121,7 +171,7 @@
             padding: calc(15px + env(safe-area-inset-top)) 40px 15px 40px;
             position: sticky; top: 0; z-index: 100;
             box-shadow: 0 0 20px var(--neon-pink);
-            transition: transform 0.3s ease-in-out;
+            transition: transform 0.3s ease-in-out, background 0.3s ease, border-color 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -159,7 +209,7 @@
             box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95), 0 0 14px rgba(57, 255, 20, 0.38);
         }
 
-        body.witching-hour .vcr-clock-bezel {
+        body.witching-hour:not(.ch03-theme) .vcr-clock-bezel {
             border-color: #ff2a4b;
             box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 42, 75, 0.45);
         }
@@ -175,7 +225,7 @@
             text-align: center;
         }
 
-        body.witching-hour .vcr-led-digits {
+        body.witching-hour:not(.ch03-theme) .vcr-led-digits {
             color: #ff2a4b;
             text-shadow: 0 0 9px rgba(255, 42, 75, 0.95);
         }
@@ -202,7 +252,7 @@
             text-transform: uppercase;
         }
 
-        body.witching-hour .vcr-clock-tag {
+        body.witching-hour:not(.ch03-theme) .vcr-clock-tag {
             color: #ff7a8f;
             border-left-color: #5c1622;
         }
@@ -314,9 +364,9 @@
 
         .dojo-btn { border-color: var(--neon-yellow); color: var(--neon-yellow); box-shadow: 0 0 10px rgba(255, 230, 0, 0.2); }
         .print-btn { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
-        .live-rand-btn { border-color: var(--on-air-red); color: var(--on-air-red); box-shadow: 0 0 10px rgba(255, 42, 75, 0.25); display: none; }
-        .remote-toggle-btn { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.25); display: none; }
-        .remote-toggle-btn.active { background: var(--neon-cyan); color: #000; }
+        .live-rand-btn { border-color: #ffd60a; color: #ffd60a; box-shadow: 0 0 10px rgba(255, 214, 10, 0.25); display: none; }
+        .remote-toggle-btn { border-color: #00d4ff; color: #00d4ff; box-shadow: 0 0 10px rgba(0, 212, 255, 0.25); display: none; }
+        .remote-toggle-btn.active { background: #00d4ff; color: #000; }
 
         .filter-drawer-btn {
             display: none;
@@ -342,8 +392,8 @@
         .random-btn:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 20px var(--neon-pink); filter: drop-shadow(0 0 4px #fff); }
         .dojo-btn:hover { background: var(--neon-yellow); color: #000; box-shadow: 0 0 20px var(--neon-yellow); }
         .print-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); }
-        .live-rand-btn:hover { background: var(--on-air-red); color: #fff; box-shadow: 0 0 20px var(--on-air-red); }
-        .remote-toggle-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); }
+        .live-rand-btn:hover { background: #ffd60a; color: #11081c; box-shadow: 0 0 20px #ffd60a; }
+        .remote-toggle-btn:hover { background: #00d4ff; color: #000; box-shadow: 0 0 20px #00d4ff; }
 
         .genre-console { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 4px; }
 
@@ -417,8 +467,8 @@
         .live-ep-count {
             font-family: 'VT323', monospace;
             font-size: 1.15rem;
-            color: var(--neon-cyan);
-            border-left: 1px solid rgba(255, 42, 75, 0.4);
+            color: #ffd60a;
+            border-left: 1px solid rgba(255, 214, 10, 0.4);
             padding-left: 8px;
             white-space: nowrap;
         }
@@ -429,8 +479,8 @@
         }
 
         .latest-ep-btn {
-            background: rgba(255, 42, 75, 0.16);
-            border: 1px solid var(--on-air-red);
+            background: #ff2a2a;
+            border: 1px solid #ffd60a;
             color: #fff;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.65rem;
@@ -443,8 +493,57 @@
         }
 
         .latest-ep-btn:hover {
-            background: var(--on-air-red);
-            box-shadow: 0 0 12px var(--on-air-red);
+            background: #ffd60a;
+            color: #11081c;
+            box-shadow: 0 0 12px #ffd60a;
+        }
+
+        /* =========================================================
+           CHANNEL 03: K-BAY MALIBU SURF & SYNDICATION CHYRON
+           ========================================================= */
+        .kbay-surf-chyron {
+            display: none;
+            max-width: 1320px;
+            margin: 18px auto -6px auto;
+            padding: 9px 18px;
+            background: linear-gradient(90deg, rgba(255, 42, 42, 0.92) 0%, rgba(255, 107, 53, 0.92) 48%, rgba(0, 140, 186, 0.92) 100%);
+            border: 2px solid #ffd60a;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 214, 10, 0.28);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-sizing: border-box;
+        }
+
+        body.ch03-theme .kbay-surf-chyron {
+            display: flex;
+        }
+
+        .kbay-chyron-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kbay-buoy-tag {
+            background: #ffd60a;
+            color: #13091f;
+            padding: 2px 8px;
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+        }
+
+        .kbay-chyron-right {
+            font-family: 'VT323', monospace;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            color: #fff8d6;
         }
 
         .witching-banner {
@@ -463,7 +562,7 @@
             box-shadow: 0 0 18px rgba(255, 18, 48, 0.22);
         }
 
-        body.witching-hour .witching-banner {
+        body.witching-hour:not(.ch03-theme) .witching-banner {
             display: block;
         }
 
@@ -474,7 +573,7 @@
             display: none;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 28px 40px 6px 40px;
+            padding: 26px 40px 6px 40px;
             box-sizing: border-box;
         }
 
@@ -482,7 +581,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 2px solid var(--neon-pink);
+            border-bottom: 2px solid #ffd60a;
             padding-bottom: 8px;
             margin-bottom: 20px;
             gap: 12px;
@@ -495,7 +594,7 @@
             font-size: 1rem;
             letter-spacing: 2px;
             color: #fff;
-            text-shadow: 0 0 8px var(--neon-pink);
+            text-shadow: 0 0 10px rgba(255, 42, 42, 0.8);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -503,8 +602,8 @@
 
         .broadcast-section-sub {
             font-family: 'VT323', monospace;
-            font-size: 1.15rem;
-            color: var(--neon-yellow);
+            font-size: 1.2rem;
+            color: #ffd60a;
             letter-spacing: 1px;
         }
 
@@ -514,35 +613,36 @@
             gap: 22px;
         }
 
+        /* Lifeguard Buoy / Weatherproof Monitor Styling for Shorts */
         .short-tv-case {
-            background: linear-gradient(155deg, #171522 0%, #09080f 100%);
-            border: 2px solid #2e2a42;
-            border-radius: 12px;
+            background: linear-gradient(155deg, #2b1426 0%, #110b1c 100%);
+            border: 3px solid #ffd60a;
+            border-radius: 14px;
             padding: 10px;
             cursor: pointer;
             position: relative;
             transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-            box-shadow: 5px 5px 0px var(--neon-pink), inset 0 0 16px rgba(0, 0, 0, 0.9);
+            box-shadow: 6px 6px 0px #ff2a2a, inset 0 0 16px rgba(0, 0, 0, 0.85);
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
         .short-tv-case:hover {
-            border-color: var(--neon-yellow);
+            border-color: #00d4ff;
             transform: translateY(-7px);
-            box-shadow: 0 0 22px rgba(255, 230, 0, 0.45), 0 0 36px rgba(255, 0, 255, 0.25);
+            box-shadow: 0 0 24px rgba(255, 214, 10, 0.55), 0 0 36px rgba(255, 42, 42, 0.4);
         }
 
         .short-tv-screen {
             position: relative;
             width: 100%;
             aspect-ratio: 9 / 16;
-            background: #040408;
-            border: 3px solid #000;
+            background: #070510;
+            border: 3px solid #16091c;
             border-radius: 12px / 14px;
             overflow: hidden;
-            box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.95), 0 0 0 1px #3c3754;
+            box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.92), 0 0 0 1px #ff6b35;
         }
 
         .short-tv-screen img {
@@ -550,22 +650,22 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            filter: contrast(1.15) saturate(1.15) brightness(0.9);
+            filter: contrast(1.14) saturate(1.22) brightness(0.92);
             transition: transform 0.35s ease, filter 0.35s ease;
         }
 
         .short-tv-case:hover .short-tv-screen img {
             transform: scale(1.05);
-            filter: contrast(1.22) saturate(1.25) brightness(1.0);
+            filter: contrast(1.2) saturate(1.3) brightness(1.02);
         }
 
         .short-ep-pill {
             position: absolute;
             top: 8px;
             left: 8px;
-            background: rgba(0, 0, 0, 0.82);
-            border: 1px solid var(--neon-cyan);
-            color: var(--neon-cyan);
+            background: rgba(17, 8, 28, 0.88);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.58rem;
             font-weight: 900;
@@ -578,14 +678,15 @@
             position: absolute;
             top: 8px;
             right: 8px;
-            background: var(--neon-pink);
+            background: #ff2a2a;
+            border: 1px solid #ffd60a;
             color: #fff;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.54rem;
             font-weight: 900;
             padding: 2px 6px;
             letter-spacing: 1px;
-            box-shadow: 0 0 8px var(--neon-pink);
+            box-shadow: 0 0 8px rgba(255, 42, 42, 0.8);
             z-index: 5;
         }
 
@@ -594,12 +695,12 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.94) 45%);
+            background: linear-gradient(transparent, rgba(17, 8, 28, 0.96) 45%);
             padding: 22px 8px 8px 8px;
             font-family: 'VT323', monospace;
             font-size: 1.05rem;
-            color: var(--neon-yellow);
-            text-shadow: 0 0 6px rgba(255, 230, 0, 0.6), 1px 1px 0 #000;
+            color: #ffd60a;
+            text-shadow: 0 0 6px rgba(255, 214, 10, 0.5), 1px 1px 0 #000;
             text-transform: uppercase;
             z-index: 5;
             line-height: 1.1;
@@ -645,37 +746,37 @@
         }
 
         /* =========================================================
-           CHANNEL 03: CRT TELEVISION BROADCAST CARDS
+           CHANNEL 03: K-BAY SUNSET CRT TELEVISION BROADCAST CARDS
            ========================================================= */
         .crt-tv-case {
-            background: linear-gradient(145deg, #16151f 0%, #09090e 100%);
-            border: 3px solid #2c293d;
-            border-radius: 12px;
+            background: linear-gradient(155deg, #1b2238 0%, #170d24 100%);
+            border: 3px solid #00d4ff;
+            border-radius: 14px;
             padding: 12px 12px 10px 12px;
             cursor: pointer;
             position: relative;
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 6px 6px 0px var(--neon-purple), inset 0 0 18px rgba(0, 0, 0, 0.9);
+            box-shadow: 6px 6px 0px #ff2a2a, inset 0 0 18px rgba(0, 0, 0, 0.88);
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
         .crt-tv-case:hover {
-            border-color: var(--neon-cyan);
+            border-color: #ffd60a;
             transform: translateY(-8px);
-            box-shadow: 0 0 24px rgba(0, 243, 255, 0.45), 0 0 40px rgba(255, 0, 255, 0.2);
+            box-shadow: 0 0 24px rgba(0, 212, 255, 0.5), 0 0 40px rgba(255, 107, 53, 0.35);
         }
 
         .crt-tv-screen {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
-            background: #030306;
-            border: 3px solid #000;
+            background: #070914;
+            border: 3px solid #0c0614;
             border-radius: 14px / 10px;
             overflow: hidden;
-            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95), 0 0 0 1px #39354f;
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.92), 0 0 0 1px #ff6b35;
         }
 
         .crt-tv-screen img {
@@ -683,13 +784,13 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            filter: contrast(1.16) saturate(1.12) brightness(0.88);
+            filter: contrast(1.15) saturate(1.2) brightness(0.9);
             transition: transform 0.35s ease, filter 0.35s ease;
         }
 
         .crt-tv-case:hover .crt-tv-screen img {
             transform: scale(1.04);
-            filter: contrast(1.22) saturate(1.2) brightness(0.98);
+            filter: contrast(1.22) saturate(1.28) brightness(1.0);
         }
 
         .crt-tv-scanlines {
@@ -697,8 +798,8 @@
             inset: 0;
             pointer-events: none;
             background:
-                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.32) 50%),
-                radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.72) 100%);
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%),
+                radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.68) 100%);
             background-size: 100% 3px, 100% 100%;
         }
 
@@ -708,7 +809,7 @@
             right: 0;
             height: 18%;
             top: -25%;
-            background: linear-gradient(transparent, rgba(0, 243, 255, 0.16), transparent);
+            background: linear-gradient(transparent, rgba(255, 214, 10, 0.22), transparent);
             pointer-events: none;
             opacity: 0;
         }
@@ -730,8 +831,8 @@
             font-family: 'VT323', monospace;
             font-size: 1.05rem;
             letter-spacing: 1px;
-            color: var(--vcr-green);
-            text-shadow: 0 0 6px rgba(57, 255, 20, 0.9), 1px 1px 0 #000;
+            color: #ffd60a;
+            text-shadow: 0 0 6px rgba(255, 214, 10, 0.85), 1px 1px 0 #000;
             pointer-events: none;
             z-index: 5;
         }
@@ -743,8 +844,8 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            background: rgba(0, 0, 0, 0.72);
-            border: 1px solid rgba(255, 42, 75, 0.7);
+            background: rgba(17, 8, 28, 0.82);
+            border: 1px solid #ffd60a;
             padding: 1px 6px;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.56rem;
@@ -760,8 +861,8 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--on-air-red);
-            box-shadow: 0 0 6px var(--on-air-red);
+            background: #ff2a2a;
+            box-shadow: 0 0 6px #ff2a2a;
         }
 
         .crt-play-reticle {
@@ -772,9 +873,9 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: rgba(0, 0, 0, 0.72);
-            border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 16px rgba(0, 243, 255, 0.65);
+            background: rgba(17, 8, 28, 0.78);
+            border: 2px solid #ffd60a;
+            box-shadow: 0 0 16px rgba(255, 214, 10, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -782,7 +883,7 @@
             font-size: 1.1rem;
             padding-left: 3px;
             box-sizing: border-box;
-            opacity: 0.85;
+            opacity: 0.88;
             transition: all 0.2s ease;
             pointer-events: none;
             z-index: 5;
@@ -791,8 +892,9 @@
         .crt-tv-case:hover .crt-play-reticle {
             opacity: 1;
             transform: translate(-50%, -50%) scale(1.06);
-            border-color: var(--neon-pink);
-            box-shadow: 0 0 22px var(--neon-pink);
+            border-color: #ff2a2a;
+            background: #ff2a2a;
+            box-shadow: 0 0 22px #ff2a2a;
         }
 
         .crt-tv-deck {
@@ -812,7 +914,7 @@
         .bootleg-num {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            color: var(--neon-pink);
+            color: #ffd60a;
             font-size: 0.72rem;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -821,7 +923,7 @@
         .bootleg-date {
             font-family: 'Courier New', monospace;
             font-size: 0.72rem;
-            color: var(--neon-cyan);
+            color: #00d4ff;
             white-space: nowrap;
         }
 
@@ -842,7 +944,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 1px solid #242133;
+            border-top: 1px solid rgba(0, 212, 255, 0.25);
             padding-top: 6px;
             margin-top: 2px;
         }
@@ -852,7 +954,7 @@
             font-size: 0.56rem;
             font-weight: 900;
             letter-spacing: 1.5px;
-            color: #77728f;
+            color: #ff9f68;
         }
 
         .crt-dials {
@@ -865,20 +967,20 @@
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background: #232030;
-            border: 1px solid #4e4969;
+            background: #2a183b;
+            border: 1px solid #ffd60a;
         }
 
         .crt-power-led {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--vcr-green);
-            box-shadow: 0 0 6px var(--vcr-green);
+            background: #ff2a2a;
+            box-shadow: 0 0 6px #ff2a2a;
         }
 
         /* =========================================================
-           ON-SCREEN RETRO TELEVISION REMOTE (CHANNEL SURFING)
+           ON-SCREEN RETRO TELEVISION REMOTE (K-BAY LIFEGUARD CMD)
            ========================================================= */
         .retro-remote-unit {
             display: none;
@@ -886,11 +988,11 @@
             right: 20px;
             bottom: calc(18px + env(safe-area-inset-bottom));
             width: 152px;
-            background: linear-gradient(165deg, #24222e 0%, #111017 100%);
-            border: 3px solid #3c384f;
+            background: linear-gradient(165deg, #3b1320 0%, #170a1c 100%);
+            border: 3px solid #ffd60a;
             border-radius: 16px;
             padding: 10px 10px 12px 10px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92), 0 0 18px rgba(0, 243, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92), 0 0 18px rgba(255, 214, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
             z-index: 12000;
             user-select: none;
             flex-direction: column;
@@ -919,13 +1021,13 @@
             height: 7px;
             border-radius: 4px;
             background: #2b060d;
-            border: 1px solid #591120;
+            border: 1px solid #ff2a2a;
             transition: background 0.12s, box-shadow 0.12s;
         }
 
         .retro-remote-unit.ir-flash .remote-ir-blaster {
-            background: #ff2a4b;
-            box-shadow: 0 0 12px #ff2a4b, 0 0 22px #ff2a4b;
+            background: #ffd60a;
+            box-shadow: 0 0 12px #ffd60a, 0 0 22px #ff2a2a;
         }
 
         .remote-brand {
@@ -933,13 +1035,13 @@
             font-size: 0.52rem;
             font-weight: 900;
             letter-spacing: 1px;
-            color: #9690b0;
+            color: #ffd60a;
         }
 
         .remote-min-btn {
-            background: #0c0b12;
-            border: 1px solid #494461;
-            color: var(--neon-cyan);
+            background: #14081a;
+            border: 1px solid #ffd60a;
+            color: #ffd60a;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.58rem;
             font-weight: 900;
@@ -955,8 +1057,8 @@
         }
 
         .remote-lcd-readout {
-            background: #040a06;
-            border: 2px solid #1e3324;
+            background: #06131c;
+            border: 2px solid #00d4ff;
             padding: 4px 6px;
             text-align: center;
             box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.9);
@@ -966,15 +1068,15 @@
             font-family: 'VT323', monospace;
             font-size: 1.25rem;
             line-height: 1;
-            color: var(--vcr-green);
-            text-shadow: 0 0 6px rgba(57, 255, 20, 0.8);
+            color: #00d4ff;
+            text-shadow: 0 0 6px rgba(0, 212, 255, 0.85);
             letter-spacing: 1px;
         }
 
         .remote-lcd-sub {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.48rem;
-            color: #7ea887;
+            color: #ffd60a;
             letter-spacing: 0.8px;
             margin-top: 2px;
             white-space: nowrap;
@@ -989,9 +1091,9 @@
         }
 
         .rm-key {
-            background: linear-gradient(180deg, #2d2a3b 0%, #191722 100%);
-            border: 1px solid #4f4a66;
-            border-bottom: 3px solid #0c0b12;
+            background: linear-gradient(180deg, #33192b 0%, #1c0d1a 100%);
+            border: 1px solid #6b3349;
+            border-bottom: 3px solid #0e060d;
             border-radius: 5px;
             color: #fff;
             font-family: 'Orbitron', sans-serif;
@@ -1010,45 +1112,46 @@
         }
 
         .rm-key.ch-key {
-            border-color: var(--neon-cyan);
-            color: var(--neon-cyan);
-            box-shadow: 0 0 8px rgba(0, 243, 255, 0.18);
+            border-color: #00d4ff;
+            color: #00d4ff;
+            box-shadow: 0 0 8px rgba(0, 212, 255, 0.18);
         }
 
         .rm-key.ch-key:hover {
-            background: var(--neon-cyan);
+            background: #00d4ff;
             color: #000;
         }
 
         .rm-key.surf-key {
             grid-column: span 2;
-            border-color: var(--neon-pink);
-            color: var(--neon-pink);
-            box-shadow: 0 0 10px rgba(255, 0, 255, 0.22);
+            border-color: #ffd60a;
+            background: linear-gradient(180deg, #ff2a2a 0%, #a81414 100%);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 42, 42, 0.35);
         }
 
         .rm-key.surf-key:hover {
-            background: var(--neon-pink);
-            color: #fff;
+            background: #ffd60a;
+            color: #13091f;
         }
 
         .rm-key.shorts-key {
-            border-color: var(--neon-yellow);
-            color: var(--neon-yellow);
+            border-color: #ffd60a;
+            color: #ffd60a;
         }
 
         .rm-key.shorts-key:hover {
-            background: var(--neon-yellow);
-            color: #000;
+            background: #ffd60a;
+            color: #13091f;
         }
 
         .rm-key.vault-key {
-            border-color: var(--neon-purple);
-            color: #d49bff;
+            border-color: #ff6b35;
+            color: #ff9f68;
         }
 
         .rm-key.vault-key:hover {
-            background: var(--neon-purple);
+            background: #ff6b35;
             color: #fff;
         }
 
@@ -1202,6 +1305,11 @@
             background: #000; border: 3px solid var(--neon-cyan); width: 95%; max-width: 1100px; max-height: 85vh; display: flex; flex-wrap: nowrap; box-shadow: 0 0 30px var(--neon-cyan); position: relative; overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
         }
+        body.ch03-theme .dossier-window {
+            background: #13091f;
+            border-color: #ffd60a;
+            box-shadow: 0 0 34px rgba(255, 42, 42, 0.65);
+        }
         .dossier-window.modal-dissolve-in {
             animation: dossierGlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
@@ -1211,12 +1319,14 @@
         }
         .dossier-poster { flex: 0 0 240px; max-height: 85vh; object-fit: cover; border-right: 3px solid var(--neon-cyan); background: #000; }
         .video-tv-frame { flex: 0 0 440px; background: #050505; border-right: 3px solid var(--neon-cyan); display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; position: relative; }
+        body.ch03-theme .video-tv-frame { border-right-color: #ffd60a; background: #1a0c29; }
         .video-tv-frame.vertical-short-frame { flex: 0 0 320px; }
         .video-tv-inner { width: 100%; aspect-ratio: 16/9; border: 4px solid #222; box-shadow: 0 0 20px var(--neon-pink); background: #000; position: relative; overflow: hidden; }
         .video-tv-frame.vertical-short-frame .video-tv-inner { aspect-ratio: 9/16; max-height: 76vh; width: auto; height: 100%; margin: 0 auto; }
         .video-tv-inner iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:none; }
         .dossier-content { flex: 1 1 auto; padding: 30px; display: flex; flex-direction: column; color: #fff; max-height: 85vh; overflow-y: auto; box-sizing: border-box; min-width: 0; }
         .dossier-title { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--neon-pink); margin-bottom: 16px; text-transform: uppercase; line-height: 1.2; padding-right: 45px; }
+        body.ch03-theme .dossier-title { color: #ffd60a; }
         .data-point { margin-bottom: 10px; font-size: 1.3rem; border-left: 4px solid var(--neon-purple); padding-left: 15px; }
         .label { color: var(--neon-cyan); text-transform: uppercase; margin-right: 10px; font-size: 0.9rem; }
         .synopsis-block {
@@ -1231,10 +1341,10 @@
         .imdb-link { flex: 1 1 200px; padding: 14px; background: var(--neon-cyan); color: #000; text-decoration: none; text-align: center; font-weight: bold; font-family: 'Orbitron', sans-serif; transition: 0.2s; }
         .imdb-link:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px var(--neon-pink); }
         .surf-modal-btn {
-            flex: 1 1 140px; padding: 12px; background: transparent; border: 2px solid var(--neon-pink); color: var(--neon-pink);
+            flex: 1 1 140px; padding: 12px; background: transparent; border: 2px solid #ffd60a; color: #ffd60a;
             font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.85rem; cursor: pointer; transition: 0.2s;
         }
-        .surf-modal-btn:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px var(--neon-pink); }
+        .surf-modal-btn:hover { background: #ffd60a; color: #13091f; box-shadow: 0 0 15px #ffd60a; }
         .close-btn { position: absolute; top: 10px; right: 16px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10020; text-shadow: 0 0 5px var(--neon-pink); touch-action: manipulation; }
 
         /* =========================================================
@@ -1483,7 +1593,6 @@
             .tuner-deck { width: 96%; justify-content: center; }
             .tune-channel { flex: 1; padding: 5px 6px; font-size: 0.7rem; }
 
-            /* Single compact row: Search input + icon buttons */
             .search-container { flex-direction: row; flex-wrap: nowrap; width: 96%; gap: 5px; }
             #searchBar { flex: 1 1 auto; min-width: 0; padding: 5px 8px; font-size: 1.15rem; height: 34px; }
             .random-btn, .dojo-btn, .print-btn, .filter-drawer-btn, .live-rand-btn, .remote-toggle-btn {
@@ -1494,7 +1603,6 @@
             }
             .filter-drawer-btn { display: flex; }
 
-            /* ON AIR Deck compact on mobile */
             .on-air-deck {
                 width: 96%;
                 justify-content: space-between;
@@ -1506,7 +1614,13 @@
             .live-ep-count { font-size: 1rem; padding-left: 6px; }
             .latest-ep-btn { font-size: 0.58rem; padding: 3px 6px; }
 
-            /* Collapsed by default on mobile; expands cleanly when tapping ⚙️ */
+            .kbay-surf-chyron {
+                margin: 10px 10px -4px 10px;
+                padding: 7px 12px;
+                font-size: 0.65rem;
+            }
+            .kbay-chyron-right { font-size: 1rem; }
+
             .status-counter-panel,
             .genre-console {
                 display: none !important;
@@ -1544,7 +1658,6 @@
                 padding: 8px;
             }
 
-            /* Safe-area padded modal + pinned inside-box [X] close button for iPhone */
             #modalOverlay {
                 padding: calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)) 12px;
                 align-items: center;
@@ -1608,7 +1721,7 @@
 
     <header id="mainHeader">
         <div class="header-left-block">
-            <h1>5_BAG_VAULT</h1>
+            <h1 id="mainMastheadTitle">5_BAG_VAULT</h1>
             <div class="vcr-clock-bezel" id="vcrClockBezel" onclick="cycleVcrClockMode()" title="CLICK TO SET VCR CLOCK OR TEST WITCHING HOUR">
                 <div class="vcr-led-digits vcr-blink" id="vcrLedDigits">12:00</div>
                 <div class="vcr-clock-tag" id="vcrClockTag">AM<br>SET CLK</div>
@@ -1631,7 +1744,7 @@
                 <button class="random-btn" id="headerRandBtn" onclick="triggerVhsRandomizer()" title="AUTO LOAD RANDOM FILM">📼</button>
                 <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT AS SEAGAL IN 5-BAG DOJO">🥋</button>
                 <button class="print-btn" id="headerPrintBtn" onclick="generateReceiptManifest()" title="PRINT CURRENT INVENTORY TICKET">🎟️</button>
-                <button class="live-rand-btn" id="headerLiveRandBtn" onclick="triggerLiveRandomizer()" title="TUNE RANDOM BROADCAST OR SHORT">🎲</button>
+                <button class="live-rand-btn" id="headerLiveRandBtn" onclick="triggerLiveRandomizer()" title="SURF RANDOM BROADCAST OR SHORT">🎲</button>
                 <button class="remote-toggle-btn active" id="headerRemoteToggleBtn" onclick="toggleRetroRemote()" title="TOGGLE ON-SCREEN RETRO REMOTE">📺</button>
                 <button class="filter-drawer-btn" id="mobileFilterToggle" onclick="toggleMobileFilters()" title="TOGGLE FILTERS">⚙️</button>
             </div>
@@ -1657,6 +1770,17 @@
         <div id="genreContainer" class="genre-console"></div>
     </header>
 
+    <!-- CHANNEL 03: K-BAY MALIBU SURF & SYNDICATION CHYRON -->
+    <div class="kbay-surf-chyron" id="kbaySurfChyron">
+        <div class="kbay-chyron-left">
+            <span class="kbay-buoy-tag">TOWER 03</span>
+            <span>BAYWATCH SYNDICATION FEED // TOM BOATWATER BROADCAST</span>
+        </div>
+        <div class="kbay-chyron-right">
+            SURF: 4-6 FT // WATER: 68&deg;F // WIND: 12 KT WSW
+        </div>
+    </div>
+
     <div class="witching-banner" id="witchingBanner">
         &#9760; WITCHING HOUR DETECTED (12:00 AM &ndash; 3:00 AM) // CURSED HORROR &amp; MIDNIGHT TAPES PRIORITIZED &#9760;
     </div>
@@ -1665,7 +1789,7 @@
     <section id="shortsBroadcastSection">
         <div class="broadcast-section-bar">
             <div class="broadcast-section-title">
-                <span>&#9889; 9:16 VERTICAL CLIPS // YOUTUBE SHORTS</span>
+                <span>&#9889; LIFEGUARD WATCH // 9:16 VERTICAL SHORTS</span>
             </div>
             <div class="broadcast-section-sub" id="shortsCountLabel">CLIPS LOADED: 0</div>
         </div>
@@ -1673,19 +1797,19 @@
     </section>
 
     <div id="fullEpisodesDivider">
-        <div class="broadcast-section-bar" style="margin-bottom:0; border-bottom-color: var(--neon-cyan);">
-            <div class="broadcast-section-title" style="text-shadow: 0 0 8px var(--neon-cyan);">
-                <span>&#128225; FULL BROADCAST ARCHIVE // EPISODES</span>
+        <div class="broadcast-section-bar" style="margin-bottom:0; border-bottom-color: #00d4ff;">
+            <div class="broadcast-section-title" style="text-shadow: 0 0 8px #00d4ff;">
+                <span>&#128225; K-BAY SYNDICATION // FULL PODCAST EPISODES</span>
             </div>
-            <div class="broadcast-section-sub" style="color: var(--neon-cyan);">USE RETRO REMOTE TO CHANNEL SURF</div>
+            <div class="broadcast-section-sub" style="color: #00d4ff;">USE K-BAY REMOTE TO CHANNEL SURF</div>
         </div>
     </div>
 
-    <!-- ON-SCREEN RETRO TV REMOTE FOR CHANNEL 03 -->
+    <!-- ON-SCREEN RETRO TELEVISION REMOTE FOR CHANNEL 03 -->
     <aside class="retro-remote-unit" id="retroRemoteUnit" aria-label="Retro TV Remote">
         <div class="remote-top-cap">
             <div class="remote-ir-blaster" id="remoteIrBlaster"></div>
-            <span class="remote-brand">5-BAG CMD</span>
+            <span class="remote-brand">K-BAY CMD</span>
             <button class="remote-min-btn" id="remoteCollapseBtn" onclick="toggleRemoteCollapse()" title="MINIMIZE REMOTE">_</button>
         </div>
         <div class="remote-body">
@@ -1724,7 +1848,7 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.5</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.6</h2>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
@@ -1847,9 +1971,6 @@
         <div class="vhs-static-line" style="animation-delay: -0.3s; height: 4px;"></div>
         <div style="position: absolute; top:45%; width:100%; text-align:center; color:#fff; font-size:3rem; font-family:'Orbitron', sans-serif; letter-spacing:5px; text-shadow:0 0 10px var(--neon-pink);" id="glitchLabelText">TRACKING...</div>
     </div>
-
-    <div id="debugMessage">INITIATING BOOT SEQUENCE...</div>
-    <div class="movie-grid" id="movieGrid"></div>
 
     <div id="modalOverlay">
         <div class="dossier-window" id="dossierWindow">
@@ -2143,7 +2264,7 @@
                 gl.uniform2f(uRes, canvas.width, canvas.height);
                 gl.uniform1f(uTime, nowMs * 0.001);
                 gl.uniform1f(uTracking, trackingValue);
-                gl.uniform1f(uHaunted, isWitchingHourActive ? 1.0 : 0.0);
+                gl.uniform1f(uHaunted, (isWitchingHourActive && currentSourceMode !== 'LIVE') ? 1.0 : 0.0);
                 gl.uniform2f(uMouse, mouseNorm.x, 1.0 - mouseNorm.y);
 
                 gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -2569,12 +2690,12 @@
         }
 
         function applyGenreSpill(genreString) {
-            if (isWitchingHourActive) {
-                document.documentElement.style.setProperty('--spill-color', 'rgba(255, 0, 40, 0.28)');
+            if (currentSourceMode === 'LIVE') {
+                document.documentElement.style.setProperty('--spill-color', 'rgba(255, 94, 58, 0.26)'); 
                 return;
             }
-            if (currentSourceMode === 'LIVE') {
-                document.documentElement.style.setProperty('--spill-color', 'rgba(157, 0, 255, 0.25)'); 
+            if (isWitchingHourActive) {
+                document.documentElement.style.setProperty('--spill-color', 'rgba(255, 0, 40, 0.28)');
                 return;
             }
             const tags = genreString ? genreString.toUpperCase() : "";
@@ -2589,7 +2710,9 @@
         }
 
         function resetSpillColor() {
-            if (isWitchingHourActive) {
+            if (currentSourceMode === 'LIVE') {
+                document.documentElement.style.setProperty('--spill-color', 'rgba(255, 94, 58, 0.24)');
+            } else if (isWitchingHourActive) {
                 document.documentElement.style.setProperty('--spill-color', 'rgba(255, 0, 40, 0.24)');
             } else {
                 document.documentElement.style.setProperty('--spill-color', 'rgba(157, 0, 255, 0.15)');
@@ -2657,7 +2780,7 @@
         function switchSource(source) {
             currentSourceMode = source;
             const glitchOverlay = document.getElementById('vhsGlitchOverlay');
-            document.getElementById('glitchLabelText').innerText = source === 'LIVE' ? "TUNING CH_03 SATELLITE..." : "TUNING CH_01 VAULT...";
+            document.getElementById('glitchLabelText').innerText = source === 'LIVE' ? "TUNING K-BAY CH.03..." : "TUNING CH_01 VAULT...";
             glitchOverlay.style.display = 'block';
             document.body.classList.add('vcr-shake');
             playVcrThump();
@@ -2668,11 +2791,15 @@
             setTimeout(() => {
                 glitchOverlay.style.display = 'none';
                 document.body.classList.remove('vcr-shake');
+                document.body.classList.toggle('ch03-theme', source === 'LIVE');
                 resetSpillColor();
                 
                 const gridEl = document.getElementById('movieGrid');
                 const remoteEl = document.getElementById('retroRemoteUnit');
+                const mastheadEl = document.getElementById('mainMastheadTitle');
+
                 if (source === 'VAULT') {
+                    mastheadEl.innerText = '5_BAG_VAULT';
                     gridEl.classList.remove('live-grid');
                     document.getElementById('shortsBroadcastSection').style.display = 'none';
                     document.getElementById('fullEpisodesDivider').style.display = 'none';
@@ -2691,6 +2818,7 @@
                     const genres = ['ALL', ...new Set(movies.map(m => m.genre.split(',')[0].trim().toUpperCase()))];
                     renderGenres(genres.sort());
                 } else {
+                    mastheadEl.innerText = 'K-BAY CH.03';
                     gridEl.classList.add('live-grid');
                     remoteEl.style.display = remoteVisible ? 'flex' : 'none';
 
@@ -2863,8 +2991,8 @@
                                 <img src="${thumbUrl}" onerror="this.src='https://img.youtube.com/vi/${videoId}/mqdefault.jpg'">
                                 <div class="crt-tv-scanlines"></div>
                                 <div class="crt-tv-sweep"></div>
-                                <div class="crt-osd-top-left">CH-03 // SAT</div>
-                                <div class="crt-osd-top-right">LIVE</div>
+                                <div class="crt-osd-top-left">K-BAY // CH-03</div>
+                                <div class="crt-osd-top-right">ON AIR</div>
                                 <div class="crt-play-reticle">&#9654;</div>
                             </div>
                             <div class="crt-tv-deck">
@@ -2874,7 +3002,7 @@
                                 </div>
                                 <div class="bootleg-title">${p.title}</div>
                                 <div class="crt-tv-footer-bar">
-                                    <span class="crt-brand-plate">5-BAG TRINITRON</span>
+                                    <span class="crt-brand-plate">K-BAY SYNDICATION</span>
                                     <div class="crt-dials">
                                         <span class="crt-dial-knob"></span>
                                         <span class="crt-dial-knob"></span>
@@ -2958,7 +3086,7 @@
 
             const glitchOverlay = document.getElementById('vhsGlitchOverlay');
             const nextItem = liveSurfDeck[currentSurfIndex];
-            document.getElementById('glitchLabelText').innerText = `CH 03-${String(currentSurfIndex + 1).padStart(2, '0')} // ${nextItem.type === 'short' ? 'SHORT' : 'LIVE'}`;
+            document.getElementById('glitchLabelText').innerText = `K-BAY 03-${String(currentSurfIndex + 1).padStart(2, '0')} // ${nextItem.type === 'short' ? 'SHORT' : 'LIVE'}`;
             glitchOverlay.style.display = 'block';
             playVcrThump();
 
@@ -3165,7 +3293,7 @@
                 nextSurfBtn.style.display = 'block';
                 tvFrame.classList.add('vertical-short-frame');
 
-                journalLabel.innerText = "[ SHORT_HOOK_NOTE ]";
+                journalLabel.innerText = "[ LIFEGUARD_HOOK_NOTE ]";
                 applyGenreSpill('LIVE');
 
                 const videoId = extractYoutubeId(item.url);
@@ -3190,7 +3318,7 @@
                 synopsisBox.style.display = 'none';
                 prevSurfBtn.style.display = 'block';
                 nextSurfBtn.style.display = 'block';
-                journalLabel.innerText = "[ BROADCAST_SHOW_NOTES ]";
+                journalLabel.innerText = "[ K-BAY_BROADCAST_NOTES ]";
                 applyGenreSpill('LIVE');
 
                 const videoId = extractYoutubeId(item.url);
