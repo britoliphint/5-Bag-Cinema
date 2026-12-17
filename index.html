@@ -1603,6 +1603,106 @@
             .dojo-end-screen { flex-direction: column; overflow-y: auto; }
             .end-photo-frame { flex: 0 0 140px; width: 100%; }
         }
+
+        /* =========================================================
+           CHANNEL 03 ISOLATED THEME: BAYWATCH SUNSET x PUBLIC ACCESS
+           (Zero impact on Channel 01 Vault)
+           ========================================================= */
+        body.live-theme {
+            --neon-pink: #ff4e2a;       /* Lifeguard coral / sunset red */
+            --neon-cyan: #ffd166;       /* Public access broadcast yellow */
+            --neon-purple: #ff7b00;     /* Dusk tangerine */
+            --neon-yellow: #ffe066;     /* Chyron sand gold */
+            --vcr-green: #ff5e3a;       /* Warm amber-red cable box LED */
+            --grid-line: rgba(255, 209, 102, 0.06);
+            --spill-color: rgba(255, 94, 58, 0.22);
+
+            background-color: #160a1e;
+            background-image:
+                linear-gradient(transparent 0%, rgba(255, 209, 102, 0.05) 1px, transparent 1px),
+                linear-gradient(180deg, #12071c 0%, #3d1238 42%, #8c2743 72%, #c94e36 92%, #e07b39 100%);
+            background-size: 100% 4px, 100% 100%;
+            background-attachment: fixed;
+        }
+
+        body.live-theme header {
+            background: rgba(18, 8, 24, 0.94);
+            border-bottom: 4px solid #ffd166;
+            box-shadow: 0 4px 0 #ff4e2a, 0 0 22px rgba(255, 78, 42, 0.35);
+        }
+
+        body.live-theme h1 {
+            text-shadow: 2px 2px 0 #ff4e2a, -2px -2px 0 #00c2d1;
+            letter-spacing: 3px;
+        }
+
+        body.live-theme .on-air-deck {
+            background: #1a0714;
+            border: 2px solid #ffd166;
+            box-shadow: 3px 3px 0 #ff4e2a;
+        }
+
+        body.live-theme .short-tv-case {
+            background: linear-gradient(160deg, #2b1d2e 0%, #140d18 100%);
+            border: 3px solid #4a3548;
+            box-shadow: 5px 5px 0 #ffd166, inset 0 0 12px rgba(0, 0, 0, 0.85);
+        }
+
+        body.live-theme .short-tv-case:hover {
+            border-color: #ffd166;
+            box-shadow: 6px 6px 0 #ff4e2a, 0 0 22px rgba(255, 209, 102, 0.4);
+        }
+
+        body.live-theme .short-ep-pill {
+            background: #ff4e2a;
+            color: #fff;
+            border: 1px solid #ffd166;
+        }
+
+        body.live-theme .short-tag-pill {
+            background: #ffd166;
+            color: #160a1e;
+            box-shadow: none;
+        }
+
+        body.live-theme .crt-tv-case {
+            background: linear-gradient(155deg, #2c2229 0%, #140f16 100%);
+            border: 3px solid #523b42;
+            box-shadow: 6px 6px 0 #ff4e2a, inset 0 0 16px rgba(0, 0, 0, 0.9);
+        }
+
+        body.live-theme .crt-tv-case:hover {
+            border-color: #ffd166;
+            box-shadow: 7px 7px 0 #00c2d1, 0 0 24px rgba(255, 123, 0, 0.45);
+        }
+
+        body.live-theme .crt-osd-top-left {
+            color: #ffd166;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        body.live-theme .retro-remote-unit {
+            background: linear-gradient(170deg, #3b261d 0%, #1c1310 100%);
+            border: 3px solid #7a5440;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9), 0 0 16px rgba(255, 123, 0, 0.25);
+        }
+
+        body.live-theme .remote-lcd-readout {
+            background: #140605;
+            border-color: #59261b;
+        }
+
+        body.live-theme .remote-lcd-ch {
+            color: #ff7b00;
+            text-shadow: 0 0 8px rgba(255, 123, 0, 0.85);
+        }
+
+        body.live-theme .broadcast-section-bar {
+            background: rgba(20, 8, 22, 0.72);
+            border: 2px solid #ffd166;
+            border-left: 8px solid #ff4e2a;
+            padding: 8px 14px;
+        }
     </style>
 </head>
 <body>
@@ -2578,7 +2678,7 @@
                 return;
             }
             if (currentSourceMode === 'LIVE') {
-                document.documentElement.style.setProperty('--spill-color', 'rgba(157, 0, 255, 0.25)'); 
+                document.documentElement.style.setProperty('--spill-color', 'rgba(255, 94, 58, 0.22)'); 
                 return;
             }
             const tags = genreString ? genreString.toUpperCase() : "";
@@ -2595,6 +2695,8 @@
         function resetSpillColor() {
             if (isWitchingHourActive) {
                 document.documentElement.style.setProperty('--spill-color', 'rgba(255, 0, 40, 0.24)');
+            } else if (currentSourceMode === 'LIVE') {
+                document.documentElement.style.setProperty('--spill-color', 'rgba(255, 94, 58, 0.22)');
             } else {
                 document.documentElement.style.setProperty('--spill-color', 'rgba(157, 0, 255, 0.15)');
             }
@@ -2672,11 +2774,11 @@
             setTimeout(() => {
                 glitchOverlay.style.display = 'none';
                 document.body.classList.remove('vcr-shake');
-                resetSpillColor();
                 
                 const gridEl = document.getElementById('movieGrid');
                 const remoteEl = document.getElementById('retroRemoteUnit');
                 if (source === 'VAULT') {
+                    document.body.classList.remove('live-theme');
                     gridEl.classList.remove('live-grid');
                     document.getElementById('shortsBroadcastSection').style.display = 'none';
                     document.getElementById('fullEpisodesDivider').style.display = 'none';
@@ -2695,6 +2797,7 @@
                     const genres = ['ALL', ...new Set(movies.map(m => m.genre.split(',')[0].trim().toUpperCase()))];
                     renderGenres(genres.sort());
                 } else {
+                    document.body.classList.add('live-theme');
                     gridEl.classList.add('live-grid');
                     remoteEl.style.display = remoteVisible ? 'flex' : 'none';
 
@@ -2711,6 +2814,7 @@
                     document.getElementById('mainHeader').classList.remove('filters-open');
                 }
                 
+                resetSpillColor();
                 document.getElementById('searchBar').value = "";
                 renderGrid();
             }, 500);
