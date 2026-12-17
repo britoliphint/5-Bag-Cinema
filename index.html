@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.6</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.7</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -468,6 +468,94 @@
         }
 
         /* =========================================================
+           CHANNEL 03: WHOLESOME COMMUNITY CHYRON TICKER
+           ========================================================= */
+        .tom-chyron-bar {
+            display: none;
+            width: 100%;
+            background: #14071a;
+            border-top: 2px solid #ff4e2a;
+            border-bottom: 2px solid #ffd166;
+            color: #ffd166;
+            font-family: 'VT323', monospace;
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+            position: relative;
+            z-index: 90;
+        }
+
+        body.live-theme .tom-chyron-bar {
+            display: flex;
+            align-items: center;
+        }
+
+        .chyron-label {
+            background: #ff4e2a;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            padding: 6px 12px;
+            flex-shrink: 0;
+            z-index: 2;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .chyron-track {
+            display: inline-block;
+            padding-left: 100%;
+            animation: tomTickerScroll 42s linear infinite;
+            line-height: 1.6;
+        }
+
+        .tom-chyron-bar:hover .chyron-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes tomTickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* =========================================================
+           CHANNEL 03: SLO-MO & PEP TALK TOAST BANNER
+           ========================================================= */
+        #tomToastBanner {
+            display: none;
+            position: fixed;
+            top: calc(96px + env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 8, 22, 0.96);
+            border: 2px solid #ffd166;
+            border-left: 6px solid #ff4e2a;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            padding: 10px 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(255, 209, 102, 0.35);
+            z-index: 30000;
+            text-align: center;
+            max-width: 90vw;
+            pointer-events: none;
+        }
+
+        body.slomo-active {
+            filter: saturate(1.25) sepia(0.18) brightness(1.06);
+            transition: filter 0.6s ease;
+        }
+
+        body.slomo-active .chyron-track {
+            animation-duration: 95s;
+        }
+
+        /* =========================================================
            CHANNEL 03: VERTICAL 9:16 SHORTS BROADCAST SHELF
            ========================================================= */
         #shortsBroadcastSection {
@@ -512,7 +600,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(155px, 185px));
             justify-content: flex-start;
-            gap: 16px;
+            gap: 18px;
         }
 
         .short-tv-case {
@@ -529,10 +617,16 @@
             gap: 6px;
         }
 
+        /* Charming slightly crooked VHS sticker tilt */
+        .short-tv-case:nth-child(odd) { transform: rotate(-0.8deg); }
+        .short-tv-case:nth-child(even) { transform: rotate(0.7deg); }
+        .short-tv-case:nth-child(3n) { transform: rotate(-0.35deg); }
+
         .short-tv-case:hover {
             border-color: var(--neon-yellow);
-            transform: translateY(-6px);
+            transform: translateY(-6px) rotate(0deg) scale(1.02);
             box-shadow: 0 0 20px rgba(255, 230, 0, 0.45), 0 0 32px rgba(255, 0, 255, 0.25);
+            z-index: 4;
         }
 
         .short-tv-screen {
@@ -581,15 +675,26 @@
             position: absolute;
             top: 6px;
             right: 6px;
-            background: var(--neon-pink);
-            color: #fff;
+            background: #ffd166;
+            color: #160a1e;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.5rem;
+            font-size: 0.48rem;
             font-weight: 900;
             padding: 2px 5px;
-            letter-spacing: 1px;
-            box-shadow: 0 0 8px var(--neon-pink);
+            letter-spacing: 0.8px;
             z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .short-tag-pill::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #ff4e2a;
+            animation: onAirPulse 1.6s infinite ease-in-out;
         }
 
         .short-hook-caption {
@@ -747,12 +852,12 @@
             align-items: center;
             gap: 4px;
             background: rgba(0, 0, 0, 0.72);
-            border: 1px solid rgba(255, 42, 75, 0.7);
+            border: 1px solid rgba(255, 209, 102, 0.8);
             padding: 1px 6px;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.56rem;
             font-weight: 900;
-            color: #fff;
+            color: #ffd166;
             letter-spacing: 1px;
             pointer-events: none;
             z-index: 5;
@@ -763,8 +868,8 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--on-air-red);
-            box-shadow: 0 0 6px var(--on-air-red);
+            background: #ff4e2a;
+            box-shadow: 0 0 6px #ff4e2a;
         }
 
         .crt-play-reticle {
@@ -855,7 +960,7 @@
             font-size: 0.56rem;
             font-weight: 900;
             letter-spacing: 1.5px;
-            color: #77728f;
+            color: #9e8f9e;
         }
 
         .crt-dials {
@@ -888,7 +993,7 @@
             position: fixed;
             right: 20px;
             bottom: calc(18px + env(safe-area-inset-bottom));
-            width: 152px;
+            width: 158px;
             background: linear-gradient(165deg, #24222e 0%, #111017 100%);
             border: 3px solid #3c384f;
             border-radius: 16px;
@@ -933,10 +1038,10 @@
 
         .remote-brand {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.52rem;
+            font-size: 0.5rem;
             font-weight: 900;
-            letter-spacing: 1px;
-            color: #9690b0;
+            letter-spacing: 0.8px;
+            color: #c2b2a3;
         }
 
         .remote-min-btn {
@@ -977,7 +1082,7 @@
         .remote-lcd-sub {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.48rem;
-            color: #7ea887;
+            color: #f0cf89;
             letter-spacing: 0.8px;
             margin-top: 2px;
             white-space: nowrap;
@@ -998,9 +1103,9 @@
             border-radius: 5px;
             color: #fff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             font-weight: 900;
-            padding: 7px 4px;
+            padding: 7px 3px;
             cursor: pointer;
             text-align: center;
             transition: transform 0.08s ease, box-shadow 0.15s ease;
@@ -1035,6 +1140,27 @@
             color: #fff;
         }
 
+        .rm-key.slomo-key {
+            border-color: #00c2d1;
+            color: #7ef9ff;
+        }
+
+        .rm-key.slomo-key:hover,
+        .rm-key.slomo-key.active {
+            background: #00c2d1;
+            color: #000;
+        }
+
+        .rm-key.pep-key {
+            border-color: #ffe066;
+            color: #ffe066;
+        }
+
+        .rm-key.pep-key:hover {
+            background: #ffe066;
+            color: #000;
+        }
+
         .rm-key.shorts-key {
             border-color: var(--neon-yellow);
             color: var(--neon-yellow);
@@ -1047,7 +1173,7 @@
 
         .rm-key.vault-key {
             border-color: var(--neon-purple);
-            color: #d49bff;
+            color: #ffd1a6;
         }
 
         .rm-key.vault-key:hover {
@@ -1486,7 +1612,6 @@
             .tuner-deck { width: 96%; justify-content: center; }
             .tune-channel { flex: 1; padding: 5px 6px; font-size: 0.7rem; }
 
-            /* Single compact row: Search input + icon buttons */
             .search-container { flex-direction: row; flex-wrap: nowrap; width: 96%; gap: 5px; }
             #searchBar { flex: 1 1 auto; min-width: 0; padding: 5px 8px; font-size: 1.15rem; height: 34px; }
             .random-btn, .dojo-btn, .print-btn, .filter-drawer-btn, .live-rand-btn, .remote-toggle-btn {
@@ -1497,7 +1622,6 @@
             }
             .filter-drawer-btn { display: flex; }
 
-            /* ON AIR Deck compact on mobile */
             .on-air-deck {
                 width: 96%;
                 justify-content: space-between;
@@ -1509,7 +1633,6 @@
             .live-ep-count { font-size: 1rem; padding-left: 6px; }
             .latest-ep-btn { font-size: 0.58rem; padding: 3px 6px; }
 
-            /* Collapsed by default on mobile; expands cleanly when tapping ⚙️ */
             .status-counter-panel,
             .genre-console {
                 display: none !important;
@@ -1535,7 +1658,7 @@
 
             #shortsBroadcastSection { padding: 14px 14px 4px 14px; }
             #fullEpisodesDivider { padding: 0 14px; margin: 14px auto -10px auto; }
-            .shorts-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .shorts-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .short-tv-screen { max-height: 220px; }
 
             .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 12px; }
@@ -1544,11 +1667,10 @@
             .retro-remote-unit {
                 right: 10px;
                 bottom: calc(10px + env(safe-area-inset-bottom));
-                width: 136px;
+                width: 142px;
                 padding: 8px;
             }
 
-            /* Safe-area padded modal + pinned inside-box [X] close button for iPhone */
             #modalOverlay {
                 padding: calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)) 12px;
                 align-items: center;
@@ -1609,11 +1731,11 @@
            (Zero impact on Channel 01 Vault)
            ========================================================= */
         body.live-theme {
-            --neon-pink: #ff4e2a;       /* Lifeguard coral / sunset red */
-            --neon-cyan: #ffd166;       /* Public access broadcast yellow */
-            --neon-purple: #ff7b00;     /* Dusk tangerine */
-            --neon-yellow: #ffe066;     /* Chyron sand gold */
-            --vcr-green: #ff5e3a;       /* Warm amber-red cable box LED */
+            --neon-pink: #ff4e2a;
+            --neon-cyan: #ffd166;
+            --neon-purple: #ff7b00;
+            --neon-yellow: #ffe066;
+            --vcr-green: #ff5e3a;
             --grid-line: rgba(255, 209, 102, 0.06);
             --spill-color: rgba(255, 94, 58, 0.22);
 
@@ -1657,12 +1779,6 @@
             background: #ff4e2a;
             color: #fff;
             border: 1px solid #ffd166;
-        }
-
-        body.live-theme .short-tag-pill {
-            background: #ffd166;
-            color: #160a1e;
-            box-shadow: none;
         }
 
         body.live-theme .crt-tv-case {
@@ -1710,6 +1826,9 @@
     <!-- HARDWARE-ACCELERATED WEBGL2 CRT & VHS TRACKING OVERLAY -->
     <canvas id="crtShaderCanvas"></canvas>
 
+    <!-- WHOLESOME TOAST BANNER FOR PEP TIPS & SLO-MO -->
+    <div id="tomToastBanner"></div>
+
     <header id="mainHeader">
         <div class="header-left-block">
             <h1>5_BAG_VAULT</h1>
@@ -1735,8 +1854,8 @@
                 <button class="random-btn" id="headerRandBtn" onclick="triggerVhsRandomizer()" title="AUTO LOAD RANDOM FILM">📼</button>
                 <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT AS SEAGAL IN 5-BAG DOJO">🥋</button>
                 <button class="print-btn" id="headerPrintBtn" onclick="generateReceiptManifest()" title="PRINT CURRENT INVENTORY TICKET">🎟️</button>
-                <button class="live-rand-btn" id="headerLiveRandBtn" onclick="triggerLiveRandomizer()" title="TUNE RANDOM BROADCAST OR SHORT">🎲</button>
-                <button class="remote-toggle-btn active" id="headerRemoteToggleBtn" onclick="toggleRetroRemote()" title="TOGGLE ON-SCREEN RETRO REMOTE">📺</button>
+                <button class="live-rand-btn" id="headerLiveRandBtn" onclick="triggerLiveRandomizer()" title="RANDOM HIJINK / CHANNEL SURF">🎲</button>
+                <button class="remote-toggle-btn active" id="headerRemoteToggleBtn" onclick="toggleRetroRemote()" title="TOGGLE TOM'S RETRO REMOTE">📺</button>
                 <button class="filter-drawer-btn" id="mobileFilterToggle" onclick="toggleMobileFilters()" title="TOGGLE FILTERS">⚙️</button>
             </div>
             
@@ -1751,15 +1870,29 @@
             <div class="on-air-deck" id="onAirDeck">
                 <div class="on-air-badge">
                     <span class="on-air-dot"></span>
-                    <span>ON AIR</span>
+                    <span>LIVE-ISH</span>
                 </div>
-                <div class="live-ep-count">FEEDS:<span id="liveEpTotal">0</span></div>
+                <div class="live-ep-count">TAPES:<span id="liveEpTotal">0</span></div>
                 <button class="latest-ep-btn" onclick="openLatestBroadcast()" title="WATCH LATEST BROADCAST">[ LATEST EP ]</button>
             </div>
         </div>
 
         <div id="genreContainer" class="genre-console"></div>
     </header>
+
+    <!-- WHOLESOME COMMUNITY CHYRON TICKER (CHANNEL 03 ONLY) -->
+    <div class="tom-chyron-bar" id="tomChyronBar" aria-label="Community Update Ticker">
+        <div class="chyron-label">TOM'S DESK</div>
+        <div class="chyron-track">
+            COMMUNITY UPDATE: THANK YOU FOR VISITING THE STATION &nbsp;//&nbsp;
+            REMINDER: BE KIND TO YOUR NEIGHBORS AND RE-WATCH SEASON 3 &nbsp;//&nbsp;
+            TOM'S THOUGHT OF THE DAY: MITCH BUCHANAN WOULD HAVE CHECKED ON YOU &nbsp;//&nbsp;
+            STUDIO STATUS: COZY (LINEN CLOSET DOOR SLIGHTLY AJAR) &nbsp;//&nbsp;
+            PLEASE DO NOT FEED THE RODENTS NEAR THE RECORDING SETUP &nbsp;//&nbsp;
+            HYDRATION CHECK: HAVE A NICE GLASS OF WATER &nbsp;//&nbsp;
+            HAVE A SAFE AND BUOYANT DAY &nbsp;//&nbsp;
+        </div>
+    </div>
 
     <div class="witching-banner" id="witchingBanner">
         &#9760; WITCHING HOUR DETECTED (12:00 AM &ndash; 3:00 AM) // CURSED HORROR &amp; MIDNIGHT TAPES PRIORITIZED &#9760;
@@ -1769,9 +1902,9 @@
     <section id="shortsBroadcastSection">
         <div class="broadcast-section-bar">
             <div class="broadcast-section-title">
-                <span>&#9889; 9:16 VERTICAL CLIPS // YOUTUBE SHORTS</span>
+                <span>&#9889; FAVORITE MOMENTS // 9:16 SHORTS</span>
             </div>
-            <div class="broadcast-section-sub" id="shortsCountLabel">CLIPS LOADED: 0</div>
+            <div class="broadcast-section-sub" id="shortsCountLabel">FAVORITE MOMENTS: 0</div>
         </div>
         <div class="shorts-strip" id="shortsStripGrid"></div>
     </section>
@@ -1779,28 +1912,30 @@
     <div id="fullEpisodesDivider">
         <div class="broadcast-section-bar" style="margin-bottom:0; border-bottom-color: var(--neon-cyan);">
             <div class="broadcast-section-title" style="text-shadow: 0 0 8px var(--neon-cyan);">
-                <span>&#128225; FULL BROADCAST ARCHIVE // EPISODES</span>
+                <span>&#128225; TOM'S CLOSET ARCHIVE // FULL EPISODES</span>
             </div>
-            <div class="broadcast-section-sub" style="color: var(--neon-cyan);">USE RETRO REMOTE TO CHANNEL SURF</div>
+            <div class="broadcast-section-sub" style="color: var(--neon-cyan);">HAPPY WATCHING // USE THE REMOTE</div>
         </div>
     </div>
 
     <!-- ON-SCREEN RETRO TV REMOTE FOR CHANNEL 03 -->
-    <aside class="retro-remote-unit" id="retroRemoteUnit" aria-label="Retro TV Remote">
+    <aside class="retro-remote-unit" id="retroRemoteUnit" aria-label="Tom's Retro TV Remote">
         <div class="remote-top-cap">
             <div class="remote-ir-blaster" id="remoteIrBlaster"></div>
-            <span class="remote-brand">5-BAG CMD</span>
+            <span class="remote-brand">TOM CMD</span>
             <button class="remote-min-btn" id="remoteCollapseBtn" onclick="toggleRemoteCollapse()" title="MINIMIZE REMOTE">_</button>
         </div>
         <div class="remote-body">
             <div class="remote-lcd-readout">
                 <div class="remote-lcd-ch" id="remoteLcdChannel">CH 03-01</div>
-                <div class="remote-lcd-sub" id="remoteLcdTitle">READY TO SURF</div>
+                <div class="remote-lcd-sub" id="remoteLcdTitle">HI THERE!</div>
             </div>
             <div class="remote-btn-grid">
                 <button class="rm-key ch-key" onclick="surfChannel(-1)" title="PREVIOUS BROADCAST / SHORT">CH &#9650;</button>
                 <button class="rm-key ch-key" onclick="surfChannel(1)" title="NEXT BROADCAST / SHORT">CH &#9660;</button>
-                <button class="rm-key surf-key" onclick="triggerLiveRandomizer()" title="RANDOM CHANNEL SURF">&#127922; SURF</button>
+                <button class="rm-key surf-key" onclick="triggerLiveRandomizer()" title="RANDOM HIJINK">&#127922; HIJINK</button>
+                <button class="rm-key slomo-key" id="slomoBtn" onclick="toggleSloMo()" title="RUN IN SLOW MOTION">SLO-MO</button>
+                <button class="rm-key pep-key" onclick="triggerTomPepTip()" title="EARNEST BAYWATCH LIFE TIP">PEP TIP</button>
                 <button class="rm-key shorts-key" onclick="jumpToSection('shortsBroadcastSection')" title="SCROLL TO SHORTS">SHORTS</button>
                 <button class="rm-key vault-key" onclick="switchSource('VAULT')" title="RETURN TO CH_01 VAULT">CH_01</button>
             </div>
@@ -1995,6 +2130,23 @@
         const PODCAST_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0lCS-r1idsXlI-r1hzwww4jLVWuCiKlSYCrua2uMKCN_L8xipIXaMhpWYOw8PpeW8M6gHcHd3bA7V/pub?gid=943065993&single=true&output=csv';
         const SHORTS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0lCS-r1idsXlI-r1hzwww4jLVWuCiKlSYCrua2uMKCN_L8xipIXaMhpWYOw8PpeW8M6gHcHd3bA7V/pub?gid=197311482&single=true&output=csv';
 
+        const TOM_PEP_TIPS = [
+            "ALWAYS STRETCH BEFORE A JOG.",
+            "A GOOD FRIEND BRINGS AN EXTRA WHISTLE.",
+            "RESPECT THE RIPTIDE.",
+            "HYDRATION IS HALF THE RESCUE.",
+            "IF YOU HEAR A SQUEAK IN THE CLOSET, STAY CALM.",
+            "SUNSCREEN FIRST, DRAMATIC STARE SECOND.",
+            "YOU'RE DOING GREAT, AND MITCH WOULD BE PROUD."
+        ];
+
+        const TOM_HIJINK_LABELS = [
+            "OOPS, WRONG TAPE—NO, THIS IS A GOOD ONE",
+            "WAIT, HOW DID THIS GET ON HERE?",
+            "TUNING TOM'S CLOSET TV...",
+            "CHECKING THE SPARE REEL..."
+        ];
+
         const COLOR_MATRIX = {
             "ACTION": "rgba(255, 90, 0, 0.22)",     
             "HORROR": "rgba(255, 0, 110, 0.22)",    
@@ -2014,6 +2166,8 @@
         let liveSurfDeck = [];
         let currentSurfIndex = 0;
         let remoteVisible = true;
+        let slomoActive = false;
+        let toastTimer = null;
         let audioCtx = null;
         let activeModalTitle = '';
         let mouseNorm = { x: 0.5, y: 0.5 };
@@ -2024,6 +2178,38 @@
         let trackingValue = 0.12;
         let tapeHissNode = null;
         let tapeHissGain = null;
+
+        function showTomToast(msg, duration = 2600) {
+            const el = document.getElementById('tomToastBanner');
+            if (!el) return;
+            clearTimeout(toastTimer);
+            el.innerText = msg;
+            el.style.display = 'block';
+            toastTimer = setTimeout(() => {
+                el.style.display = 'none';
+            }, duration);
+        }
+
+        function toggleSloMo() {
+            flashRemoteIr();
+            playTactileClick();
+            slomoActive = !slomoActive;
+            document.body.classList.toggle('slomo-active', slomoActive);
+            const btn = document.getElementById('slomoBtn');
+            if (btn) btn.classList.toggle('active', slomoActive);
+            const titleEl = document.getElementById('remoteLcdTitle');
+            if (titleEl) titleEl.innerText = slomoActive ? 'SLO-MO ACTIVE' : 'NORMAL SPEED';
+            showTomToast(slomoActive ? 'RUNNING IN SLOW MOTION...' : 'BACK TO REGULAR SPEED.');
+        }
+
+        function triggerTomPepTip() {
+            flashRemoteIr();
+            playTactileClick();
+            const tip = TOM_PEP_TIPS[Math.floor(Math.random() * TOM_PEP_TIPS.length)];
+            const titleEl = document.getElementById('remoteLcdTitle');
+            if (titleEl) titleEl.innerText = tip;
+            showTomToast(`TOM'S TIP: ${tip}`, 3200);
+        }
 
         function updateTapeHissAudio(level) {
             try {
@@ -2763,7 +2949,7 @@
         function switchSource(source) {
             currentSourceMode = source;
             const glitchOverlay = document.getElementById('vhsGlitchOverlay');
-            document.getElementById('glitchLabelText').innerText = source === 'LIVE' ? "TUNING CH_03 SATELLITE..." : "TUNING CH_01 VAULT...";
+            document.getElementById('glitchLabelText').innerText = source === 'LIVE' ? "TUNING TOM'S CLOSET TV..." : "TUNING CH_01 VAULT...";
             glitchOverlay.style.display = 'block';
             document.body.classList.add('vcr-shake');
             playVcrThump();
@@ -2778,7 +2964,11 @@
                 const gridEl = document.getElementById('movieGrid');
                 const remoteEl = document.getElementById('retroRemoteUnit');
                 if (source === 'VAULT') {
-                    document.body.classList.remove('live-theme');
+                    document.body.classList.remove('live-theme', 'slomo-active');
+                    slomoActive = false;
+                    const slomoBtn = document.getElementById('slomoBtn');
+                    if (slomoBtn) slomoBtn.classList.remove('active');
+
                     gridEl.classList.remove('live-grid');
                     document.getElementById('shortsBroadcastSection').style.display = 'none';
                     document.getElementById('fullEpisodesDivider').style.display = 'none';
@@ -2801,7 +2991,7 @@
                     gridEl.classList.add('live-grid');
                     remoteEl.style.display = remoteVisible ? 'flex' : 'none';
 
-                    document.getElementById('searchBar').placeholder = "SEARCH SHORTS & BROADCASTS...";
+                    document.getElementById('searchBar').placeholder = "SEARCH TOM'S TAPES & MOMENTS...";
                     document.getElementById('genreContainer').style.display = 'none';
                     document.getElementById('counterPanel').style.display = 'none';
                     document.getElementById('onAirDeck').style.display = 'flex';
@@ -2928,7 +3118,7 @@
                 if (filteredShorts.length > 0) {
                     shortsSection.style.display = 'block';
                     epDivider.style.display = 'block';
-                    document.getElementById('shortsCountLabel').innerText = `CLIPS LOADED: ${filteredShorts.length}`;
+                    document.getElementById('shortsCountLabel').innerText = `FAVORITE MOMENTS: ${filteredShorts.length}`;
 
                     shortsGrid.innerHTML = filteredShorts.map((s, idx) => {
                         const videoId = extractYoutubeId(s.url);
@@ -2944,7 +3134,7 @@
                                     <div class="crt-tv-scanlines"></div>
                                     <div class="crt-tv-sweep"></div>
                                     <div class="short-ep-pill">${s.episode}</div>
-                                    <div class="short-tag-pill">SHORT</div>
+                                    <div class="short-tag-pill">TOM-CAM</div>
                                     <div class="crt-play-reticle">&#9654;</div>
                                     ${s.hookNote ? `<div class="short-hook-caption">&ldquo;${s.hookNote}&rdquo;</div>` : ''}
                                 </div>
@@ -2971,8 +3161,8 @@
                                 <img src="${thumbUrl}" onerror="this.src='https://img.youtube.com/vi/${videoId}/mqdefault.jpg'">
                                 <div class="crt-tv-scanlines"></div>
                                 <div class="crt-tv-sweep"></div>
-                                <div class="crt-osd-top-left">CH-03 // SAT</div>
-                                <div class="crt-osd-top-right">LIVE</div>
+                                <div class="crt-osd-top-left">CH-03 // CLOSET</div>
+                                <div class="crt-osd-top-right">LIVE-ISH</div>
                                 <div class="crt-play-reticle">&#9654;</div>
                             </div>
                             <div class="crt-tv-deck">
@@ -2982,7 +3172,7 @@
                                 </div>
                                 <div class="bootleg-title">${p.title}</div>
                                 <div class="crt-tv-footer-bar">
-                                    <span class="crt-brand-plate">5-BAG TRINITRON</span>
+                                    <span class="crt-brand-plate">TOM'S CLOSET TV</span>
                                     <div class="crt-dials">
                                         <span class="crt-dial-knob"></span>
                                         <span class="crt-dial-knob"></span>
@@ -3017,7 +3207,7 @@
 
             if (liveSurfDeck.length === 0) {
                 chEl.innerText = 'CH 03-00';
-                titleEl.innerText = 'NO SIGNAL';
+                titleEl.innerText = 'HI THERE!';
                 return;
             }
             const safeIdx = ((currentSurfIndex % liveSurfDeck.length) + liveSurfDeck.length) % liveSurfDeck.length;
@@ -3066,7 +3256,7 @@
 
             const glitchOverlay = document.getElementById('vhsGlitchOverlay');
             const nextItem = liveSurfDeck[currentSurfIndex];
-            document.getElementById('glitchLabelText').innerText = `CH 03-${String(currentSurfIndex + 1).padStart(2, '0')} // ${nextItem.type === 'short' ? 'SHORT' : 'LIVE'}`;
+            document.getElementById('glitchLabelText').innerText = `CH 03-${String(currentSurfIndex + 1).padStart(2, '0')} // ${nextItem.type === 'short' ? 'TOM-CAM' : 'LIVE-ISH'}`;
             glitchOverlay.style.display = 'block';
             playVcrThump();
 
@@ -3091,7 +3281,8 @@
             if (liveSurfDeck.length === 0 || currentSourceMode !== 'LIVE') return;
             flashRemoteIr();
             const glitchOverlay = document.getElementById('vhsGlitchOverlay');
-            document.getElementById('glitchLabelText').innerText = "CHANNEL SURFING...";
+            const randomLabel = TOM_HIJINK_LABELS[Math.floor(Math.random() * TOM_HIJINK_LABELS.length)];
+            document.getElementById('glitchLabelText').innerText = randomLabel;
             glitchOverlay.style.display = 'block';
             document.body.classList.add('vcr-shake');
             playVcrThump();
@@ -3273,7 +3464,7 @@
                 nextSurfBtn.style.display = 'block';
                 tvFrame.classList.add('vertical-short-frame');
 
-                journalLabel.innerText = "[ SHORT_HOOK_NOTE ]";
+                journalLabel.innerText = "[ TOM'S_CLOSET_NOTE ]";
                 applyGenreSpill('LIVE');
 
                 const videoId = extractYoutubeId(item.url);
@@ -3285,13 +3476,13 @@
                 }
 
                 metaDeck.innerHTML = `
-                    <div class="data-point"><span class="label">FORMAT:</span> 9:16 VERTICAL SHORT</div>
+                    <div class="data-point"><span class="label">FORMAT:</span> 9:16 TOM-CAM MOMENT</div>
                     <div class="data-point"><span class="label">SOURCE EPISODE:</span> ${item.episode}</div>
                 `;
 
                 document.getElementById('modalJournal').innerText = item.hookNote
                     ? `"${item.hookNote}" — CLIPPED FROM ${item.episode}`
-                    : `// VERTICAL BROADCAST CLIP FROM ${item.episode} //`;
+                    : `// FAVORITE MOMENT FROM ${item.episode} //`;
             } else {
                 posterImg.style.display = 'none';
                 imdbBtn.style.display = 'none';
@@ -4614,30 +4805,29 @@
             ctx.lineWidth = 3;
             ctx.strokeRect(20, 20, 140, 140);
 
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'italic 900 38px Orbitron, sans-serif';
+            ctx.fillStyle = '#fff';
+            ctx.shadowColor = '#ff00ff';
+            ctx.shadowBlur = 14;
+            ctx.font = 'italic 900 44px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('5-BAG', 90, 84);
+            ctx.fillText('5-BAG', 90, 92);
 
+            ctx.shadowColor = '#00f3ff';
             ctx.fillStyle = '#00f3ff';
-            ctx.font = '900 22px Orbitron, sans-serif';
-            ctx.fillText('VAULT', 90, 118);
-
-            ctx.fillStyle = '#39ff14';
-            ctx.font = 'bold 16px monospace';
-            ctx.fillText('12:00 AM', 90, 145);
+            ctx.font = 'bold 20px monospace';
+            ctx.fillText('VAULT', 90, 128);
 
             const link = document.getElementById('dynamicAppleIcon');
             if (link) link.href = c.toDataURL('image/png');
         })();
 
-        // Register Service Worker for Offline Vault & Dojo
+        // Register Service Worker for PWA installability
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
+                navigator.serviceWorker.register('sw.js').catch(() => {});
             });
         }
-        
+
         initTerminalSystem();
     </script>
 </body>
