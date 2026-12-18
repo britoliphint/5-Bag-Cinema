@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.7</title>
+    <title>5-BAG CINEMA | NEON ARCHIVE v9.5.8</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -617,7 +617,6 @@
             gap: 6px;
         }
 
-        /* Charming slightly crooked VHS sticker tilt */
         .short-tv-case:nth-child(odd) { transform: rotate(-0.8deg); }
         .short-tv-case:nth-child(even) { transform: rotate(0.7deg); }
         .short-tv-case:nth-child(3n) { transform: rotate(-0.35deg); }
@@ -1367,7 +1366,7 @@
         .close-btn { position: absolute; top: 10px; right: 16px; color: var(--neon-pink); font-size: 2rem; cursor: pointer; z-index: 10020; text-shadow: 0 0 5px var(--neon-pink); touch-action: manipulation; }
 
         /* =========================================================
-           5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS
+           5-BAG DOJO FULL DIGITIZED CAST + PLAYER SELECT
            ========================================================= */
         #dojoOverlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -1392,16 +1391,36 @@
         }
 
         .cabinet-header {
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
             border-bottom: 2px solid var(--neon-pink); padding-bottom: 8px; margin-bottom: 12px; padding-right: 55px;
         }
 
         .cabinet-title {
-            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.15rem;
             color: #fff; text-shadow: 0 0 8px var(--neon-pink); letter-spacing: 2px; margin: 0;
         }
 
-        .matchup-legend { font-size: 1rem; color: var(--neon-yellow); letter-spacing: 1px; }
+        .player-select-group {
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        .p1-select-btn {
+            background: #0c0c14; border: 1px solid #444; color: #aaa;
+            font-family: 'Orbitron', sans-serif; font-size: 0.65rem; font-weight: 900;
+            padding: 4px 8px; cursor: pointer; text-transform: uppercase; transition: 0.15s;
+        }
+
+        .p1-select-btn.active {
+            border-color: var(--neon-cyan); color: #000; background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .p1-select-btn.boatwater.active {
+            border-color: var(--neon-yellow); color: #000; background: var(--neon-yellow);
+            box-shadow: 0 0 10px var(--neon-yellow);
+        }
+
+        .matchup-legend { font-size: 0.95rem; color: var(--neon-yellow); letter-spacing: 1px; }
 
         .dojo-close-btn {
             position: absolute; top: 12px; right: 14px; color: var(--neon-pink); font-size: 1.7rem;
@@ -1418,12 +1437,14 @@
         .cpu-hud .fighter-sub { text-align: right; }
 
         .p1-name { color: var(--neon-cyan); text-shadow: 0 0 6px rgba(0,243,255,0.4); }
+        .p1-name.boatwater { color: var(--neon-yellow); text-shadow: 0 0 6px rgba(255,230,0,0.45); }
         .cpu-name { color: var(--neon-pink); flex-direction: row-reverse; text-shadow: 0 0 6px rgba(255,0,255,0.4); }
 
         .hp-track { display: flex; gap: 6px; height: 16px; background: #111; padding: 3px; border: 2px solid #333; }
         .cpu-hud .hp-track { flex-direction: row-reverse; }
         .hp-pip { flex: 1; height: 100%; transition: all 0.25s ease; }
         .p1-pip { background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
+        .p1-pip.boatwater { background: var(--neon-yellow); box-shadow: 0 0 10px var(--neon-yellow); }
         .cpu-pip { background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
         .hp-pip.lost { background: #1c1c24; box-shadow: none; opacity: 0.3; }
 
@@ -1434,6 +1455,8 @@
         }
         #dojoCanvas {
             width: 100%; height: 100%; display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
         }
 
         .seagal-speech-overlay {
@@ -1728,7 +1751,6 @@
 
         /* =========================================================
            CHANNEL 03 ISOLATED THEME: BAYWATCH SUNSET x PUBLIC ACCESS
-           (Zero impact on Channel 01 Vault)
            ========================================================= */
         body.live-theme {
             --neon-pink: #ff4e2a;
@@ -1852,7 +1874,7 @@
             <div class="search-container">
                 <input type="text" id="searchBar" placeholder="SCANNING DATABASE...">
                 <button class="random-btn" id="headerRandBtn" onclick="triggerVhsRandomizer()" title="AUTO LOAD RANDOM FILM">📼</button>
-                <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT AS SEAGAL IN 5-BAG DOJO">🥋</button>
+                <button class="dojo-btn" id="headerDojoBtn" onclick="openDojoModal()" title="FIGHT IN 5-BAG DOJO">🥋</button>
                 <button class="print-btn" id="headerPrintBtn" onclick="generateReceiptManifest()" title="PRINT CURRENT INVENTORY TICKET">🎟️</button>
                 <button class="live-rand-btn" id="headerLiveRandBtn" onclick="triggerLiveRandomizer()" title="RANDOM HIJINK / CHANNEL SURF">🎲</button>
                 <button class="remote-toggle-btn active" id="headerRemoteToggleBtn" onclick="toggleRetroRemote()" title="TOGGLE TOM'S RETRO REMOTE">📺</button>
@@ -1963,17 +1985,21 @@
         <div class="arcade-cabinet" id="dojoCabinet">
             <button class="dojo-close-btn" onclick="closeDojoModal()" title="EXIT DOJO (ESC)">[X]</button>
             <div class="cabinet-header">
-                <h2 class="cabinet-title">5_BAG_DOJO // AIKIDO_SHOWDOWN_v9.5</h2>
+                <h2 class="cabinet-title">5_BAG_DOJO // PIT_FIGHTER_v9.5.8</h2>
+                <div class="player-select-group" role="group" aria-label="Player Select">
+                    <button class="p1-select-btn active" id="selectSeagalBtn" onclick="setDojoPlayer('seagal')">P1: SEAGAL</button>
+                    <button class="p1-select-btn boatwater" id="selectBoatwaterBtn" onclick="setDojoPlayer('boatwater')">P1: BOATWATER</button>
+                </div>
                 <div class="matchup-legend">PUNCH &gt; BREAK ARM &gt; KICK &gt; PUNCH</div>
             </div>
 
             <div class="hud-row">
                 <div class="fighter-hud p1-hud">
-                    <div class="fighter-name p1-name">
-                        <span>STEVEN SEAGAL</span>
+                    <div class="fighter-name p1-name" id="p1HudName">
+                        <span id="p1FighterLabel">STEVEN SEAGAL</span>
                         <span id="p1HpText">3/3</span>
                     </div>
-                    <div class="fighter-sub">7TH-DAN AIKIDO // PONYTAIL + AVIATORS</div>
+                    <div class="fighter-sub" id="p1FighterSub">7TH-DAN AIKIDO // PONYTAIL + AVIATORS</div>
                     <div class="hp-track" id="p1HpTrack">
                         <div class="hp-pip p1-pip"></div>
                         <div class="hp-pip p1-pip"></div>
@@ -2307,7 +2333,6 @@
 
                 void main() {
                     vec2 uv = v_uv;
-
                     vec2 centered = uv * 2.0 - 1.0;
                     vec2 offset = centered.yx / vec2(5.5, 4.2);
                     vec2 curved = centered + centered * offset * offset;
@@ -2322,7 +2347,6 @@
                     borderMask = edgeDist.x * edgeDist.y;
 
                     float effectiveTracking = max(u_tracking, u_haunted * 0.24);
-
                     float scanY = crtUv.y * u_res.y * 0.65;
                     float scanline = 0.5 + 0.5 * sin(scanY * 3.14159);
                     float scanAlpha = (1.0 - scanline) * (0.14 + effectiveTracking * 0.14);
@@ -2634,7 +2658,9 @@
             return brief;
         }
 
-        /* Smart Fighter Head Loader */
+        /* =========================================================
+           SPRITE CUTOUT BANK (PIT-FIGHTER STYLE + FALLBACKS)
+           ========================================================= */
         const FIGHTER_HEADS = {};
         function loadFighterHead(key, baseName, preferredExts = ['jpg', 'png', 'jpeg']) {
             const entry = { img: new Image(), loaded: false };
@@ -2655,6 +2681,64 @@
         loadFighterHead('strannix', 'strannix-head', ['jpg', 'png', 'jpeg']);
         loadFighterHead('screwface', 'screwface-head', ['jpg', 'png', 'jpeg']);
         loadFighterHead('krill', 'krill-head', ['jpg', 'png', 'jpeg']);
+
+        const SPRITE_BANK = {};
+        function registerSprite(fighterKey, poseKey, candidates) {
+            if (!SPRITE_BANK[fighterKey]) SPRITE_BANK[fighterKey] = {};
+            const entry = { img: new Image(), loaded: false };
+            SPRITE_BANK[fighterKey][poseKey] = entry;
+            let idx = 0;
+            function tryNext() {
+                if (idx >= candidates.length) return;
+                const src = candidates[idx++];
+                entry.img.onload = () => { entry.loaded = true; };
+                entry.img.onerror = () => { tryNext(); };
+                entry.img.src = src;
+            }
+            tryNext();
+        }
+
+        // Player 1: Steven Seagal
+        registerSprite('seagal', 'idle', ['seagal-idle.png']);
+        registerSprite('seagal', 'attack', ['seagal-attack.png', 'seagal-idle.png']);
+        registerSprite('seagal', 'hurt', ['seagal-hurt.png', 'seagal-idle.png']);
+
+        // Player 1 Alt: Tom Boatwater
+        registerSprite('boatwater', 'idle', ['boatwater-idle.png']);
+        registerSprite('boatwater', 'attack', ['boatwater-attack.png', 'boatwater-idle.png']);
+        registerSprite('boatwater', 'hurt', ['boatwater-hurt.png', 'boatwater-idle.png']);
+
+        // Villains
+        registerSprite('madano', 'idle', ['madano-idle.png']);
+        registerSprite('madano', 'attack', ['madano-attack.png', 'madano-idle.png']);
+        registerSprite('madano', 'hurt', ['madano-hurt.png', 'madano-idle.png']);
+
+        registerSprite('strannix', 'idle', ['strannix-idle.png']);
+        registerSprite('strannix', 'attack', ['strannix-attack.png', 'strannix-idle.png']);
+        registerSprite('strannix', 'hurt', ['strannix-hurt.png', 'strannix-idle.png']);
+
+        registerSprite('screwface', 'idle', ['screwface-idle.png']);
+        registerSprite('screwface', 'attack', ['screwface-sword-attack.png', 'screwface-attack.png', 'screwface-idle.png']);
+        registerSprite('screwface', 'hurt', ['screwface-hurt.png', 'screwface-idle.png']);
+
+        registerSprite('krill', 'idle', ['krill-idle.png']);
+        registerSprite('krill', 'attack', ['krill-attack.png', 'krill-idle.png']);
+        registerSprite('krill', 'hurt', ['krill-hurt.png', 'krill-idle.png']);
+
+        function getFighterSprite(fighterKey, pose) {
+            const bank = SPRITE_BANK[fighterKey];
+            if (!bank) return null;
+            let poseKey = 'idle';
+            if (pose === 'PUNCH' || pose === 'KICK' || pose === 'BREAK ARM' || pose === 'ATTACK') {
+                poseKey = 'attack';
+            } else if (pose === 'HURT' || pose === 'KO') {
+                poseKey = 'hurt';
+            }
+            const entry = bank[poseKey] || bank.idle;
+            if (entry && entry.loaded && entry.img.naturalWidth > 0) return entry.img;
+            if (bank.idle && bank.idle.loaded && bank.idle.img.naturalWidth > 0) return bank.idle.img;
+            return null;
+        }
 
         function toggleMobileFilters() {
             const headerEl = document.getElementById('mainHeader');
@@ -3549,38 +3633,81 @@
         }
 
         /* =========================================================
-           5-BAG DOJO FULL DIGITIZED CAST + CUSTOM END-SCREENS
+           5-BAG DOJO FULL DIGITIZED CAST + PLAYER SELECT
            ========================================================= */
-        const SEAGAL_ONE_LINERS = {
-            "PUNCH": [
-                "\"I'M GONNA TAKE YOU TO THE BANK. THE BLOOD BANK.\"",
-                "\"YOU'RE NOT ABOVE THE LAW.\"",
-                "\"THAT'S FOR MESSING WITH MY COOKING.\"",
-                "\"NOBODY BEATS ME IN THE KITCHEN.\""
-            ],
-            "KICK": [
-                "\"ANYBODY SEEN RICHIE?!\"",
-                "\"I'M JUST A COOK.\"",
-                "\"YOU GUYS ARE MAKING ME WORK TOO HARD.\"",
-                "\"HAVEN'T YOU EVER HEARD OF AIKIDO?\""
-            ],
-            "BREAK ARM": [
-                "\"HOW DOES IT FEEL TO HAVE YOUR ARM BROKEN IN THREE PLACES?\"",
-                "\"THAT'S GONNA LEAVE A MARK.\"",
-                "\"YOU SHOULD'VE LET GO OF THE LEG.\"",
-                "\"WRIST LOCK. GAME OVER.\""
-            ],
-            "WIN": [
-                "\"I HOPE YOU'RE NOT DEAD. I STILL NEED MY TAPE.\"",
-                "\"YOU CAN'T BEAT SEVEN DAN AIKIDO.\"",
-                "\"TELL YOUR BOSS THE VAULT IS CLOSED.\"",
-                "\"HAVEN'T YOU EVER HEARD OF AIKIDO? NOW WATCH YOUR MOVIE.\""
-            ],
-            "HURT": [
-                "\"LUCKY SHOT...\"",
-                "\"YOU JUST MADE A BIG MISTAKE.\"",
-                "\"THAT DIDN'T EVEN HURT.\""
-            ]
+        const P1_ROSTER = {
+            seagal: {
+                key: 'seagal',
+                name: 'STEVEN SEAGAL',
+                sub: '7TH-DAN AIKIDO // PONYTAIL + AVIATORS',
+                accent: '#00f3ff',
+                speaker: 'STEVEN SEAGAL:',
+                lines: {
+                    "PUNCH": [
+                        "\"I'M GONNA TAKE YOU TO THE BANK. THE BLOOD BANK.\"",
+                        "\"YOU'RE NOT ABOVE THE LAW.\"",
+                        "\"THAT'S FOR MESSING WITH MY COOKING.\"",
+                        "\"NOBODY BEATS ME IN THE KITCHEN.\""
+                    ],
+                    "KICK": [
+                        "\"ANYBODY SEEN RICHIE?!\"",
+                        "\"I'M JUST A COOK.\"",
+                        "\"YOU GUYS ARE MAKING ME WORK TOO HARD.\"",
+                        "\"HAVEN'T YOU EVER HEARD OF AIKIDO?\""
+                    ],
+                    "BREAK ARM": [
+                        "\"HOW DOES IT FEEL TO HAVE YOUR ARM BROKEN IN THREE PLACES?\"",
+                        "\"THAT'S GONNA LEAVE A MARK.\"",
+                        "\"YOU SHOULD'VE LET GO OF THE LEG.\"",
+                        "\"WRIST LOCK. GAME OVER.\""
+                    ],
+                    "WIN": [
+                        "\"I HOPE YOU'RE NOT DEAD. I STILL NEED MY TAPE.\"",
+                        "\"YOU CAN'T BEAT SEVEN DAN AIKIDO.\"",
+                        "\"TELL YOUR BOSS THE VAULT IS CLOSED.\"",
+                        "\"HAVEN'T YOU EVER HEARD OF AIKIDO? NOW WATCH YOUR MOVIE.\""
+                    ],
+                    "HURT": [
+                        "\"LUCKY SHOT...\"",
+                        "\"YOU JUST MADE A BIG MISTAKE.\"",
+                        "\"THAT DIDN'T EVEN HURT.\""
+                    ]
+                }
+            },
+            boatwater: {
+                key: 'boatwater',
+                name: 'TOM BOATWATER',
+                sub: 'BAYWATCH LIFEGUARD // FLOATS + WHISTLE',
+                accent: '#ffe600',
+                speaker: 'TOM BOATWATER:',
+                lines: {
+                    "PUNCH": [
+                        "\"RESCUE PUNCH! STAY BUOYANT!\"",
+                        "\"NO RUNNING ON THE DOJO DECK!\"",
+                        "\"THAT'S FOR MESSING WITH THE CLOSET TAPES!\""
+                    ],
+                    "KICK": [
+                        "\"RIPTIDE ROUNDHOUSE!\"",
+                        "\"MITCH WOULD HAVE CHECKED ON YOU FIRST!\"",
+                        "\"WAVE CHECK COMPLETE!\""
+                    ],
+                    "BREAK ARM": [
+                        "\"SHOULDER IMMOBILIZED — CALLING COAST GUARD!\"",
+                        "\"SPLINT APPLIED WITH EXTREME FORM!\"",
+                        "\"THAT'S A MANDATORY HYDRATION BREAK!\""
+                    ],
+                    "WIN": [
+                        "\"SAFE AND BUOYANT! ENJOY YOUR TAPE!\"",
+                        "\"REMEMBER TO RE-WATCH SEASON 3!\"",
+                        "\"THE SHORE IS CLEAR — ROLL THE CASSETTE!\""
+                    ],
+                    "HURT": [
+                        "\"WHOA, ROGUE WAVE!\"",
+                        "\"I STILL HAVE MY WHISTLE...\"",
+                        "\"STILL GOING IN SLO-MO!\""
+                    ]
+                }
+            }
         };
 
         const SEAGAL_VILLAINS = [
@@ -3642,11 +3769,13 @@
         ];
 
         const DOJO_MOVES = ['PUNCH', 'KICK', 'BREAK ARM'];
+        let currentP1Key = 'seagal';
         let currentVillain = SEAGAL_VILLAINS[0];
         let dojoP1Hp = 3;
         let dojoCpuHp = 3;
         let dojoRound = 1;
         let dojoAnimating = false;
+        let dojoHitstopFrames = 0;
         let dojoFrameId = null;
 
         let dojoState = {
@@ -3670,8 +3799,33 @@
             }))
         };
 
+        function getActiveP1() {
+            return P1_ROSTER[currentP1Key] || P1_ROSTER.seagal;
+        }
+
+        function setDojoPlayer(playerKey) {
+            if (dojoAnimating || !P1_ROSTER[playerKey]) return;
+            currentP1Key = playerKey;
+            const p1 = getActiveP1();
+
+            document.getElementById('selectSeagalBtn').classList.toggle('active', playerKey === 'seagal');
+            document.getElementById('selectBoatwaterBtn').classList.toggle('active', playerKey === 'boatwater');
+
+            const nameEl = document.getElementById('p1HudName');
+            nameEl.classList.toggle('boatwater', playerKey === 'boatwater');
+            document.getElementById('p1FighterLabel').innerText = p1.name;
+            document.getElementById('p1FighterSub').innerText = p1.sub;
+
+            document.querySelectorAll('#p1HpTrack .hp-pip').forEach(pip => {
+                pip.classList.toggle('boatwater', playerKey === 'boatwater');
+            });
+
+            playTactileClick();
+        }
+
         function getSeagalLine(category) {
-            const list = SEAGAL_ONE_LINERS[category] || SEAGAL_ONE_LINERS["PUNCH"];
+            const p1 = getActiveP1();
+            const list = (p1.lines && p1.lines[category]) || P1_ROSTER.seagal.lines[category] || P1_ROSTER.seagal.lines.PUNCH;
             return list[Math.floor(Math.random() * list.length)];
         }
 
@@ -3687,6 +3841,7 @@
         }
 
         function showEndScreen(isVictory, tapeItem) {
+            const p1 = getActiveP1();
             const screen = document.getElementById('dojoEndScreen');
             const img = document.getElementById('dojoEndImg');
             const statusTag = document.getElementById('endStatusTag');
@@ -3703,7 +3858,7 @@
                 screen.classList.add('victory-mode');
                 img.src = 'seagal-win.png';
                 statusTag.innerText = 'K.O. // AIKIDO VICTORY';
-                speaker.innerText = 'STEVEN SEAGAL:';
+                speaker.innerText = p1.speaker;
                 quoteText.innerText = getSeagalLine('WIN');
                 rewardLabel.innerText = 'UNLOCKED VAULT CASSETTE:';
                 rewardTitle.innerText = `${tapeItem.title} (${tapeItem.year || 'VAULT'})`;
@@ -4011,7 +4166,48 @@
             ctx.fillRect(340, 295, 420, 155);
         }
 
+        function drawSpriteCutout(ctx, img, x, floorY, pose, facing, t, accentColor) {
+            const bob = pose === 'IDLE' ? Math.sin(t * 6.5) * 3.5 : 0;
+            const spriteH = 216;
+            const ratio = img.naturalWidth / (img.naturalHeight || 1);
+            const spriteW = Math.max(96, spriteH * ratio);
+
+            ctx.save();
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+            ctx.beginPath();
+            ctx.ellipse(x, floorY + 3, 62, 12, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.translate(x, floorY + bob);
+            if (facing === -1) ctx.scale(-1, 1);
+
+            if (pose === 'KO') {
+                ctx.translate(-22, -24);
+                ctx.rotate(-Math.PI / 2);
+            } else if (pose === 'HURT') {
+                ctx.translate(-14, 0);
+                ctx.rotate(-0.14);
+            } else if (pose === 'PUNCH' || pose === 'BREAK ARM') {
+                ctx.translate(22, 0);
+            } else if (pose === 'KICK') {
+                ctx.translate(16, 0);
+            }
+
+            ctx.imageSmoothingEnabled = false;
+            ctx.shadowColor = pose === 'HURT' ? '#ff00ff' : accentColor;
+            ctx.shadowBlur = pose === 'PUNCH' || pose === 'KICK' || pose === 'BREAK ARM' ? 14 : 6;
+            ctx.drawImage(img, -spriteW * 0.5, -spriteH, spriteW, spriteH);
+            ctx.restore();
+        }
+
         function drawDetailedSeagal(ctx, x, floorY, pose, t) {
+            const p1Key = getActiveP1().key;
+            const sprite = getFighterSprite(p1Key, pose);
+            if (sprite) {
+                drawSpriteCutout(ctx, sprite, x, floorY, pose, 1, t, getActiveP1().accent);
+                return;
+            }
+
             const bob = pose === 'IDLE' ? Math.sin(t * 6.5) * 3.5 : 0;
             ctx.save();
             ctx.translate(x, floorY + bob);
@@ -4035,212 +4231,54 @@
                 ctx.rotate(-0.14);
             }
 
+            const isBoatwater = p1Key === 'boatwater';
             const skinBase = '#dca06c';
             const skinHi = '#f3c193';
-            const giBase = '#171923';
-            const giHi = '#32374a';
+            const giBase = isBoatwater ? '#d90429' : '#171923';
+            const giHi = isBoatwater ? '#ff7b00' : '#32374a';
 
             drawShadedLimb(ctx, -16, -98, -36, -52, 17, 15, giBase, giHi);
             drawShadedLimb(ctx, -36, -52, -46, -10, 15, 13, giBase, giHi);
-            ctx.fillStyle = '#0d0e14';
-            ctx.strokeStyle = '#050508';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.ellipse(-42, -4, 16, 7, 0, 0, Math.PI * 2);
-            ctx.fill(); ctx.stroke();
-
-            if (pose === 'KICK') {
-                drawShadedLimb(ctx, 14, -102, 62, -124, 17, 15, giBase, giHi);
-                drawShadedLimb(ctx, 62, -124, 114, -142, 15, 12, giBase, giHi);
-                ctx.fillStyle = '#0d0e14';
-                ctx.beginPath();
-                ctx.ellipse(122, -145, 17, 8, -0.35, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
-
-                ctx.save();
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.85)';
-                ctx.shadowColor = '#00f3ff';
-                ctx.shadowBlur = 14;
-                ctx.lineWidth = 5;
-                ctx.beginPath();
-                ctx.arc(35, -105, 98, -0.85, 0.15);
-                ctx.stroke();
-                ctx.restore();
-            } else {
-                drawShadedLimb(ctx, 14, -98, 36, -52, 17, 15, giBase, giHi);
-                drawShadedLimb(ctx, 36, -52, 44, -10, 15, 13, giBase, giHi);
-                ctx.fillStyle = '#0d0e14';
-                ctx.strokeStyle = '#050508';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.ellipse(50, -4, 17, 7, 0, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
-            }
-
-            if (pose === 'BREAK ARM') {
-                drawShadedLimb(ctx, 16, -162, 56, -158, 13, 11, giBase, giHi);
-                drawShadedLimb(ctx, 56, -158, 92, -148, 10, 8, skinBase, skinHi);
-            } else {
-                drawShadedLimb(ctx, 18, -160, 44, -142, 13, 11, giBase, giHi);
-                drawShadedLimb(ctx, 44, -142, 68, -156, 10, 8, skinBase, skinHi);
-                ctx.fillStyle = skinHi;
-                ctx.strokeStyle = '#111';
-                ctx.lineWidth = 1.8;
-                ctx.beginPath();
-                ctx.ellipse(73, -160, 8, 11, 0.35, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
-            }
+            drawShadedLimb(ctx, 14, -98, 36, -52, 17, 15, giBase, giHi);
+            drawShadedLimb(ctx, 36, -52, 44, -10, 15, 13, giBase, giHi);
 
             const torsoGrad = ctx.createLinearGradient(-34, -175, 34, -95);
-            torsoGrad.addColorStop(0, '#2c3142');
-            torsoGrad.addColorStop(0.5, '#171923');
+            torsoGrad.addColorStop(0, giHi);
+            torsoGrad.addColorStop(0.5, giBase);
             torsoGrad.addColorStop(1, '#0b0c12');
             ctx.fillStyle = torsoGrad;
             ctx.strokeStyle = '#06060a';
             ctx.lineWidth = 2.4;
-
             ctx.beginPath();
             ctx.moveTo(-30, -172);
             ctx.quadraticCurveTo(0, -178, 30, -172);
             ctx.lineTo(36, -92);
             ctx.quadraticCurveTo(0, -84, -36, -92);
             ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = skinBase;
-            ctx.beginPath();
-            ctx.moveTo(-4, -173);
-            ctx.lineTo(18, -172);
-            ctx.lineTo(11, -138);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.strokeStyle = '#3d4359';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.moveTo(-4, -173); ctx.lineTo(14, -124);
-            ctx.moveTo(19, -172); ctx.lineTo(4, -124);
-            ctx.stroke();
-
-            ctx.fillStyle = '#090a0f';
-            ctx.strokeStyle = '#2c3142';
-            ctx.lineWidth = 1.5;
-            ctx.fillRect(-33, -118, 66, 11);
-            ctx.strokeRect(-33, -118, 66, 11);
-
-            const beltSway = Math.sin(t * 7) * 4;
-            drawShadedLimb(ctx, 8, -112, -2 + beltSway, -78, 5, 4, '#090a0f', '#2c3142');
-            drawShadedLimb(ctx, 13, -112, 22 + beltSway, -80, 5, 4, '#090a0f', '#2c3142');
+            ctx.fill(); ctx.stroke();
 
             ctx.save();
             ctx.translate(4, -196);
-            if (pose === 'HURT') ctx.rotate(-0.22);
-
-            const tailSway = Math.sin(t * 7.5) * 4;
-            ctx.fillStyle = '#0b0b10';
-            ctx.strokeStyle = '#000';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(-18, -4);
-            ctx.quadraticCurveTo(-34, 4, -30 + tailSway, 24);
-            ctx.quadraticCurveTo(-22 + tailSway, 26, -15, 6);
-            ctx.closePath();
-            ctx.fill(); ctx.stroke();
-
-            ctx.fillStyle = skinBase;
-            ctx.fillRect(-10, 12, 22, 16);
-
             const seagalEntry = FIGHTER_HEADS.seagal;
-            if (seagalEntry && seagalEntry.loaded && seagalEntry.img.naturalWidth > 0) {
-                ctx.save();
+            if (!isBoatwater && seagalEntry && seagalEntry.loaded && seagalEntry.img.naturalWidth > 0) {
                 ctx.beginPath();
-                ctx.moveTo(-19, 10);
-                ctx.quadraticCurveTo(-26, -24, 2, -28);
-                ctx.quadraticCurveTo(21, -27, 23, -14);
-                ctx.lineTo(25, -3);
-                ctx.lineTo(28, 3);
-                ctx.lineTo(24, 8);
-                ctx.lineTo(24, 15);
-                ctx.quadraticCurveTo(18, 25, 4, 25);
-                ctx.quadraticCurveTo(-11, 24, -19, 10);
-                ctx.closePath();
-
-                ctx.save();
+                ctx.arc(2, 0, 22, 0, Math.PI * 2);
                 ctx.clip();
-                ctx.filter = pose === 'HURT'
-                    ? 'contrast(1.25) saturate(1.4) sepia(0.35) hue-rotate(-35deg)'
-                    : 'contrast(1.16) saturate(1.12)';
                 ctx.drawImage(seagalEntry.img, -26, -34, 62, 82);
-                ctx.restore();
-
-                ctx.strokeStyle = pose === 'HURT' ? '#ff00ff' : 'rgba(0, 243, 255, 0.75)';
-                ctx.lineWidth = 1.6;
-                ctx.stroke();
-                ctx.restore();
             } else {
-                const headGrad = ctx.createRadialGradient(6, -4, 3, 2, 0, 24);
-                headGrad.addColorStop(0, skinHi);
-                headGrad.addColorStop(0.75, skinBase);
-                headGrad.addColorStop(1, '#a86f42');
-                ctx.fillStyle = headGrad;
+                ctx.fillStyle = skinBase;
                 ctx.beginPath();
-                ctx.moveTo(-16, -14);
-                ctx.quadraticCurveTo(4, -24, 19, -12);
-                ctx.lineTo(20, 8);
-                ctx.quadraticCurveTo(15, 21, 4, 21);
-                ctx.quadraticCurveTo(-12, 19, -16, 4);
-                ctx.closePath();
+                ctx.arc(0, 0, 19, 0, Math.PI * 2);
                 ctx.fill(); ctx.stroke();
-
-                ctx.fillStyle = '#0c0d12';
-                ctx.beginPath();
-                ctx.moveTo(-17, 2);
-                ctx.quadraticCurveTo(-20, -23, 3, -23);
-                ctx.quadraticCurveTo(18, -22, 19, -11);
-                ctx.lineTo(13, -13);
-                ctx.lineTo(9, -10);
-                ctx.lineTo(3, -14);
-                ctx.quadraticCurveTo(-8, -12, -11, 2);
-                ctx.closePath();
-                ctx.fill();
             }
-
             ctx.restore();
 
-            if (pose === 'PUNCH') {
+            if (pose === 'PUNCH' || pose === 'BREAK ARM') {
                 drawShadedLimb(ctx, -12, -162, 42, -160, 14, 12, giBase, giHi);
                 drawShadedLimb(ctx, 42, -160, 96, -160, 11, 9, skinBase, skinHi);
-                ctx.fillStyle = skinHi;
-                ctx.strokeStyle = '#050508';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.arc(102, -160, 11, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
-
-                ctx.strokeStyle = '#00f3ff';
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.arc(104, -160, 18, -0.9, 0.9);
-                ctx.stroke();
-            } else if (pose === 'BREAK ARM') {
-                drawShadedLimb(ctx, -12, -162, 45, -148, 14, 12, giBase, giHi);
-                drawShadedLimb(ctx, 45, -148, 94, -142, 11, 9, skinBase, skinHi);
-                ctx.fillStyle = skinHi;
-                ctx.beginPath();
-                ctx.arc(98, -142, 10, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
             } else {
                 drawShadedLimb(ctx, -14, -162, -6, -128, 14, 12, giBase, giHi);
-                drawShadedLimb(ctx, -6, -128, 34, -134, 11, 9, skinBase, skinHi);
-                ctx.fillStyle = skinHi;
-                ctx.strokeStyle = '#08080c';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.ellipse(40, -135, 9, 7, -0.2, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
             }
-
             ctx.restore();
         }
 
@@ -4250,62 +4288,20 @@
 
             ctx.save();
             ctx.beginPath();
-
-            if (villain.key === 'screwface') {
-                ctx.moveTo(-24, 18);
-                ctx.quadraticCurveTo(-36, -6, -24, -26);
-                ctx.quadraticCurveTo(0, -34, 24, -24);
-                ctx.quadraticCurveTo(38, -2, 26, 20);
-                ctx.quadraticCurveTo(4, 28, -24, 18);
-            } else if (villain.key === 'krill') {
-                ctx.moveTo(-22, 6);
-                ctx.lineTo(-24, -6);
-                ctx.quadraticCurveTo(-20, -24, -4, -27);
-                ctx.quadraticCurveTo(2, -35, 10, -27);
-                ctx.quadraticCurveTo(24, -22, 24, -2);
-                ctx.quadraticCurveTo(24, 16, 12, 22);
-                ctx.quadraticCurveTo(-6, 26, -16, 18);
-                ctx.closePath();
-            } else if (villain.key === 'strannix') {
-                ctx.moveTo(-22, 6);
-                ctx.quadraticCurveTo(-28, -24, -2, -28);
-                ctx.quadraticCurveTo(22, -26, 26, -6);
-                ctx.quadraticCurveTo(26, 16, 12, 22);
-                ctx.quadraticCurveTo(-8, 26, -22, 6);
-            } else {
-                ctx.moveTo(-21, 8);
-                ctx.quadraticCurveTo(-24, -26, 2, -26);
-                ctx.quadraticCurveTo(24, -24, 23, -2);
-                ctx.quadraticCurveTo(22, 18, 8, 22);
-                ctx.quadraticCurveTo(-12, 24, -21, 8);
-            }
-            ctx.closePath();
-
-            ctx.save();
+            ctx.arc(0, 0, 23, 0, Math.PI * 2);
             ctx.clip();
-            ctx.filter = pose === 'HURT'
-                ? 'contrast(1.28) saturate(1.45) sepia(0.35) hue-rotate(-35deg)'
-                : 'contrast(1.16) saturate(1.12)';
-
-            if (villain.key === 'screwface') {
-                ctx.drawImage(entry.img, -36, -34, 76, 76);
-            } else if (villain.key === 'krill') {
-                ctx.drawImage(entry.img, -36, -36, 76, 80);
-            } else if (villain.key === 'strannix') {
-                ctx.drawImage(entry.img, -34, -34, 74, 78);
-            } else {
-                ctx.drawImage(entry.img, -28, -28, 62, 66);
-            }
-            ctx.restore();
-
-            ctx.strokeStyle = pose === 'HURT' ? '#ffe600' : 'rgba(255, 0, 255, 0.8)';
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
+            ctx.drawImage(entry.img, -34, -34, 72, 76);
             ctx.restore();
             return true;
         }
 
         function drawDetailedVillain(ctx, x, floorY, pose, villain, t) {
+            const sprite = getFighterSprite(villain.key, pose);
+            if (sprite) {
+                drawSpriteCutout(ctx, sprite, x, floorY, pose, -1, t, '#ff00ff');
+                return;
+            }
+
             const bob = pose === 'IDLE' ? Math.sin(t * 6.5 + 1.5) * 3.5 : 0;
             ctx.save();
             ctx.translate(x, floorY + bob);
@@ -4321,49 +4317,14 @@
             } else if (pose === 'HURT') {
                 ctx.translate(16, 0);
                 ctx.rotate(0.22);
-            } else if (pose === 'PUNCH' || pose === 'BREAK ARM') {
-                ctx.translate(-18, 0);
-                ctx.rotate(-0.08);
-            } else if (pose === 'KICK') {
-                ctx.translate(-12, 0);
-                ctx.rotate(0.14);
             }
 
-            const skinBase = villain.skin;
-            const skinHi = '#f2be8c';
             const clothBase = villain.primary;
             const clothHi = villain.accent;
-
             drawShadedLimb(ctx, 16, -96, 36, -50, 15, 13, clothBase, clothHi);
-            drawShadedLimb(ctx, 36, -50, 44, -10, 13, 11, clothBase, clothHi);
-            ctx.fillStyle = '#111';
-            ctx.beginPath();
-            ctx.ellipse(40, -4, 16, 7, 0, 0, Math.PI * 2);
-            ctx.fill();
+            drawShadedLimb(ctx, -14, -96, -34, -50, 15, 13, clothBase, clothHi);
 
-            if (pose === 'KICK') {
-                drawShadedLimb(ctx, -14, -98, -60, -120, 15, 13, clothBase, clothHi);
-                drawShadedLimb(ctx, -60, -120, -110, -136, 13, 10, clothBase, clothHi);
-                ctx.fillStyle = '#111';
-                ctx.beginPath();
-                ctx.ellipse(-118, -138, 16, 7, 0.3, 0, Math.PI * 2);
-                ctx.fill();
-            } else {
-                drawShadedLimb(ctx, -14, -96, -34, -50, 15, 13, clothBase, clothHi);
-                drawShadedLimb(ctx, -34, -50, -42, -10, 13, 11, clothBase, clothHi);
-                ctx.fillStyle = '#111';
-                ctx.beginPath();
-                ctx.ellipse(-48, -4, 16, 7, 0, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            drawShadedLimb(ctx, -16, -158, -42, -140, 12, 10, clothBase, clothHi);
-            drawShadedLimb(ctx, -42, -140, -64, -152, 9, 8, skinBase, skinHi);
-
-            const bodyGrad = ctx.createLinearGradient(-32, -172, 32, -92);
-            bodyGrad.addColorStop(0, clothBase);
-            bodyGrad.addColorStop(1, villain.secondary);
-            ctx.fillStyle = bodyGrad;
+            ctx.fillStyle = clothBase;
             ctx.strokeStyle = '#07070c';
             ctx.lineWidth = 2.4;
             ctx.beginPath();
@@ -4374,88 +4335,15 @@
             ctx.closePath();
             ctx.fill(); ctx.stroke();
 
-            if (villain.style === 'TRACKSUIT') {
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
-                ctx.moveTo(-14, -168); ctx.lineTo(-14, -92);
-                ctx.moveTo(-8, -168); ctx.lineTo(-8, -92);
-                ctx.stroke();
-
-                ctx.strokeStyle = '#ffe600';
-                ctx.lineWidth = 3.5;
-                ctx.beginPath();
-                ctx.arc(-4, -158, 12, 0.2, Math.PI - 0.2);
-                ctx.stroke();
-            } else if (villain.style === 'POLKADOT') {
-                ctx.fillStyle = '#181a24';
-                [
-                    [-16, -154], [0, -150], [16, -154],
-                    [-20, -136], [-4, -132], [12, -136],
-                    [-16, -116], [2, -114], [18, -118],
-                    [-12, -100], [8, -98]
-                ].forEach(([dx, dy]) => {
-                    ctx.beginPath();
-                    ctx.arc(dx, dy, 3.2, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-                ctx.fillStyle = '#d90429';
-                ctx.beginPath();
-                ctx.moveTo(-18, -170);
-                ctx.lineTo(-2, -154);
-                ctx.lineTo(14, -170);
-                ctx.closePath();
-                ctx.fill();
-            } else if (villain.style === 'DREADS') {
-                ctx.strokeStyle = '#ffd166';
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
-                ctx.arc(-4, -156, 13, 0.15, Math.PI - 0.15);
-                ctx.stroke();
-            }
-
             ctx.save();
             ctx.translate(-4, -194);
-            if (pose === 'HURT') ctx.rotate(0.24);
-
-            ctx.fillStyle = skinBase;
-            ctx.fillRect(-10, 12, 20, 15);
-
-            const drewRealHead = drawVillainDigitizedHead(ctx, villain, pose);
-            if (!drewRealHead) {
+            if (!drawVillainDigitizedHead(ctx, villain, pose)) {
+                ctx.fillStyle = villain.skin;
                 ctx.beginPath();
                 ctx.arc(0, 0, 19, 0, Math.PI * 2);
                 ctx.fill(); ctx.stroke();
-
-                ctx.fillStyle = '#111';
-                ctx.beginPath();
-                ctx.arc(0, -4, 19.5, Math.PI * 0.95, Math.PI * 2.15);
-                ctx.fill();
-
-                ctx.fillStyle = '#fff';
-                ctx.fillRect(-13, -4, 6, 4);
-                ctx.fillStyle = '#111';
-                ctx.fillRect(-13, -4, 3, 4);
-                ctx.fillRect(-14, 7, 11, 3);
             }
             ctx.restore();
-
-            if (pose === 'PUNCH' || pose === 'BREAK ARM') {
-                drawShadedLimb(ctx, 12, -158, -42, -156, 13, 11, clothBase, clothHi);
-                drawShadedLimb(ctx, -42, -156, -92, -156, 10, 9, skinBase, skinHi);
-                ctx.fillStyle = skinHi;
-                ctx.beginPath();
-                ctx.arc(-97, -156, 10, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
-            } else {
-                drawShadedLimb(ctx, 12, -158, 6, -126, 13, 11, clothBase, clothHi);
-                drawShadedLimb(ctx, 6, -126, -32, -134, 10, 9, skinBase, skinHi);
-                ctx.fillStyle = skinHi;
-                ctx.beginPath();
-                ctx.arc(-36, -135, 9, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
-            }
-
             ctx.restore();
         }
 
@@ -4463,9 +4351,17 @@
             const canvas = document.getElementById('dojoCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = false;
+
             const W = canvas.width;
             const H = canvas.height;
             const t = time * 0.001;
+
+            if (dojoHitstopFrames > 0) {
+                dojoHitstopFrames--;
+                dojoFrameId = requestAnimationFrame(renderDojoFrame);
+                return;
+            }
 
             dojoState.p1X += (dojoState.p1TargetX - dojoState.p1X) * 0.22;
             dojoState.cpuX += (dojoState.cpuTargetX - dojoState.cpuX) * 0.22;
@@ -4481,15 +4377,6 @@
             drawIllustratedDojoBackground(ctx, W, H, t);
 
             const floorY = 396;
-
-            ctx.save();
-            ctx.translate(0, floorY * 2 + 6);
-            ctx.scale(1, -0.42);
-            ctx.globalAlpha = 0.22;
-            drawDetailedSeagal(ctx, dojoState.p1X, floorY, dojoState.p1Pose, t);
-            drawDetailedVillain(ctx, dojoState.cpuX, floorY, dojoState.cpuPose, currentVillain, t);
-            ctx.restore();
-
             drawDetailedSeagal(ctx, dojoState.p1X, floorY, dojoState.p1Pose, t);
             drawDetailedVillain(ctx, dojoState.cpuX, floorY, dojoState.cpuPose, currentVillain, t);
 
@@ -4520,7 +4407,7 @@
                 ctx.globalAlpha = dojoState.flashAlpha;
                 ctx.fillRect(0, 0, W, H);
                 ctx.restore();
-                dojoState.flashAlpha = Math.max(0, dojoState.flashAlpha - 0.05);
+                dojoState.flashAlpha = Math.max(0, dojoState.flashAlpha - 0.07);
             }
 
             dojoFrameId = requestAnimationFrame(renderDojoFrame);
@@ -4581,6 +4468,7 @@
             dojoCpuHp = 3;
             dojoRound = 1;
             dojoAnimating = false;
+            dojoHitstopFrames = 0;
             dojoState.p1X = 255;
             dojoState.cpuX = 545;
             dojoState.p1TargetX = 255;
@@ -4603,6 +4491,7 @@
             dojoAnimating = true;
             setDojoButtonsDisabled(true);
 
+            const p1 = getActiveP1();
             const cpuMove = DOJO_MOVES[Math.floor(Math.random() * DOJO_MOVES.length)];
             const announcer = document.getElementById('dojoAnnouncerText');
 
@@ -4628,9 +4517,10 @@
                 dojoState.p1Pose = p1Move;
                 dojoState.cpuPose = cpuMove;
                 dojoState.flashColor = '#ffe600';
-                dojoState.flashAlpha = 0.25;
+                dojoState.flashAlpha = 0.3;
+                dojoHitstopFrames = 4;
                 spawnDojoSparks(400, 265, '#ffe600');
-                showCallout('AIKIDO PARRY!', '#ffe600');
+                showCallout('CLASH!', '#ffe600');
                 sfxDojoClash();
                 announcer.innerText = `BOTH THREW ${p1Move}! CLASH — NO DAMAGE.`;
             } else if (outcome === 'P1_WIN') {
@@ -4639,18 +4529,19 @@
                 dojoState.p1Pose = p1Move;
                 dojoState.cpuPose = 'HURT';
                 dojoState.cpuTargetX = 515;
-                dojoState.flashColor = '#00f3ff';
-                dojoState.flashAlpha = 0.35;
-                spawnDojoSparks(445, 255, '#00f3ff');
-                showCallout(p1Move === 'BREAK ARM' ? 'SNAP!! -1 HP' : `${p1Move}! -1 HP`, '#00f3ff');
-                showSpeechBubble(oneLiner, '#00f3ff');
+                dojoState.flashColor = '#ffffff';
+                dojoState.flashAlpha = 0.65;
+                dojoHitstopFrames = 7;
+                spawnDojoSparks(445, 255, p1.accent);
+                showCallout(p1Move === 'BREAK ARM' ? 'SNAP!! -1 HP' : `${p1Move}! -1 HP`, p1.accent);
+                showSpeechBubble(oneLiner, p1.accent);
 
                 triggerDojoShake();
                 if (p1Move === 'PUNCH') sfxDojoPunch();
                 if (p1Move === 'KICK') sfxDojoKick();
                 if (p1Move === 'BREAK ARM') sfxDojoBreakArm();
 
-                announcer.innerHTML = `<span style="color:var(--neon-cyan)">SEAGAL: ${oneLiner}</span>`;
+                announcer.innerHTML = `<span style="color:${p1.accent}">${p1.name}: ${oneLiner}</span>`;
             } else {
                 dojoP1Hp--;
                 const hurtLine = getSeagalLine('HURT');
@@ -4658,7 +4549,8 @@
                 dojoState.cpuPose = cpuMove;
                 dojoState.p1TargetX = 285;
                 dojoState.flashColor = '#ff00ff';
-                dojoState.flashAlpha = 0.35;
+                dojoState.flashAlpha = 0.55;
+                dojoHitstopFrames = 7;
                 spawnDojoSparks(355, 255, '#ff00ff');
                 showCallout(cpuMove === 'BREAK ARM' ? 'CRACK!! -1 HP' : 'HIT! -1 HP', '#ff00ff');
                 showSpeechBubble(hurtLine, '#ff00ff');
@@ -4668,7 +4560,7 @@
                 if (cpuMove === 'KICK') sfxDojoKick();
                 if (cpuMove === 'BREAK ARM') sfxDojoBreakArm();
 
-                announcer.innerHTML = `${currentVillain.name}'S ${cpuMove} LANDS! — <span style="color:var(--neon-pink)">SEAGAL: ${hurtLine}</span>`;
+                announcer.innerHTML = `${currentVillain.name}'S ${cpuMove} LANDS! — <span style="color:var(--neon-pink)">${p1.name}: ${hurtLine}</span>`;
             }
 
             updateDojoHud();
@@ -4686,7 +4578,7 @@
                     const randomChoiceIndex = Math.floor(Math.random() * activePool.length);
                     const chosenTape = activePool[randomChoiceIndex];
 
-                    announcer.innerHTML = `<span style="color:var(--neon-yellow)">AIKIDO VICTORY! UNLOCKED: ${chosenTape.title}</span>`;
+                    announcer.innerHTML = `<span style="color:var(--neon-yellow)">K.O. VICTORY! UNLOCKED: ${chosenTape.title}</span>`;
 
                     setTimeout(() => {
                         hideSpeechBubble();
