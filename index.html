@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="5_BAG_VAULT">
-    <link rel="apple-touch-icon" id="dynamicAppleIcon" href="icon-192.png">
+    <link rel="apple-touch-icon" id="dynamicAppleIcon" href="">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Orbitron:wght@400;900&family=VT323&display=swap');
 
@@ -2661,26 +2661,8 @@
         /* =========================================================
            SPRITE CUTOUT BANK (PIT-FIGHTER STYLE + FALLBACKS)
            ========================================================= */
+        /* Full-body sprites exist for every fighter; no head cutouts needed */
         const FIGHTER_HEADS = {};
-        function loadFighterHead(key, baseName, preferredExts = ['jpg', 'png', 'jpeg']) {
-            const entry = { img: new Image(), loaded: false };
-            FIGHTER_HEADS[key] = entry;
-            let idx = 0;
-            function tryNext() {
-                if (idx >= preferredExts.length) return;
-                const ext = preferredExts[idx++];
-                entry.img.onload = () => { entry.loaded = true; };
-                entry.img.onerror = () => { tryNext(); };
-                entry.img.src = `${baseName}.${ext}`;
-            }
-            tryNext();
-        }
-
-        loadFighterHead('seagal', 'seagal-head', ['jpg', 'png', 'jpeg']);
-        loadFighterHead('madano', 'madano-head', ['png', 'jpg', 'jpeg']);
-        loadFighterHead('strannix', 'strannix-head', ['jpg', 'png', 'jpeg']);
-        loadFighterHead('screwface', 'screwface-head', ['jpg', 'png', 'jpeg']);
-        loadFighterHead('krill', 'krill-head', ['jpg', 'png', 'jpeg']);
 
         const SPRITE_BANK = {};
         function registerSprite(fighterKey, poseKey, candidates) {
@@ -2697,6 +2679,16 @@
             }
             tryNext();
         }
+
+        // 1 = keep PNG as drawn, -1 = mirror horizontally
+        const SPRITE_FACING = {
+            seagal: 1,
+            boatwater: 1,
+            madano: -1,
+            strannix: -1,
+            screwface: -1,
+            krill: -1
+        };
 
         // Player 1: Steven Seagal
         registerSprite('seagal', 'idle', ['seagal-idle.png']);
@@ -3880,9 +3872,16 @@
 
             screen.classList.remove('victory-mode', 'defeat-mode');
 
+            img.onerror = () => {
+                img.onerror = null;
+                img.src = isVictory ? 'seagal-win.png' : 'seagal-lose.png';
+            };
+            img.src = isVictory
+                ? (currentP1Key === 'boatwater' ? 'boatwater-win.png' : 'seagal-win.png')
+                : (currentP1Key === 'boatwater' ? 'boatwater-lose.png' : 'seagal-lose.png');
+
             if (isVictory) {
                 screen.classList.add('victory-mode');
-                img.src = 'seagal-win.png';
                 statusTag.innerText = 'K.O. // AIKIDO VICTORY';
                 speaker.innerText = p1.speaker;
                 quoteText.innerText = getSeagalLine('WIN');
@@ -3892,7 +3891,6 @@
                 primaryBtn.innerText = '[ INSPECT TAPE ]';
             } else {
                 screen.classList.add('defeat-mode');
-                img.src = 'seagal-lose.png';
                 statusTag.innerText = 'K.O. // COMA WARD';
                 speaker.innerText = `${currentVillain.name}:`;
                 quoteText.innerText = currentVillain.winQuote;
@@ -4232,7 +4230,7 @@
             const p1Key = getActiveP1().key;
             const sprite = getFighterSprite(p1Key, pose);
             if (sprite) {
-                drawSpriteCutout(ctx, sprite, x, floorY, pose, 1, t, getActiveP1().accent);
+                drawSpriteCutout(ctx, sprite, x, floorY, pose, SPRITE_FACING[p1Key] ?? 1, t, getActiveP1().accent);
                 return;
             }
 
@@ -4287,18 +4285,10 @@
 
             ctx.save();
             ctx.translate(4, -196);
-            const seagalEntry = FIGHTER_HEADS.seagal;
-            if (!isBoatwater && seagalEntry && seagalEntry.loaded && seagalEntry.img.naturalWidth > 0) {
-                ctx.beginPath();
-                ctx.arc(2, 0, 22, 0, Math.PI * 2);
-                ctx.clip();
-                ctx.drawImage(seagalEntry.img, -26, -34, 62, 82);
-            } else {
-                ctx.fillStyle = skinBase;
-                ctx.beginPath();
-                ctx.arc(0, 0, 19, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
-            }
+            ctx.fillStyle = skinBase;
+            ctx.beginPath();
+            ctx.arc(0, 0, 19, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
             ctx.restore();
 
             if (pose === 'PUNCH' || pose === 'BREAK ARM') {
@@ -4310,23 +4300,10 @@
             ctx.restore();
         }
 
-        function drawVillainDigitizedHead(ctx, villain, pose) {
-            const entry = FIGHTER_HEADS[villain.key];
-            if (!entry || !entry.loaded || entry.img.naturalWidth === 0) return false;
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(0, 0, 23, 0, Math.PI * 2);
-            ctx.clip();
-            ctx.drawImage(entry.img, -34, -34, 72, 76);
-            ctx.restore();
-            return true;
-        }
-
         function drawDetailedVillain(ctx, x, floorY, pose, villain, t) {
             const sprite = getFighterSprite(villain.key, pose);
             if (sprite) {
-                drawSpriteCutout(ctx, sprite, x, floorY, pose, -1, t, '#ff00ff');
+                drawSpriteCutout(ctx, sprite, x, floorY, pose, SPRITE_FACING[villain.key] ?? -1, t, '#ff00ff');
                 return;
             }
 
@@ -4366,12 +4343,10 @@
 
             ctx.save();
             ctx.translate(4, -194);
-            if (!drawVillainDigitizedHead(ctx, villain, pose)) {
-                ctx.fillStyle = villain.skin;
-                ctx.beginPath();
-                ctx.arc(0, 0, 19, 0, Math.PI * 2);
-                ctx.fill(); ctx.stroke();
-            }
+            ctx.fillStyle = villain.skin;
+            ctx.beginPath();
+            ctx.arc(0, 0, 19, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
             ctx.restore();
             ctx.restore();
         }
@@ -4527,130 +4502,144 @@
             dojoAnimating = true;
             setDojoButtonsDisabled(true);
 
-            const p1 = getActiveP1();
-            const cpuMove = DOJO_MOVES[Math.floor(Math.random() * DOJO_MOVES.length)];
-            const announcer = document.getElementById('dojoAnnouncerText');
+            try {
+                const p1 = getActiveP1();
+                const cpuMove = DOJO_MOVES[Math.floor(Math.random() * DOJO_MOVES.length)];
+                const announcer = document.getElementById('dojoAnnouncerText');
 
-            let outcome = 'DRAW';
-            if (p1Move === cpuMove) {
-                outcome = 'DRAW';
-            } else if (
-                (p1Move === 'PUNCH' && cpuMove === 'BREAK ARM') ||
-                (p1Move === 'KICK' && cpuMove === 'PUNCH') ||
-                (p1Move === 'BREAK ARM' && cpuMove === 'KICK')
-            ) {
-                outcome = 'P1_WIN';
-            } else {
-                outcome = 'CPU_WIN';
-            }
-
-            dojoState.p1TargetX = 345;
-            dojoState.cpuTargetX = 455;
-            dojoState.camTargetZoom = 1.18;
-            dojoState.camFocusX = 400;
-
-            if (outcome === 'DRAW') {
-                dojoState.p1Pose = p1Move;
-                dojoState.cpuPose = cpuMove;
-                dojoState.flashColor = '#ffe600';
-                dojoState.flashAlpha = 0.3;
-                dojoHitstopFrames = 4;
-                spawnDojoSparks(400, 265, '#ffe600');
-                showCallout('CLASH!', '#ffe600');
-                sfxDojoClash();
-                announcer.innerText = `BOTH THREW ${p1Move}! CLASH — NO DAMAGE.`;
-            } else if (outcome === 'P1_WIN') {
-                dojoCpuHp--;
-                const oneLiner = getSeagalLine(p1Move);
-                dojoState.p1Pose = p1Move;
-                dojoState.cpuPose = 'HURT';
-                dojoState.cpuTargetX = 515;
-                dojoState.flashColor = '#ffffff';
-                dojoState.flashAlpha = 0.65;
-                dojoHitstopFrames = 7;
-                spawnDojoSparks(445, 255, p1.accent);
-                showCallout(p1Move === 'BREAK ARM' ? 'SNAP!! -1 HP' : `${p1Move}! -1 HP`, p1.accent);
-                showSpeechBubble(oneLiner, p1.accent);
-
-                triggerDojoShake();
-                if (p1Move === 'PUNCH') sfxDojoPunch();
-                if (p1Move === 'KICK') sfxDojoKick();
-                if (p1Move === 'BREAK ARM') sfxDojoBreakArm();
-
-                announcer.innerHTML = `<span style="color:${p1.accent}">${p1.name}: ${oneLiner}</span>`;
-            } else {
-                dojoP1Hp--;
-                const hurtLine = getSeagalLine('HURT');
-                dojoState.p1Pose = 'HURT';
-                dojoState.cpuPose = cpuMove;
-                dojoState.p1TargetX = 285;
-                dojoState.flashColor = '#ff00ff';
-                dojoState.flashAlpha = 0.55;
-                dojoHitstopFrames = 7;
-                spawnDojoSparks(355, 255, '#ff00ff');
-                showCallout(cpuMove === 'BREAK ARM' ? 'CRACK!! -1 HP' : 'HIT! -1 HP', '#ff00ff');
-                showSpeechBubble(hurtLine, '#ff00ff');
-
-                triggerDojoShake();
-                if (cpuMove === 'PUNCH') sfxDojoPunch();
-                if (cpuMove === 'KICK') sfxDojoKick();
-                if (cpuMove === 'BREAK ARM') sfxDojoBreakArm();
-
-                announcer.innerHTML = `${currentVillain.name}'S ${cpuMove} LANDS! — <span style="color:var(--neon-pink)">${p1.name}: ${hurtLine}</span>`;
-            }
-
-            updateDojoHud();
-
-            setTimeout(() => {
-                if (dojoCpuHp <= 0) {
-                    dojoState.p1Pose = 'IDLE';
-                    dojoState.cpuPose = 'KO';
-                    dojoState.p1TargetX = 330;
-                    dojoState.cpuTargetX = 530;
-                    dojoState.camTargetZoom = 1.24;
-                    dojoState.camFocusX = 360;
-                    sfxDojoVictory();
-
-                    const randomChoiceIndex = Math.floor(Math.random() * activePool.length);
-                    const chosenTape = activePool[randomChoiceIndex];
-
-                    announcer.innerHTML = `<span style="color:var(--neon-yellow)">K.O. VICTORY! UNLOCKED: ${chosenTape.title}</span>`;
-
-                    setTimeout(() => {
-                        hideSpeechBubble();
-                        showEndScreen(true, chosenTape);
-                        dojoAnimating = false;
-                    }, 750);
-                } else if (dojoP1Hp <= 0) {
-                    dojoState.p1Pose = 'KO';
-                    dojoState.cpuPose = 'IDLE';
-                    dojoState.p1TargetX = 270;
-                    dojoState.cpuTargetX = 470;
-                    dojoState.camTargetZoom = 1.0;
-                    sfxDojoDefeat();
-
-                    const familyRec = pickFamilyRecommendation();
-
-                    announcer.innerHTML = `<span style="color:var(--neon-pink)">SENT TO COMA WARD! PRESCRIBED FAMILY FILM: ${familyRec.title}</span>`;
-
-                    setTimeout(() => {
-                        hideSpeechBubble();
-                        showEndScreen(false, familyRec);
-                        dojoAnimating = false;
-                    }, 750);
+                let outcome = 'DRAW';
+                if (p1Move === cpuMove) {
+                    outcome = 'DRAW';
+                } else if (
+                    (p1Move === 'PUNCH' && cpuMove === 'BREAK ARM') ||
+                    (p1Move === 'KICK' && cpuMove === 'PUNCH') ||
+                    (p1Move === 'BREAK ARM' && cpuMove === 'KICK')
+                ) {
+                    outcome = 'P1_WIN';
                 } else {
-                    dojoRound++;
-                    updateDojoHud();
-                    dojoState.p1Pose = 'IDLE';
-                    dojoState.cpuPose = 'IDLE';
-                    dojoState.p1TargetX = 255;
-                    dojoState.cpuTargetX = 545;
-                    dojoState.camTargetZoom = 1.0;
-                    dojoState.camFocusX = 400;
-                    dojoAnimating = false;
-                    setDojoButtonsDisabled(false);
+                    outcome = 'CPU_WIN';
                 }
-            }, 1050);
+
+                dojoState.p1TargetX = 345;
+                dojoState.cpuTargetX = 455;
+                dojoState.camTargetZoom = 1.18;
+                dojoState.camFocusX = 400;
+
+                if (outcome === 'DRAW') {
+                    dojoState.p1Pose = p1Move;
+                    dojoState.cpuPose = cpuMove;
+                    dojoState.flashColor = '#ffe600';
+                    dojoState.flashAlpha = 0.3;
+                    dojoHitstopFrames = 4;
+                    spawnDojoSparks(400, 265, '#ffe600');
+                    showCallout('CLASH!', '#ffe600');
+                    sfxDojoClash();
+                    announcer.innerText = `BOTH THREW ${p1Move}! CLASH — NO DAMAGE.`;
+                } else if (outcome === 'P1_WIN') {
+                    dojoCpuHp--;
+                    const oneLiner = getSeagalLine(p1Move);
+                    dojoState.p1Pose = p1Move;
+                    dojoState.cpuPose = 'HURT';
+                    dojoState.cpuTargetX = 515;
+                    dojoState.flashColor = '#ffffff';
+                    dojoState.flashAlpha = 0.65;
+                    dojoHitstopFrames = 7;
+                    spawnDojoSparks(445, 255, p1.accent);
+                    showCallout(p1Move === 'BREAK ARM' ? 'SNAP!! -1 HP' : `${p1Move}! -1 HP`, p1.accent);
+                    showSpeechBubble(oneLiner, p1.accent);
+
+                    triggerDojoShake();
+                    if (p1Move === 'PUNCH') sfxDojoPunch();
+                    if (p1Move === 'KICK') sfxDojoKick();
+                    if (p1Move === 'BREAK ARM') sfxDojoBreakArm();
+
+                    announcer.innerHTML = `<span style="color:${p1.accent}">${p1.name}: ${oneLiner}</span>`;
+                } else {
+                    dojoP1Hp--;
+                    const hurtLine = getSeagalLine('HURT');
+                    dojoState.p1Pose = 'HURT';
+                    dojoState.cpuPose = cpuMove;
+                    dojoState.p1TargetX = 285;
+                    dojoState.flashColor = '#ff00ff';
+                    dojoState.flashAlpha = 0.55;
+                    dojoHitstopFrames = 7;
+                    spawnDojoSparks(355, 255, '#ff00ff');
+                    showCallout(cpuMove === 'BREAK ARM' ? 'CRACK!! -1 HP' : 'HIT! -1 HP', '#ff00ff');
+                    showSpeechBubble(hurtLine, '#ff00ff');
+
+                    triggerDojoShake();
+                    if (cpuMove === 'PUNCH') sfxDojoPunch();
+                    if (cpuMove === 'KICK') sfxDojoKick();
+                    if (cpuMove === 'BREAK ARM') sfxDojoBreakArm();
+
+                    announcer.innerHTML = `${currentVillain.name}'S ${cpuMove} LANDS! — <span style="color:var(--neon-pink)">${p1.name}: ${hurtLine}</span>`;
+                }
+
+                updateDojoHud();
+
+                setTimeout(() => {
+                    try {
+                        if (dojoCpuHp <= 0) {
+                            dojoState.p1Pose = 'IDLE';
+                            dojoState.cpuPose = 'KO';
+                            dojoState.p1TargetX = 330;
+                            dojoState.cpuTargetX = 530;
+                            dojoState.camTargetZoom = 1.24;
+                            dojoState.camFocusX = 360;
+                            sfxDojoVictory();
+
+                            const pool = activePool.length > 0 ? activePool : movies;
+                            const chosenTape = pool.length > 0
+                                ? pool[Math.floor(Math.random() * pool.length)]
+                                : FALLBACK_FAMILY_MOVIES[0];
+
+                            announcer.innerHTML = `<span style="color:var(--neon-yellow)">K.O. VICTORY! UNLOCKED: ${chosenTape.title}</span>`;
+
+                            setTimeout(() => {
+                                hideSpeechBubble();
+                                showEndScreen(true, chosenTape);
+                                dojoAnimating = false;
+                            }, 750);
+                        } else if (dojoP1Hp <= 0) {
+                            dojoState.p1Pose = 'KO';
+                            dojoState.cpuPose = 'IDLE';
+                            dojoState.p1TargetX = 270;
+                            dojoState.cpuTargetX = 470;
+                            dojoState.camTargetZoom = 1.0;
+                            sfxDojoDefeat();
+
+                            const familyRec = pickFamilyRecommendation();
+
+                            announcer.innerHTML = `<span style="color:var(--neon-pink)">SENT TO COMA WARD! PRESCRIBED FAMILY FILM: ${familyRec.title}</span>`;
+
+                            setTimeout(() => {
+                                hideSpeechBubble();
+                                showEndScreen(false, familyRec);
+                                dojoAnimating = false;
+                            }, 750);
+                        } else {
+                            dojoRound++;
+                            updateDojoHud();
+                            dojoState.p1Pose = 'IDLE';
+                            dojoState.cpuPose = 'IDLE';
+                            dojoState.p1TargetX = 255;
+                            dojoState.cpuTargetX = 545;
+                            dojoState.camTargetZoom = 1.0;
+                            dojoState.camFocusX = 400;
+                            dojoAnimating = false;
+                            setDojoButtonsDisabled(false);
+                        }
+                    } catch (err) {
+                        console.error('Dojo turn timeout error:', err);
+                        dojoAnimating = false;
+                        setDojoButtonsDisabled(false);
+                    }
+                }, 1050);
+            } catch (err) {
+                console.error('Dojo turn error:', err);
+                dojoAnimating = false;
+                setDojoButtonsDisabled(false);
+            }
         }
 
         function generateReceiptManifest() {
@@ -4716,7 +4705,7 @@
             }
         });
 
-        // Auto-generate neon 5-BAG Home Screen icon if icon-192.png isn't in repo yet
+        // Auto-generate neon 5-BAG Home Screen icon
         (function generatePwaAppleIcon() {
             const c = document.createElement('canvas');
             c.width = 180;
@@ -4748,13 +4737,6 @@
             const link = document.getElementById('dynamicAppleIcon');
             if (link) link.href = c.toDataURL('image/png');
         })();
-
-        // Register Service Worker for PWA installability
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
-            });
-        }
 
         initTerminalSystem();
     </script>
