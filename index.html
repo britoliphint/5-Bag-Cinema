@@ -3779,10 +3779,10 @@
         let dojoFrameId = null;
 
         let dojoState = {
-            p1X: 255,
-            cpuX: 545,
-            p1TargetX: 255,
-            cpuTargetX: 545,
+            p1X: 230,
+            cpuX: 570,
+            p1TargetX: 230,
+            cpuTargetX: 570,
             p1Pose: 'IDLE',
             cpuPose: 'IDLE',
             camZoom: 1.0,
@@ -4153,49 +4153,49 @@
                 ctx.stroke();
             }
 
-            const cyanSheen = ctx.createRadialGradient(255, 395, 10, 255, 395, 175);
+            const cyanSheen = ctx.createRadialGradient(230, 415, 10, 230, 415, 185);
             cyanSheen.addColorStop(0, 'rgba(0, 243, 255, 0.22)');
             cyanSheen.addColorStop(1, 'rgba(0, 243, 255, 0)');
             ctx.fillStyle = cyanSheen;
-            ctx.fillRect(40, 295, 420, 155);
+            ctx.fillRect(30, 295, 430, 155);
 
-            const pinkSheen = ctx.createRadialGradient(545, 395, 10, 545, 395, 175);
+            const pinkSheen = ctx.createRadialGradient(570, 415, 10, 570, 415, 185);
             pinkSheen.addColorStop(0, 'rgba(255, 0, 255, 0.22)');
             pinkSheen.addColorStop(1, 'rgba(255, 0, 255, 0)');
             ctx.fillStyle = pinkSheen;
-            ctx.fillRect(340, 295, 420, 155);
+            ctx.fillRect(340, 295, 430, 155);
         }
 
         function drawSpriteCutout(ctx, img, x, floorY, pose, facing, t, accentColor) {
-            const bob = pose === 'IDLE' ? Math.sin(t * 6.5) * 3.5 : 0;
-            const spriteH = 216;
+            const bob = pose === 'IDLE' ? Math.sin(t * 6.5) * 4 : 0;
+            const spriteH = 305;
             const ratio = img.naturalWidth / (img.naturalHeight || 1);
-            const spriteW = Math.max(96, spriteH * ratio);
+            const spriteW = Math.max(132, spriteH * ratio);
 
             ctx.save();
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.62)';
             ctx.beginPath();
-            ctx.ellipse(x, floorY + 3, 62, 12, 0, 0, Math.PI * 2);
+            ctx.ellipse(x, floorY + 4, 84, 15, 0, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.translate(x, floorY + bob);
             if (facing === -1) ctx.scale(-1, 1);
 
             if (pose === 'KO') {
-                ctx.translate(-22, -24);
-                ctx.rotate(-Math.PI / 2);
+                ctx.translate(facing === 1 ? -34 : 34, -26);
+                ctx.rotate(facing === 1 ? -Math.PI / 2 : Math.PI / 2);
             } else if (pose === 'HURT') {
-                ctx.translate(-14, 0);
-                ctx.rotate(-0.14);
+                ctx.translate(facing === 1 ? -18 : 18, 0);
+                ctx.rotate(facing === 1 ? -0.12 : 0.12);
             } else if (pose === 'PUNCH' || pose === 'BREAK ARM') {
-                ctx.translate(22, 0);
+                ctx.translate(facing === 1 ? 26 : -26, 0);
             } else if (pose === 'KICK') {
-                ctx.translate(16, 0);
+                ctx.translate(facing === 1 ? 18 : -18, 0);
             }
 
             ctx.imageSmoothingEnabled = false;
             ctx.shadowColor = pose === 'HURT' ? '#ff00ff' : accentColor;
-            ctx.shadowBlur = pose === 'PUNCH' || pose === 'KICK' || pose === 'BREAK ARM' ? 14 : 6;
+            ctx.shadowBlur = pose === 'PUNCH' || pose === 'KICK' || pose === 'BREAK ARM' ? 16 : 7;
             ctx.drawImage(img, -spriteW * 0.5, -spriteH, spriteW, spriteH);
             ctx.restore();
         }
@@ -4208,9 +4208,10 @@
                 return;
             }
 
-            const bob = pose === 'IDLE' ? Math.sin(t * 6.5) * 3.5 : 0;
+            const bob = pose === 'IDLE' ? Math.sin(t * 6.5) * 4 : 0;
             ctx.save();
             ctx.translate(x, floorY + bob);
+            ctx.scale(1.4, 1.4);
 
             ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
             ctx.beginPath();
@@ -4302,9 +4303,10 @@
                 return;
             }
 
-            const bob = pose === 'IDLE' ? Math.sin(t * 6.5 + 1.5) * 3.5 : 0;
+            const bob = pose === 'IDLE' ? Math.sin(t * 6.5 + 1.5) * 4 : 0;
             ctx.save();
             ctx.translate(x, floorY + bob);
+            ctx.scale(1.4, 1.4);
 
             ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
             ctx.beginPath();
@@ -4370,13 +4372,13 @@
             ctx.save();
             ctx.clearRect(0, 0, W, H);
 
-            ctx.translate(W / 2, H * 0.64);
+            ctx.translate(W / 2, H * 0.56);
             ctx.scale(dojoState.camZoom, dojoState.camZoom);
-            ctx.translate(-dojoState.camFocusX, -H * 0.64);
+            ctx.translate(-dojoState.camFocusX, -H * 0.56);
 
             drawIllustratedDojoBackground(ctx, W, H, t);
 
-            const floorY = 396;
+            const floorY = 424;
             drawDetailedSeagal(ctx, dojoState.p1X, floorY, dojoState.p1Pose, t);
             drawDetailedVillain(ctx, dojoState.cpuX, floorY, dojoState.cpuPose, currentVillain, t);
 
@@ -4469,10 +4471,10 @@
             dojoRound = 1;
             dojoAnimating = false;
             dojoHitstopFrames = 0;
-            dojoState.p1X = 255;
-            dojoState.cpuX = 545;
-            dojoState.p1TargetX = 255;
-            dojoState.cpuTargetX = 545;
+            dojoState.p1X = 230;
+            dojoState.cpuX = 570;
+            dojoState.p1TargetX = 230;
+            dojoState.cpuTargetX = 570;
             dojoState.p1Pose = 'IDLE';
             dojoState.cpuPose = 'IDLE';
             dojoState.camTargetZoom = 1.0;
@@ -4508,9 +4510,9 @@
                 outcome = 'CPU_WIN';
             }
 
-            dojoState.p1TargetX = 345;
-            dojoState.cpuTargetX = 455;
-            dojoState.camTargetZoom = 1.18;
+            dojoState.p1TargetX = 335;
+            dojoState.cpuTargetX = 465;
+            dojoState.camTargetZoom = 1.08;
             dojoState.camFocusX = 400;
 
             if (outcome === 'DRAW') {
@@ -4519,7 +4521,7 @@
                 dojoState.flashColor = '#ffe600';
                 dojoState.flashAlpha = 0.3;
                 dojoHitstopFrames = 4;
-                spawnDojoSparks(400, 265, '#ffe600');
+                spawnDojoSparks(400, 285, '#ffe600');
                 showCallout('CLASH!', '#ffe600');
                 sfxDojoClash();
                 announcer.innerText = `BOTH THREW ${p1Move}! CLASH — NO DAMAGE.`;
@@ -4528,11 +4530,11 @@
                 const oneLiner = getSeagalLine(p1Move);
                 dojoState.p1Pose = p1Move;
                 dojoState.cpuPose = 'HURT';
-                dojoState.cpuTargetX = 515;
+                dojoState.cpuTargetX = 525;
                 dojoState.flashColor = '#ffffff';
                 dojoState.flashAlpha = 0.65;
                 dojoHitstopFrames = 7;
-                spawnDojoSparks(445, 255, p1.accent);
+                spawnDojoSparks(455, 275, p1.accent);
                 showCallout(p1Move === 'BREAK ARM' ? 'SNAP!! -1 HP' : `${p1Move}! -1 HP`, p1.accent);
                 showSpeechBubble(oneLiner, p1.accent);
 
@@ -4547,11 +4549,11 @@
                 const hurtLine = getSeagalLine('HURT');
                 dojoState.p1Pose = 'HURT';
                 dojoState.cpuPose = cpuMove;
-                dojoState.p1TargetX = 285;
+                dojoState.p1TargetX = 275;
                 dojoState.flashColor = '#ff00ff';
                 dojoState.flashAlpha = 0.55;
                 dojoHitstopFrames = 7;
-                spawnDojoSparks(355, 255, '#ff00ff');
+                spawnDojoSparks(345, 275, '#ff00ff');
                 showCallout(cpuMove === 'BREAK ARM' ? 'CRACK!! -1 HP' : 'HIT! -1 HP', '#ff00ff');
                 showSpeechBubble(hurtLine, '#ff00ff');
 
@@ -4569,10 +4571,10 @@
                 if (dojoCpuHp <= 0) {
                     dojoState.p1Pose = 'IDLE';
                     dojoState.cpuPose = 'KO';
-                    dojoState.p1TargetX = 330;
-                    dojoState.cpuTargetX = 530;
-                    dojoState.camTargetZoom = 1.24;
-                    dojoState.camFocusX = 360;
+                    dojoState.p1TargetX = 320;
+                    dojoState.cpuTargetX = 545;
+                    dojoState.camTargetZoom = 1.12;
+                    dojoState.camFocusX = 385;
                     sfxDojoVictory();
 
                     const randomChoiceIndex = Math.floor(Math.random() * activePool.length);
@@ -4588,8 +4590,8 @@
                 } else if (dojoP1Hp <= 0) {
                     dojoState.p1Pose = 'KO';
                     dojoState.cpuPose = 'IDLE';
-                    dojoState.p1TargetX = 270;
-                    dojoState.cpuTargetX = 470;
+                    dojoState.p1TargetX = 255;
+                    dojoState.cpuTargetX = 490;
                     dojoState.camTargetZoom = 1.0;
                     sfxDojoDefeat();
 
@@ -4607,8 +4609,8 @@
                     updateDojoHud();
                     dojoState.p1Pose = 'IDLE';
                     dojoState.cpuPose = 'IDLE';
-                    dojoState.p1TargetX = 255;
-                    dojoState.cpuTargetX = 545;
+                    dojoState.p1TargetX = 230;
+                    dojoState.cpuTargetX = 570;
                     dojoState.camTargetZoom = 1.0;
                     dojoState.camFocusX = 400;
                     dojoAnimating = false;
