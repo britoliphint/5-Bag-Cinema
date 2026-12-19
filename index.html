@@ -2699,6 +2699,7 @@
         const SPRITE_FACING = {
             seagal: 1,
             boatwater: 1,
+            mitch: 1,
             madano: 1,
             strannix: 1,
             screwface: 1,
@@ -2710,10 +2711,15 @@
         registerSprite('seagal', 'attack', ['seagal-attack.png', 'seagal-idle.png']);
         registerSprite('seagal', 'hurt', ['seagal-hurt.png', 'seagal-idle.png']);
 
-        // Player 1 Alt: Tom Boatwater
+        // Player 1 Alt: Tom Boatwater (calls Mitch as his champion)
         registerSprite('boatwater', 'idle', ['boatwater-idle.png']);
         registerSprite('boatwater', 'attack', ['boatwater-attack.png', 'boatwater-idle.png']);
         registerSprite('boatwater', 'hurt', ['boatwater-hurt.png', 'boatwater-idle.png']);
+
+        // Mitch Buchannon (Champion of Tom Boatwater)
+        registerSprite('mitch', 'idle', ['mitch-idle.png']);
+        registerSprite('mitch', 'attack', ['mitch-attack.png', 'mitch-idle.png']);
+        registerSprite('mitch', 'hurt', ['mitch-hurt.png', 'mitch-idle.png']);
 
         // Villains
         registerSprite('madano', 'idle', ['madano-idle.png']);
@@ -3709,19 +3715,19 @@
             },
             boatwater: {
                 key: 'boatwater',
-                name: 'TOM BOATWATER',
-                sub: 'BAYWATCH LIFEGUARD // FLOATS + WHISTLE',
+                name: 'MITCH BUCHANNON',
+                sub: 'CHAMPION OF TOM BOATWATER',
                 accent: '#ffe600',
-                speaker: 'TOM BOATWATER:',
+                speaker: 'MITCH BUCHANNON:',
                 lines: {
                     "PUNCH": [
-                        "\"RESCUE PUNCH! STAY BUOYANT!\"",
+                        "\"RESCUE BUOY STRIKE! STAY BUOYANT!\"",
                         "\"NO RUNNING ON THE DOJO DECK!\"",
-                        "\"THAT'S FOR MESSING WITH THE CLOSET TAPES!\""
+                        "\"THAT'S FOR MESSING WITH TOM'S CLOSET TAPES!\""
                     ],
                     "KICK": [
                         "\"RIPTIDE ROUNDHOUSE!\"",
-                        "\"MITCH WOULD HAVE CHECKED ON YOU FIRST!\"",
+                        "\"SLOW-MOTION JUSTICE!\"",
                         "\"WAVE CHECK COMPLETE!\""
                     ],
                     "BREAK ARM": [
@@ -3730,13 +3736,13 @@
                         "\"THAT'S A MANDATORY HYDRATION BREAK!\""
                     ],
                     "WIN": [
-                        "\"SAFE AND BUOYANT! ENJOY YOUR TAPE!\"",
+                        "\"SAFE AND BUOYANT! TOM, THE BEACH IS CLEAR!\"",
                         "\"REMEMBER TO RE-WATCH SEASON 3!\"",
                         "\"THE SHORE IS CLEAR — ROLL THE CASSETTE!\""
                     ],
                     "HURT": [
                         "\"WHOA, ROGUE WAVE!\"",
-                        "\"I STILL HAVE MY WHISTLE...\"",
+                        "\"MY JACKET...\"",
                         "\"STILL GOING IN SLO-MO!\""
                     ]
                 }
@@ -3803,6 +3809,8 @@
 
         const DOJO_MOVES = ['PUNCH', 'KICK', 'BREAK ARM'];
         let currentP1Key = 'seagal';
+        let dojoActiveP1SpriteKey = 'seagal';
+        let dojoTagInTimers = [];
         let currentVillain = SEAGAL_VILLAINS[0];
         let dojoP1Hp = 3;
         let dojoCpuHp = 3;
@@ -3832,6 +3840,51 @@
             }))
         };
 
+        function clearDojoTagInTimers() {
+            dojoTagInTimers.forEach(id => clearTimeout(id));
+            dojoTagInTimers = [];
+        }
+
+        function runBoatwaterTagIn() {
+            clearDojoTagInTimers();
+            dojoAnimating = true;
+            setDojoButtonsDisabled(true);
+
+            // 1. Tom starts in the dojo and calls Mitch
+            dojoActiveP1SpriteKey = 'boatwater';
+            dojoState.p1X = 255;
+            dojoState.p1TargetX = 255;
+            dojoState.p1Pose = 'IDLE';
+            document.getElementById('p1FighterLabel').innerText = 'TOM BOATWATER';
+            document.getElementById('p1FighterSub').innerText = 'CALLING IN BACKUP...';
+            showSpeechBubble('I choose Mitch as my champion', '#ffe600');
+            document.getElementById('dojoAnnouncerText').innerText = 'TOM BOATWATER: "I CHOOSE MITCH AS MY CHAMPION!"';
+
+            // 2. Tom runs off-screen left
+            dojoTagInTimers.push(setTimeout(() => {
+                dojoState.p1TargetX = -140;
+            }, 1100));
+
+            // 3. Mitch runs in from off-screen left
+            dojoTagInTimers.push(setTimeout(() => {
+                hideSpeechBubble();
+                dojoActiveP1SpriteKey = 'mitch';
+                dojoState.p1X = -140;
+                dojoState.p1TargetX = 255;
+                document.getElementById('p1FighterLabel').innerText = 'MITCH BUCHANNON';
+                document.getElementById('p1FighterSub').innerText = 'CHAMPION OF TOM BOATWATER';
+                showCallout('MITCH TAGS IN!', '#ffe600');
+                sfxDojoClash();
+            }, 1750));
+
+            // 4. Ready to fight
+            dojoTagInTimers.push(setTimeout(() => {
+                document.getElementById('dojoAnnouncerText').innerText = currentVillain.taunt;
+                dojoAnimating = false;
+                setDojoButtonsDisabled(false);
+            }, 2400));
+        }
+
         function getActiveP1() {
             return P1_ROSTER[currentP1Key] || P1_ROSTER.seagal;
         }
@@ -3854,6 +3907,13 @@
             });
 
             playTactileClick();
+
+            clearDojoTagInTimers();
+            if (playerKey === 'boatwater' && document.getElementById('dojoOverlay').style.display === 'flex') {
+                runBoatwaterTagIn();
+            } else {
+                dojoActiveP1SpriteKey = 'seagal';
+            }
         }
 
         function getSeagalLine(category) {
@@ -3916,6 +3976,7 @@
             }
 
             primaryBtn.onclick = () => {
+                clearDojoTagInTimers();
                 document.getElementById('dojoOverlay').style.display = 'none';
                 if (dojoFrameId) {
                     cancelAnimationFrame(dojoFrameId);
@@ -4242,7 +4303,7 @@
         }
 
         function drawDetailedSeagal(ctx, x, floorY, pose, t) {
-            const p1Key = getActiveP1().key;
+            const p1Key = dojoActiveP1SpriteKey || getActiveP1().key;
             const sprite = getFighterSprite(p1Key, pose);
             if (sprite) {
                 drawSpriteCutout(ctx, sprite, x, floorY, pose, SPRITE_FACING[p1Key] ?? 1, t, getActiveP1().accent);
@@ -4272,7 +4333,7 @@
                 ctx.rotate(-0.14);
             }
 
-            const isBoatwater = p1Key === 'boatwater';
+            const isBoatwater = p1Key === 'boatwater' || p1Key === 'mitch';
             const skinBase = '#dca06c';
             const skinHi = '#f3c193';
             const giBase = isBoatwater ? '#d90429' : '#171923';
@@ -4318,7 +4379,7 @@
         function drawDetailedVillain(ctx, x, floorY, pose, villain, t) {
             const sprite = getFighterSprite(villain.key, pose);
             if (sprite) {
-                drawSpriteCutout(ctx, sprite, x, floorY, pose, SPRITE_FACING[villain.key] ?? -1, t, '#ff00ff');
+                drawSpriteCutout(ctx, sprite, x, floorY, pose, SPRITE_FACING[villain.key] ?? 1, t, '#ff00ff');
                 return;
             }
 
@@ -4456,6 +4517,7 @@
         }
 
         function closeDojoModal() {
+            clearDojoTagInTimers();
             document.getElementById('dojoOverlay').style.display = 'none';
             document.body.style.overflow = 'auto';
             if (dojoFrameId) {
@@ -4489,6 +4551,7 @@
         }
 
         function resetDojoMatch(silent = false) {
+            clearDojoTagInTimers();
             pickRandomVillain();
             dojoP1Hp = 3;
             dojoCpuHp = 3;
@@ -4510,6 +4573,12 @@
             updateDojoHud();
             setDojoButtonsDisabled(false);
             if (!silent) sfxDojoClash();
+
+            if (currentP1Key === 'boatwater') {
+                runBoatwaterTagIn();
+            } else {
+                dojoActiveP1SpriteKey = 'seagal';
+            }
         }
 
         function playDojoTurn(p1Move) {
