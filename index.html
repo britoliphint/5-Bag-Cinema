@@ -1744,7 +1744,22 @@
             }
             .cabinet-header { flex-direction: column; align-items: flex-start; gap: 4px; }
             .move-btn { font-size: 0.78rem; padding: 12px 4px; }
-            .stage-canvas-frame { aspect-ratio: auto; min-height: 360px; }
+            .stage-canvas-frame {
+                aspect-ratio: 4 / 3;
+                min-height: 0;
+            }
+            #dojoCanvas {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .fighter-name {
+                font-size: 0.72rem;
+                gap: 6px;
+            }
+            .fighter-sub {
+                font-size: 0.85rem;
+            }
             .dojo-end-screen { flex-direction: column; overflow-y: auto; }
             .end-photo-frame { flex: 0 0 140px; width: 100%; }
         }
