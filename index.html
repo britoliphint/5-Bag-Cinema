@@ -4588,7 +4588,18 @@
 
             try {
                 const p1 = getActiveP1();
-                const cpuMove = DOJO_MOVES[Math.floor(Math.random() * DOJO_MOVES.length)];
+                const BEATS_MAP = { 'PUNCH': 'BREAK ARM', 'KICK': 'PUNCH', 'BREAK ARM': 'KICK' };
+const LOSES_MAP = { 'PUNCH': 'KICK', 'KICK': 'BREAK ARM', 'BREAK ARM': 'PUNCH' };
+
+const roll = Math.random();
+let cpuMove;
+if (roll < 0.39) {
+    cpuMove = BEATS_MAP[p1Move];   // 39% player wins the exchange
+} else if (roll < 0.67) {
+    cpuMove = LOSES_MAP[p1Move];   // 28% CPU wins the exchange
+} else {
+    cpuMove = p1Move;              // 33% clash (same as before)
+}
                 const announcer = document.getElementById('dojoAnnouncerText');
 
                 let outcome = 'DRAW';
